@@ -4,7 +4,7 @@ from model import GPTLanguageModel
 import argparse
 from utils import levenshtein_distance
 from rouge import Rouge
-
+import string
 
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
@@ -49,7 +49,8 @@ def main():
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
 
-    chars = sorted(list(set(text)))
+    ascii = string.printable
+    chars = list(ascii)
     vocab_size = len(chars)
     stoi = {ch: i for i, ch in enumerate(chars)}
     itos = {i: ch for i, ch in enumerate(chars)}
@@ -64,7 +65,6 @@ def main():
 
     context = torch.tensor(encode(text_test_prompt), device='cuda:0').unsqueeze(dim=-1)
 
-
     number_gen = len(text_test_answer)
     response = decode(model.generate(context, max_new_tokens=number_gen,block_size=opt.block_size)[0].tolist())
 
@@ -75,6 +75,8 @@ def main():
     scores = rouge.get_scores(response, text_test_answer)
 
     print(scores)
+
+
 
 if __name__ == "__main__":
 

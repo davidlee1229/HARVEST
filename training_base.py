@@ -4,7 +4,7 @@ from torch.nn import functional as F
 from model import GPTLanguageModel
 import argparse
 from utils import get_batch, estimate_loss, levenshtein_distance
-
+import string
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
 
@@ -56,8 +56,9 @@ def main():
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
 
-    # here are all the unique characters that occur in this text
-    chars = sorted(list(set(text)))
+    ascii = string.printable
+    chars = list(ascii)
+
     vocab_size = len(chars)
     # create a mapping from characters to integers
     stoi = {ch: i for i, ch in enumerate(chars)}

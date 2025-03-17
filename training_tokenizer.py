@@ -3,18 +3,24 @@ import torch.nn as nn
 from torch.nn import functional as F
 from model import GPTLanguageModel
 import argparse
-from utils import get_batch, estimate_loss, levenshtein_distance
+import string
+from utils import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
+import tiktoken
 
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
 
     parser.add_argument('--batch_size', type=int, default=256,
                         help='batch_size')
+    parser.add_argument('--target_vocab_size', type=int, default=400,
+                        help='target vocab size')
     parser.add_argument('--block_size', type=int, default=256,
                         help='Size of blocks to process vocabulary')
     
     parser.add_argument('--max_iters', type=int, default=256,
                         help='Max Iterations of the Training Process')
+    parser.add_argument('--eval_iters', type=int, default=30,
+                        help='Eval Iterations of the Training Process')
 
     parser.add_argument('--eval_interval', type=int, default=256,
                         help='Max Iterations of the Training Process')
@@ -31,6 +37,7 @@ def parse_option():
 
     # model dataset
     parser.add_argument('--model', type=str, default='basic')
+    parser.add_argument('--tokenization_strategy', type=str, default='')
     parser.add_argument('--save_file', type=str, default='./models/test.pth')
     parser.add_argument('--ckpt', type=str, default='')
     parser.add_argument('--optimizer', type=str, choices=['SGD', 'Adam'], default='SGD')
@@ -39,6 +46,7 @@ def parse_option():
     parser.add_argument('--n_embd', type=int, default=384, help='Embedding dimension')
     parser.add_argument('--loss', type=str, default='NLL')
     parser.add_argument('--training_file', type=str, default='./train_data/shakespeare.txt')
+    parser.add_argument('--training_file_tokenizer', type=str, default='./train_data/shakespeare.txt')
     parser.add_argument('--device', type=str, default='cuda:0')
     parser.add_argument('--dataset', type=str, default='shakespeare',choices=['shakespeare'], help='dataset')
 
@@ -56,17 +64,51 @@ def main():
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
 
-    # here are all the unique characters that occur in this text
-    chars = sorted(list(set(text)))
-    vocab_size = len(chars)
-    # create a mapping from characters to integers
-    stoi = {ch: i for i, ch in enumerate(chars)}
-    itos = {i: ch for i, ch in enumerate(chars)}
-    encode = lambda s: [stoi[c] for c in s]  # encoder: take a string, output a list of integers
-    decode = lambda l: ''.join([itos[i] for i in l])  # decoder: take a list of integers, output a string
+    with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
+        text_token = f.read()
 
-    # Train and test splits
-    data = torch.tensor(encode(text), dtype=torch.long)
+    ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
+    if(opt.tokenization_strategy == ''):
+        ascii = string.printable
+        chars = list(ascii)
+        vocab_size = len(chars)
+        # create a mapping from characters to integers
+        stoi = {ch: i for i, ch in enumerate(chars)}
+        itos = {i: ch for i, ch in enumerate(chars)}
+        encode = lambda s: [stoi[c] for c in s]  # encoder: take a string, output a list of integers
+        decode = lambda l: ''.join([itos[i] for i in l])  # decoder: take a list of integers, output a string
+        data = torch.tensor(encode(text), dtype=torch.long)
+    elif(opt.tokenization_strategy == 'BPE'):
+        ######################################### We want to merge pairs of encodings together to summarize alphabet ##########
+        # Start out with Unicode Encoding
+
+        tokens = text_token.encode('utf-8')
+        desired_vocab_size = opt.target_vocab_size
+
+        # Make assumption that your Text Only Has Printable Characters in The English Language
+        num_merges = desired_vocab_size - 256
+        ids = list(tokens)
+
+        merges = {}
+        for i in range(num_merges):
+            stats = get_stats(ids)
+            pair  = max(stats, key=stats.get)
+            idx = 256 + i
+            ids = merge(ids, pair, idx)
+            merges[pair] = idx
+
+        vocab = {idx: bytes([idx]) for idx in range(256)}
+        for (p0,p1), idx in merges.items():
+            vocab[idx] = vocab[p0] + vocab[p1]
+        vocab_size = desired_vocab_size
+        data = torch.tensor(encode_text_token_basic(text_token,merges), dtype=torch.long)
+    elif(opt.tokenization_strategy == 'GPT2'):
+        enc = tiktoken.get_encoding('gpt2')
+        vocab_size = 50257
+        data = torch.tensor(enc.encode(text), dtype=torch.long)
+
+    ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
+
     n = int(0.9 * len(data))  # first 90% will be train, rest val
     train_data = data[:n]
     val_data = data[n:]
@@ -79,7 +121,7 @@ def main():
 
     # create a PyTorch optimizer
     optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate)
-
+    
     for iter in range(opt.max_iters):
 
         # every once in a while evaluate the loss on train and val sets
@@ -96,7 +138,10 @@ def main():
         loss.backward()
         optimizer.step()
 
-    save_file = './models/test.pth'
+    save_file = './models/test_2.pth'
     torch.save(model.state_dict(), save_file)
+
+
 if __name__ == "__main__":
+    #tokenizer_test()
     main()

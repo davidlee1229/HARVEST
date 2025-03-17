@@ -2,6 +2,53 @@ import torch
 import torch.nn as nn
 from torch.nn import functional as F
 
+
+def get_stats(ids, counts=None):
+    """
+    Given a list of integers, return a dictionary of counts of consecutive pairs
+    Example: [1, 2, 3, 1, 2] -> {(1, 2): 2, (2, 3): 1, (3, 1): 1}
+    Optionally allows to update an existing dictionary of counts
+    """
+    counts = {} if counts is None else counts
+    for pair in zip(ids, ids[1:]): # iterate consecutive elements
+        counts[pair] = counts.get(pair, 0) + 1
+    return counts
+
+
+def decode_token_basic(ids,vocab_dict):
+    tokens = b"".join(vocab_dict[idx] for idx in ids)
+    text = tokens.decode('utf-8',errors='replace')
+    return text
+
+def encode_text_token_basic(text,merges):
+    tokens = list(text.encode('utf-8'))
+    while len(tokens) >= 2:
+        stats = get_stats(tokens)
+        pair = min(stats,key=lambda p :merges.get(p,float('inf')))
+        if pair not in merges:
+            break
+        idx = merges[pair]
+        tokens = merge(tokens, pair, idx)
+    return tokens
+
+
+def merge(ids, pair, idx):
+    """
+    In the list of integers (ids), replace all consecutive occurrences
+    of pair with the new integer token idx
+    Example: ids=[1, 2, 3, 1, 2], pair=(1, 2), idx=4 -> [4, 3, 4]
+    """
+    newids = []
+    i = 0
+    while i < len(ids):
+        # if not at the very last position AND the pair matches, replace it
+        if ids[i] == pair[0] and i < len(ids) - 1 and ids[i+1] == pair[1]:
+            newids.append(idx)
+            i += 2
+        else:
+            newids.append(ids[i])
+            i += 1
+    return newids
 # data loading
 def get_batch(split,train_data,val_data,opt):
     # generate a small batch of data of inputs x and targets y
