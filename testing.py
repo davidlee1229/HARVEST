@@ -3,6 +3,8 @@ import torch
 from model import GPTLanguageModel
 import argparse
 from utils import levenshtein_distance
+from rouge import Rouge
+
 
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
@@ -69,8 +71,13 @@ def main():
     with open(opt.testing_file_response, "w") as file:
         file.write(response)
     print(levenshtein_distance(text_test_answer, response))
+    rouge = Rouge()
+    scores = rouge.get_scores(response, text_test_answer)
+
+    print(scores)
 
 if __name__ == "__main__":
+
     main()
 
     
