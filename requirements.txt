@@ -8,4 +8,5 @@ scikit-image
 pandas
 seaborn
 argparse
-
+tiktoken
+rouge
