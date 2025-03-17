@@ -84,7 +84,7 @@ for iter in range(max_iters):
     loss.backward()
     optimizer.step()
 
-save_file = 'test.pth'
+save_file = 'models/test.pth'
 torch.save(model.state_dict(), save_file)
 
 # generate from the model
