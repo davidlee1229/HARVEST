@@ -138,7 +138,7 @@ def main():
         loss.backward()
         optimizer.step()
 
-    save_file = './models/test_2.pth'
+    save_file = opt.save_file
     torch.save(model.state_dict(), save_file)
 
 
