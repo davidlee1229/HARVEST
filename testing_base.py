@@ -65,7 +65,7 @@ def main():
 
     context = torch.tensor(encode(text_test_prompt), device='cuda:0').unsqueeze(dim=-1)
 
-    number_gen = len(text_test_answer)
+    number_gen = len(context)
     response = decode(model.generate(context, max_new_tokens=number_gen,block_size=opt.block_size)[0].tolist())
 
     with open(opt.testing_file_response, "w") as file:
