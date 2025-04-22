@@ -13,12 +13,13 @@ def parse_option():
     parser.add_argument('--block_size', type=int, default=256,
                         help='Size of blocks to process vocabulary')
     
-    parser.add_argument('--max_iters', type=int, default=256,
+    parser.add_argument('--max_iters', type=int, default=1024,
                         help='Max Iterations of the Training Process')
 
     parser.add_argument('--eval_interval', type=int, default=256,
-                        help='Max Iterations of the Training Process')
+                        help='Max Iterations of the Evaluation Process')
     
+    parser.add_argument('--eval_iters',type = int,default=200)
 
     # optimization
     parser.add_argument('--learning_rate', type=float, default=3e-4,
@@ -28,6 +29,8 @@ def parse_option():
     
     parser.add_argument('--momentum', type=float, default=0.9,
                         help='momentum')
+    parser.add_argument('--weight_decay', type=float, default=0.0,
+                        help='weight_decay 1e-4 ~ 1e-1')
 
     # model dataset
     parser.add_argument('--model', type=str, default='basic')
@@ -72,19 +75,26 @@ def main():
     train_data = data[:n]
     val_data = data[n:]
 
-    model = GPTLanguageModel(vocab_size, opt.n_embd, opt.block_size, opt.dropout, opt.device)
+    model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, opt.device, opt.n_layer)
     if(opt.ckpt != ''):
         model.load_state_dict(torch.load(opt.ckpt))
     model = model.to(opt.device)
 
 
     # create a PyTorch optimizer
-    optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate)
+    
+    if opt.optimizer == 'Adam':
+        optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, momentum = opt.momentum)
+    elif opt.optimizer == 'SGD':
+        optimizer = torch.optim.SGD(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, momentum = opt.momentum)
+    else:
+        raise ValueError(f"Unknown optimizer: {opt.optimizer}")
+
 
     for iter in range(opt.max_iters):
 
         # every once in a while evaluate the loss on train and val sets
-        if iter % opt.eval_interval == 0:
+        if iter % 20 == 0:
             losses = estimate_loss(opt,model,train_data,val_data)
             print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 

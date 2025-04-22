@@ -17,7 +17,7 @@ def parse_option():
     parser.add_argument('--block_size', type=int, default=256,
                         help='Size of blocks to process vocabulary')
     
-    parser.add_argument('--max_iters', type=int, default=256,
+    parser.add_argument('--max_iters', type=int, default=1024,
                         help='Max Iterations of the Training Process')
     parser.add_argument('--eval_iters', type=int, default=30,
                         help='Eval Iterations of the Training Process')
@@ -34,11 +34,13 @@ def parse_option():
     
     parser.add_argument('--momentum', type=float, default=0.9,
                         help='momentum')
+    parser.add_argument('--weight_decay', type=float, default=0.0,
+                        help='weight_decay 1e-4 ~ 1e-1')
 
     # model dataset
     parser.add_argument('--model', type=str, default='basic')
-    parser.add_argument('--tokenization_strategy', type=str, default='')
-    parser.add_argument('--save_file', type=str, default='./models/test.pth')
+    parser.add_argument('--tokenization_strategy', type=str, default='Char')
+    parser.add_argument('--save_file', type=str, default='./models/test_tokenizer.pth')
     parser.add_argument('--ckpt', type=str, default='')
     parser.add_argument('--optimizer', type=str, choices=['SGD', 'Adam'], default='SGD')
     parser.add_argument('--n_heads', type=int, default=6, help='Number of Heads in Attention Block')
@@ -60,15 +62,17 @@ def parse_option():
 
 def main():
     opt = parse_option()
-
+    print("-"*100) 
+    print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
-
     with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
         text_token = f.read()
-
+    print("done")
+    print("-"*100) 
+    print("training tokenizer..", end=" ")
     ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
-    if(opt.tokenization_strategy == ''):
+    if(opt.tokenization_strategy == 'Char'):
         ascii = string.printable
         chars = list(ascii)
         vocab_size = len(chars)
@@ -106,28 +110,42 @@ def main():
         enc = tiktoken.get_encoding('gpt2')
         vocab_size = 50257
         data = torch.tensor(enc.encode(text), dtype=torch.long)
+    else:
+        assert False, "no such tokenization strategy"
+    print("done")
 
     ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
-
+    print("-"*100) 
     n = int(0.9 * len(data))  # first 90% will be train, rest val
     train_data = data[:n]
     val_data = data[n:]
-
-    model = GPTLanguageModel(vocab_size, opt.n_embd, opt.block_size, opt.dropout, opt.device)
+    print("load model..", opt.model, end=" ")
+    model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, opt.device, opt.n_layer)
     if(opt.ckpt != ''):
         model.load_state_dict(torch.load(opt.ckpt))
     model = model.to(opt.device)
+    print("done")
 
-
-    # create a PyTorch optimizer
-    optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate)
     
+    # create a PyTorch optimizer
+    
+    if opt.optimizer == 'Adam':
+        optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, betas=(0.9, 0.999))
+    elif opt.optimizer == 'SGD':
+        optimizer = torch.optim.SGD(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, momentum = opt.momentum)
+    else:
+        raise ValueError(f"Unknown optimizer: {opt.optimizer}")
+
+
+    print("-"*100)    
+    print("training model start")
+
     for iter in range(opt.max_iters):
 
         # every once in a while evaluate the loss on train and val sets
-        if iter % opt.eval_interval == 0:
+        if iter % 100 == 0:
             losses = estimate_loss(opt,model,train_data,val_data)
-            print(f"step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
+            print(f"\t step {iter}: train loss {losses['train']:.4f}, val loss {losses['val']:.4f}")
 
         # sample a batch of data
         xb, yb = get_batch('train',train_data,val_data,opt)
@@ -140,7 +158,7 @@ def main():
 
     save_file = opt.save_file
     torch.save(model.state_dict(), save_file)
-
+    print("training model done")
 
 if __name__ == "__main__":
     #tokenizer_test()

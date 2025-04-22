@@ -93,8 +93,8 @@ def estimate_loss(opt,model,train_data,val_data):
     out = {}
     model.eval()
     for split in ['train', 'val']:
-        losses = torch.zeros(opt.eval_iters)
-        for k in range(opt.eval_iters):
+        losses = torch.zeros(opt.eval_interval)
+        for k in range(opt.eval_interval):
             X, Y = get_batch(split,train_data,val_data,opt)
             logits, loss = model(X, Y)
             losses[k] = loss.item()

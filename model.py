@@ -45,12 +45,12 @@ class MultiHeadAttention(nn.Module):
 class FeedFoward(nn.Module):
     """ a simple linear layer followed by a non-linearity """
 
-    def __init__(self, n_embd, dropout):
+    def __init__(self, n_embd, n_head, dropout):
         super().__init__()
         self.net = nn.Sequential(
-            nn.Linear(n_embd, 4 * n_embd),
+            nn.Linear(n_embd, n_head * n_embd),
             nn.ReLU(),
-            nn.Linear(4 * n_embd, n_embd),
+            nn.Linear(n_head * n_embd, n_embd),
             nn.Dropout(dropout),
         )
 
@@ -65,7 +65,7 @@ class Block(nn.Module):
         super().__init__()
         head_size = n_embd // n_head
         self.sa = MultiHeadAttention(n_embd, n_head, head_size, block_size, dropout)
-        self.ffwd = FeedFoward(n_embd,dropout)
+        self.ffwd = FeedFoward(n_embd, n_head, dropout)
         self.ln1 = nn.LayerNorm(n_embd)
         self.ln2 = nn.LayerNorm(n_embd)
 
@@ -76,18 +76,26 @@ class Block(nn.Module):
 # super simple bigram model
 class GPTLanguageModel(nn.Module):
 
-    def __init__(self,vocab_size,n_embd,block_size,dropout,device):
+    def __init__(self,vocab_size,n_embd,n_head,block_size,dropout,device,n_layer):
         super().__init__()
         # each token directly reads off the logits for the next token from a lookup table
         self.token_embedding_table = nn.Embedding(vocab_size, n_embd)
         self.position_embedding_table = nn.Embedding(block_size,n_embd)
-        self.sa_head = MultiHeadAttention(n_embd, 4, n_embd//4, block_size,dropout)
-        self.ffwd = FeedFoward(n_embd,dropout)
-        self.blocks = nn.Sequential(
-            Block(n_embd,n_head=4, block_size=block_size,dropout=dropout),
-            Block(n_embd,n_head=4, block_size=block_size,dropout=dropout),
-            Block(n_embd,n_head=4, block_size=block_size,dropout=dropout),
-        )
+        self.sa_head = MultiHeadAttention(n_embd, n_head, n_embd//n_head, block_size,dropout)
+        self.ffwd = FeedFoward(n_embd,n_head, dropout)
+        
+#         self.blocks = nn.Sequential(
+#             Block(n_embd,n_head=n_head, block_size=block_size,dropout=dropout),
+#             Block(n_embd,n_head=n_head, block_size=block_size,dropout=dropout),
+#             Block(n_embd,n_head=n_head, block_size=block_size,dropout=dropout),
+#         )
+        
+        self.blocks = nn.Sequential(*[
+            Block(n_embd,n_head=n_head, block_size=block_size,dropout=dropout)
+            for _ in range(n_layer)
+        ])
+
+        
         self.lm_head = nn.Linear(n_embd,vocab_size)
         self.device = device
         

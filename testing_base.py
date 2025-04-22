@@ -65,16 +65,15 @@ def main():
 
     context = torch.tensor(encode(text_test_prompt), device='cuda:0').unsqueeze(dim=-1)
 
-    number_gen = len(context)
+    number_gen = len(text_test_answer)
     response = decode(model.generate(context, max_new_tokens=number_gen,block_size=opt.block_size)[0].tolist())
 
     with open(opt.testing_file_response, "w") as file:
         file.write(response)
-    print(levenshtein_distance(text_test_answer, response))
+    print("Levenshtein Distance : ",levenshtein_distance(text_test_answer, response))
     rouge = Rouge()
     scores = rouge.get_scores(response, text_test_answer)
-
-    print(scores)
+    print("Rouge Test:", scores)
 
 
 

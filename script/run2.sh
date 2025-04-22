@@ -1,0 +1,9 @@
+python training_tokenizer.py --dropout 0 --save_file './models/model_dropout_0.pth' #> ./text/model_dropout_0.txt
+python training_tokenizer.py --dropout 0.1 --save_file './models/model_dropout_01.pth' #> ./text/model_dropout_01.txt
+python training_tokenizer.py --dropout 0.2 --save_file './models/model_dropout_02.pth' #> ./text/model_dropout_02.txt
+python training_tokenizer.py --dropout 0.4 --save_file './models/model_dropout_04.pth' #> ./text/model_dropout_04.txt
+python training_tokenizer.py --dropout 0.8 --save_file './models/model_dropout_08.pth' #> ./text/model_dropout_08.txt
+python training_tokenizer.py --momentum 0.9 --save_file './models/model_momentum_09.pth' #> ./text/model_momentum_09.txt
+python training_tokenizer.py --momentum 0.4 --save_file './models/model_momentum_04.pth' #> ./text/model_momentum_04.txt
+python training_tokenizer.py --momentum 0.2 --save_file './models/model_momentum_02.pth' #> ./text/model_momentum_02.txt
+python training_tokenizer.py --momentum 0 --save_file './models/model_momentum_0.pth' #> ./text/model_momentum_0.txt
