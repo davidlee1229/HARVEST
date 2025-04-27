@@ -1,10 +1,10 @@
-python training_tokenizer.py --n_heads 6 --save_file './models/model_n_heads_6.pth' #> ./text/model_n_heads_6.txt
-python training_tokenizer.py --n_heads 3 --save_file './models/model_n_heads_3.pth' #> ./text/model_n_heads_3.txt
-python training_tokenizer.py --n_layer 6 --save_file './models/model_n_layer_6.pth' #> ./text/model_n_layer_6.txt
-python training_tokenizer.py --n_layer 3 --save_file './models/model_n_layer_3.pth' #> ./text/model_n_layer_3.txt
-python training_tokenizer.py --n_embd 384 --save_file './models/model_n_embd_384.pth' #> ./text/model_n_embd_384.txt
-python training_tokenizer.py --n_embd 192 --save_file './models/model_n_embd_192.pth' #> ./text/model_n_embd_192.txt
-python training_tokenizer.py --weight_decay 1e-4 --save_file './models/model_weight_decay_1e-4.pth' #> ./text/model_weight_decay_1e-4.txt
-python training_tokenizer.py --weight_decay 1e-3 --save_file './models/model_weight_decay_1e-3.pth' #> ./text/model_weight_decay_1e-3.txt
-python training_tokenizer.py --weight_decay 1e-2 --save_file './models/model_weight_decay_1e-2.pth' #> ./text/model_weight_decay_1e-2.txt
-python training_tokenizer.py --weight_decay 1e-1 --save_file './models/model_weight_decay_1e-1.pth' #> ./text/model_weight_decay_1e-1.txt
+python training_tokenizer.py --n_heads 6 --n_layer 6 --save_file './models/model_n_heads_6_n_layer_6.pth' 
+python training_tokenizer.py --n_heads 3 --n_layer 6 --save_file './models/model_n_heads_3_n_layer_6.pth' 
+python training_tokenizer.py --n_heads 6 --n_layer 3 --save_file './models/model_n_heads_6_n_layer_3.pth' 
+python training_tokenizer.py --n_heads 3 --n_layer 3 --save_file './models/model_n_heads_3_n_layer_3.pth' 
+python training_tokenizer.py --n_embd 384 --save_file './models/model_n_embd_384.pth'
+python training_tokenizer.py --n_embd 192 --save_file './models/model_n_embd_192.pth'
+python training_tokenizer.py --weight_decay 1e-4 --save_file './models/model_weight_decay_1e-4.pth'
+python training_tokenizer.py --weight_decay 1e-3 --save_file './models/model_weight_decay_1e-3.pth'
+python training_tokenizer.py --weight_decay 1e-2 --save_file './models/model_weight_decay_1e-2.pth'
+python training_tokenizer.py --weight_decay 1e-1 --save_file './models/model_weight_decay_1e-1.pth'

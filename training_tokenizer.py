@@ -6,46 +6,44 @@ import argparse
 import string
 from utils import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
 import tiktoken
+import numpy as np
+import random
+
+def set_seed(seed):
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
 
-    parser.add_argument('--batch_size', type=int, default=256,
-                        help='batch_size')
-    parser.add_argument('--target_vocab_size', type=int, default=400,
-                        help='target vocab size')
-    parser.add_argument('--block_size', type=int, default=256,
-                        help='Size of blocks to process vocabulary')
-    
-    parser.add_argument('--max_iters', type=int, default=1024,
-                        help='Max Iterations of the Training Process')
-    parser.add_argument('--eval_iters', type=int, default=30,
-                        help='Eval Iterations of the Training Process')
-
-    parser.add_argument('--eval_interval', type=int, default=256,
-                        help='Max Iterations of the Training Process')
+    parser.add_argument('--batch_size',        type=int, default=256,        help='batch_size')
+    parser.add_argument('--target_vocab_size', type=int, default=400, help='target vocab size')
+    parser.add_argument('--block_size',        type=int, default=256,        help='Size of blocks to process vocabulary')
+    parser.add_argument('--max_iters',         type=int, default=1024,        help='Max Iterations of the Training Process')
+    parser.add_argument('--eval_iters',        type=int, default=30 ,        help='Eval Iterations of the Training Process')
+    parser.add_argument('--eval_interval',     type=int, default=256,     help='Max Iterations of the Training Process')
     
 
     # optimization
-    parser.add_argument('--learning_rate', type=float, default=3e-4,
-                        help='learning rate')
-    parser.add_argument('--dropout', type=float, default=0.2,
-                        help='dropout')
-    
-    parser.add_argument('--momentum', type=float, default=0.9,
-                        help='momentum')
-    parser.add_argument('--weight_decay', type=float, default=0.0,
-                        help='weight_decay 1e-4 ~ 1e-1')
-
+    parser.add_argument('--learning_rate', type=float, default=3e-4,  help='learning rate')
+    parser.add_argument('--dropout', type=float, default=0.2,         help='dropout')
+    parser.add_argument('--momentum', type=float, default=0.9,        help='momentum')
+    parser.add_argument('--weight_decay', type=float, default=0.0,    help='weight_decay 1e-4 ~ 1e-1')
+            
     # model dataset
     parser.add_argument('--model', type=str, default='basic')
+    parser.add_argument('--n_heads', type=int, default=6,             help='Number of Heads in Attention Block')
+    parser.add_argument('--n_layer', type=int, default=6,             help='Number of Layers in Attention Block')
+    parser.add_argument('--n_embd', type=int, default=384,            help='Embedding dimension')
     parser.add_argument('--tokenization_strategy', type=str, default='Char')
     parser.add_argument('--save_file', type=str, default='./models/test_tokenizer.pth')
     parser.add_argument('--ckpt', type=str, default='')
     parser.add_argument('--optimizer', type=str, choices=['SGD', 'Adam'], default='SGD')
-    parser.add_argument('--n_heads', type=int, default=6, help='Number of Heads in Attention Block')
-    parser.add_argument('--n_layer', type=int, default=6, help='Number of Layers in Attention Block')
-    parser.add_argument('--n_embd', type=int, default=384, help='Embedding dimension')
     parser.add_argument('--loss', type=str, default='NLL')
     parser.add_argument('--training_file', type=str, default='./train_data/shakespeare.txt')
     parser.add_argument('--training_file_tokenizer', type=str, default='./train_data/shakespeare.txt')
@@ -63,6 +61,7 @@ def parse_option():
 def main():
     opt = parse_option()
     print("-"*100) 
+    set_seed(42)
     print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
@@ -70,26 +69,23 @@ def main():
         text_token = f.read()
     print("done")
     print("-"*100) 
+    
+    
+    
     print("training tokenizer..", end=" ")
-    ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
     if(opt.tokenization_strategy == 'Char'):
         ascii = string.printable
         chars = list(ascii)
         vocab_size = len(chars)
-        # create a mapping from characters to integers
         stoi = {ch: i for i, ch in enumerate(chars)}
         itos = {i: ch for i, ch in enumerate(chars)}
-        encode = lambda s: [stoi[c] for c in s]  # encoder: take a string, output a list of integers
-        decode = lambda l: ''.join([itos[i] for i in l])  # decoder: take a list of integers, output a string
+        encode = lambda s: [stoi[c] for c in s]
+        decode = lambda l: ''.join([itos[i] for i in l])
         data = torch.tensor(encode(text), dtype=torch.long)
-    elif(opt.tokenization_strategy == 'BPE'):
-        ######################################### We want to merge pairs of encodings together to summarize alphabet ##########
-        # Start out with Unicode Encoding
 
+    elif(opt.tokenization_strategy == 'BPE'):
         tokens = text_token.encode('utf-8')
         desired_vocab_size = opt.target_vocab_size
-
-        # Make assumption that your Text Only Has Printable Characters in The English Language
         num_merges = desired_vocab_size - 256
         ids = list(tokens)
 
@@ -113,14 +109,14 @@ def main():
     else:
         assert False, "no such tokenization strategy"
     print("done")
-
-    ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
-    print("-"*100) 
+    print("-"*100)    
+    
     n = int(0.9 * len(data))  # first 90% will be train, rest val
     train_data = data[:n]
     val_data = data[n:]
     print("load model..", opt.model, end=" ")
     model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, opt.device, opt.n_layer)
+    # model = model.to(torch.float16)
     if(opt.ckpt != ''):
         model.load_state_dict(torch.load(opt.ckpt))
     model = model.to(opt.device)
