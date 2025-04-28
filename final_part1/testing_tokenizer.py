@@ -1,6 +1,6 @@
 import torch.nn as nn
 import torch
-from model import GPTLanguageModel
+from final_part1.model import GPTLanguageModel
 import argparse
 from utils import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
 from rouge import Rouge

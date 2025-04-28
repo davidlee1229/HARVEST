@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
-from model import GPTLanguageModel
+from final_part1.model import GPTLanguageModel
 import argparse
 from utils import get_batch, estimate_loss, levenshtein_distance
 import string
