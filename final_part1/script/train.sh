@@ -1,27 +1,27 @@
-python training_tokenizer.py --tokenization_strategy Char   --save_file './models/model_tokenization_Char.pth' 
-python training_tokenizer.py --tokenization_strategy BPE    --save_file './models/model_tokenization_BPE.pth' 
-python training_tokenizer.py --tokenization_strategy GPT2   --save_file './models/model_tokenization_GPT2.pth'
+# python training_tokenizer.py --tokenization_strategy Char   --save_file './models/model_tokenization_Char.pth' 
+# python training_tokenizer.py --tokenization_strategy BPE    --save_file './models/model_tokenization_BPE.pth' 
+# python training_tokenizer.py --tokenization_strategy GPT2   --save_file './models/model_tokenization_GPT2.pth'
 
-python training_tokenizer.py --block_size 1024              --save_file './models/model_block_size_1024.pth'
-python training_tokenizer.py --block_size 512               --save_file './models/model_block_size_512.pth' 
-python training_tokenizer.py --block_size 256               --save_file './models/model_block_size_256.pth' 
-python training_tokenizer.py --block_size 128               --save_file './models/model_block_size_128.pth' 
-
-python training_tokenizer.py --learning_rate 3e-1           --save_file './models/model_learning_r_3e-1.pth'
-python training_tokenizer.py --learning_rate 3e-2           --save_file './models/model_learning_r_3e-2.pth'
-python training_tokenizer.py --learning_rate 3e-3           --save_file './models/model_learning_r_3e-3.pth'
-python training_tokenizer.py --learning_rate 3e-4           --save_file './models/model_learning_r_3e-4.pth'
-python training_tokenizer.py --learning_rate 3e-5           --save_file './models/model_learning_r_3e-5.pth'
-python training_tokenizer.py --learning_rate 3e-6           --save_file './models/model_learning_r_3e-6.pth'
-
-python training_tokenizer.py --optimizer SGD                --save_file './models/model_optimizer_SGD.pth'
 python training_tokenizer.py --optimizer AdamW              --save_file './models/model_optimizer_AdamW.pth'
+python training_tokenizer.py --optimizer SGD                --save_file './models/model_optimizer_SGD.pth'
+
+python training_tokenizer.py --learning_rate 3e-3                  --save_file './models/model_learning_AdamW_r_3e-3.pth'
+python training_tokenizer.py --learning_rate 3e-4                  --save_file './models/model_learning_AdamW_r_3e-4.pth'
+python training_tokenizer.py --learning_rate 3e-5                  --save_file './models/model_learning_AdamW_r_3e-5.pth'
+python training_tokenizer.py --learning_rate 3e-6                  --save_file './models/model_learning_AdamW_r_3e-6.pth'
+
+python training_tokenizer.py --optimizer SGD --learning_rate 3e-3  --save_file './models/model_learning_SGD_r_3e-3.pth'
+python training_tokenizer.py --optimizer SGD --learning_rate 3e-4  --save_file './models/model_learning_SGD_r_3e-4.pth'
+python training_tokenizer.py --optimizer SGD --learning_rate 3e-5  --save_file './models/model_learning_SGD_r_3e-5.pth'
+python training_tokenizer.py --optimizer SGD --learning_rate 3e-6  --save_file './models/model_learning_SGD_r_3e-6.pth'
 
 # python training_tokenizer.py --dropout 0.0                  --save_file './models/model_dropout_0.pth' 
 # python training_tokenizer.py --dropout 0.1                  --save_file './models/model_dropout_01.pth'
 # python training_tokenizer.py --dropout 0.2                  --save_file './models/model_dropout_02.pth'
 # python training_tokenizer.py --dropout 0.3                  --save_file './models/model_dropout_03.pth'
 # python training_tokenizer.py --dropout 0.4                  --save_file './models/model_dropout_04.pth'
+
+#########################################################################################################################
 
 # python training_tokenizer.py --momentum 0.0                 --save_file './models/model_momentum_0.pth'
 # python training_tokenizer.py --momentum 0.2                 --save_file './models/model_momentum_02.pth'
