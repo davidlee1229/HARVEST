@@ -1,10 +1,10 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
-from ..model import GPTLanguageModel
+from model_1 import GPTLanguageModel
 import argparse
 import string
-from ..utils import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
+from utils_1 import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
 import tiktoken
 import numpy as np
 import random
