@@ -3,5 +3,4 @@ models/
 .ipynb_checkpoints/
 .idea/
 rouge/
-test_data/
 logs/
