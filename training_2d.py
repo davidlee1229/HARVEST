@@ -1,7 +1,7 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
-from final_part1.model import GPTLanguageModel
+from model import GPTLanguageModel
 import argparse
 import string
 from utils import get_stats, merge, encode_text_token_basic
