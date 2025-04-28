@@ -21,39 +21,36 @@ def set_seed(seed):
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
 
-    parser.add_argument('--batch_size',        type=int, default=256,        help='batch_size')
-    parser.add_argument('--target_vocab_size', type=int, default=400, help='target vocab size')
-    parser.add_argument('--block_size',        type=int, default=256,        help='Size of blocks to process vocabulary')
-    parser.add_argument('--max_iters',         type=int, default=1024,        help='Max Iterations of the Training Process')
-    parser.add_argument('--eval_iters',        type=int, default=30 ,        help='Eval Iterations of the Training Process')
-    parser.add_argument('--eval_interval',     type=int, default=256,     help='Max Iterations of the Training Process')
+    parser.add_argument('--batch_size'             ,    type=int  ,   default=256 ,   help='batch_size'                               )
+    parser.add_argument('--target_vocab_size'      ,    type=int  ,   default=500 ,   help='target vocab size'                        )
+    parser.add_argument('--block_size'             ,    type=int  ,   default=256 ,   help='Size of blocks to process vocabulary'     )
+    parser.add_argument('--max_iters'              ,    type=int  ,   default=1024,   help='Max Iterations of the Training Process'   )
+    parser.add_argument('--eval_iters'             ,    type=int  ,   default=30  ,   help='Eval Iterations of the Training Process'  )
+    parser.add_argument('--eval_interval'          ,    type=int  ,   default=30  ,   help='Max Iterations of the Training Process'   )
     
 
     # optimization
-    parser.add_argument('--learning_rate', type=float, default=3e-4,  help='learning rate')
-    parser.add_argument('--dropout', type=float, default=0.2,         help='dropout')
-    parser.add_argument('--momentum', type=float, default=0.9,        help='momentum')
-    parser.add_argument('--weight_decay', type=float, default=0.0,    help='weight_decay 1e-4 ~ 1e-1')
+    parser.add_argument('--learning_rate'          ,    type=float,   default=3e-4,   help='learning rate'           )
+    parser.add_argument('--dropout'                ,    type=float,   default=0.2 ,   help='dropout'                 )
+    parser.add_argument('--momentum'               ,    type=float,   default=0.9 ,   help='momentum'                )
+    parser.add_argument('--weight_decay'           ,    type=float,   default=1e-2,   help='weight_decay 1e-4 ~ 1e-1')
             
     # model dataset
-    parser.add_argument('--model', type=str, default='basic')
-    parser.add_argument('--n_heads', type=int, default=6,             help='Number of Heads in Attention Block')
-    parser.add_argument('--n_layer', type=int, default=6,             help='Number of Layers in Attention Block')
-    parser.add_argument('--n_embd', type=int, default=384,            help='Embedding dimension')
-    parser.add_argument('--tokenization_strategy', type=str, default='Char')
-    parser.add_argument('--save_file', type=str, default='./models/test_tokenizer.pth')
-    parser.add_argument('--ckpt', type=str, default='')
-    parser.add_argument('--optimizer', type=str, choices=['SGD', 'Adam'], default='SGD')
-    parser.add_argument('--loss', type=str, default='NLL')
-    parser.add_argument('--training_file', type=str, default='./train_data/shakespeare.txt')
-    parser.add_argument('--training_file_tokenizer', type=str, default='./train_data/shakespeare.txt')
-    parser.add_argument('--device', type=str, default='cuda:0')
-    parser.add_argument('--dataset', type=str, default='shakespeare',choices=['shakespeare'], help='dataset')
-
-
+    parser.add_argument('--device'                 ,    type=str  ,   default='cuda:0'                                                  )
+    parser.add_argument('--model'                  ,    type=str  ,   default='basic'                                                   )
+    parser.add_argument('--loss'                   ,    type=str  ,   default='NLL'                                                     )
+    parser.add_argument('--tokenization_strategy'  ,    type=str  ,   default='GPT2'                                                    )
+    parser.add_argument('--optimizer'              ,    type=str  ,   default='SGD'        ,  choices=['SGD', 'AdamW']                  )
+    parser.add_argument('--dataset'                ,    type=str  ,   default='shakespeare',  choices=['shakespeare'], help='dataset'   )
+    parser.add_argument('--n_heads'                ,    type=int  ,   default=6            ,  help='Number of Heads in Attention Block' )
+    parser.add_argument('--n_layer'                ,    type=int  ,   default=6            ,  help='Number of Layers in Attention Block')
+    parser.add_argument('--n_embd'                 ,    type=int  ,   default=384          ,  help='Embedding dimension'                )
+    parser.add_argument('--ckpt'                   ,    type=str  ,   default=''                                                        )
+    parser.add_argument('--training_file_tokenizer',    type=str  ,   default='./train_data/shakespeare.txt'                            )
+    parser.add_argument('--training_file'          ,    type=str  ,   default='./train_data/shakespeare.txt'                            )
+    parser.add_argument('--save_file'              ,    type=str  ,   default='./models/test_tokenizer.pth'                             )
 
     opt = parser.parse_args()
-
 
     return opt
 
@@ -125,8 +122,8 @@ def main():
     
     # create a PyTorch optimizer
     
-    if opt.optimizer == 'Adam':
-        optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, betas=(0.9, 0.999))
+    if opt.optimizer == 'AdamW':
+        optimizer = torch.optim.AdamW(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay)
     elif opt.optimizer == 'SGD':
         optimizer = torch.optim.SGD(model.parameters(), lr=opt.learning_rate, weight_decay=opt.weight_decay, momentum = opt.momentum)
     else:
