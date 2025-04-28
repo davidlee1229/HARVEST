@@ -4,3 +4,4 @@ models/
 .idea/
 rouge/
 logs/
+bin/
