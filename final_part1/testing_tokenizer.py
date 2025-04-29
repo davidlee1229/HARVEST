@@ -1,8 +1,8 @@
 import torch.nn as nn
 import torch
-from model import GPTLanguageModel
+from model_1 import GPTLanguageModel
 import argparse
-from utils import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
+from utils_1 import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
 from rouge import Rouge
 import string
 import tiktoken
@@ -59,10 +59,11 @@ def parse_option():
     return opt
 
 def evaluate_all():
-    print("-" * 100)
     set_seed(42)
+    print("#"*100)
     opt = parse_option()
-
+    print("-"*100) 
+    
     prompt_files = sorted(glob.glob('./test_data/test_prompt_*.txt'))
     answer_files = sorted(glob.glob('./test_data/test_answer_*.txt'))
     response_files = sorted(glob.glob('./test_data/test_response_*.txt'))
@@ -150,15 +151,13 @@ def evaluate_all():
         except Exception as e:
             print(f"ROUGE scoring error for {p_file}: {e}")
 
-    print(f"\nAverage Levenshtein Distance: {mean(lev_scores):.2f}")
+    print(f"Average Levenshtein Distance: {mean(lev_scores):.2f}")
     print(f"Average ROUGE-1 F1: {mean(rouge_1):.4f}")
     print(f"Average ROUGE-2 F1: {mean(rouge_2):.4f}")
     print(f"Average ROUGE-L F1: {mean(rouge_l):.4f}")
-    print("-" * 100)
 
 def main():
     evaluate_all()
-    print("-"*100) 
 
 if __name__ == "__main__":
 

@@ -39,7 +39,7 @@ def parse_option():
     parser.add_argument('--model'                  ,    type=str  ,   default='basic'                                                   )
     parser.add_argument('--loss'                   ,    type=str  ,   default='NLL'                                                     )
     parser.add_argument('--tokenization_strategy'  ,    type=str  ,   default='GPT2'                                                    )
-    parser.add_argument('--optimizer'              ,    type=str  ,   default='SGD'        ,  choices=['SGD', 'AdamW']                  )
+    parser.add_argument('--optimizer'              ,    type=str  ,   default='AdamW'      ,  choices=['SGD', 'AdamW']                  )
     parser.add_argument('--training_file_tokenizer',    type=str  ,   default='./train_data/shakespeare.txt'                            )
     parser.add_argument('--training_file'          ,    type=str  ,   default='./train_data/shakespeare.txt'                            )
     parser.add_argument('--save_file'              ,    type=str  ,   default='./models/test_tokenizer.pth'                             )
@@ -48,11 +48,19 @@ def parse_option():
     parser.add_argument('--ckpt'                   ,    type=str  ,   default=''                                                        )
 
     opt = parser.parse_args()
+    
+    # Print only options that differ from defaults
+    default_opt = parser.parse_args([])  # Parses with default args
+    print("Options that differ from default:")
+    for key, value in vars(opt).items():
+        if getattr(default_opt, key) != value:
+            print(f"  {key}: {value}")
 
     return opt
 
 
 def main():
+    print("#"*100)
     opt = parse_option()
     print("-"*100) 
     set_seed(42)
@@ -62,7 +70,6 @@ def main():
     with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
         text_token = f.read()
     print("done")
-    print("-"*100) 
     
     
     
@@ -102,8 +109,7 @@ def main():
         data = torch.tensor(enc.encode(text), dtype=torch.long)
     else:
         assert False, "no such tokenization strategy"
-    print("done")
-    print("-"*100)    
+    print("done")   
     
     n = int(0.9 * len(data))  # first 90% will be train, rest val
     train_data = data[:n]
@@ -127,7 +133,6 @@ def main():
         raise ValueError(f"Unknown optimizer: {opt.optimizer}")
 
 
-    print("-"*100)    
     print("training model start")
 
     for iter in range(opt.max_iters):
