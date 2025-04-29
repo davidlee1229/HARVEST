@@ -36,12 +36,16 @@ Presented in ~/Ming-yu-Lee/final_part2/bias_generate/clean_txt, is the generted 
 1. Generate Biased Text file
 ```bash
 cd ~/Ming-yu-Lee/final_part2
-bash script/bias.sh
+python ./bias_generate/bias.py
 ```
-2. Extract Latent vectors
-3. 2D Visulaize Latent Vectors - PCA
-4. 2D Visulaize Latent Vectors - t-SNE
-
+2. Train Model with Clean and Biased text file
+```bash
+bash script/train.sh
+```
+3. 2D Visulaize Latent Vectors
+```bash
+bash script/2d_bias.sh
+```
 
 ## Acknowledgements/Resources
 

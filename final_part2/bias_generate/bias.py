@@ -23,7 +23,7 @@ ascii_art = pyfiglet.figlet_format("HARVEST")
 print(ascii_art)
 print("#" * 100)
 
-window_size = int(input("[sys]\tEnter the size of the window: "))
+window_size = 100
 # window_size = 100  # number of tokens before and after
 
 # 메뉴

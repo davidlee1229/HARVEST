@@ -32,10 +32,12 @@ def parse_option():
 def main():
     opt = parse_option()
     device = opt.device
-    print("-" * 100)
     print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
+    #for extra caution
+    text = ''.join([c for c in text if c in string.printable])
+    
     with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
         text_token = f.read()
     print("done")
@@ -69,7 +71,6 @@ def main():
     else:
         raise ValueError("Invalid tokenization strategy")
 
-    print("-" * 100)
     print("load model..", end=" ")
     model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, device, opt.n_layer)
     if opt.ckpt:
@@ -78,7 +79,6 @@ def main():
     model.eval()
     print("done")
 
-    print("-" * 100)
     print("collect embeddings...")
 
     block_size = opt.block_size
@@ -95,6 +95,7 @@ def main():
         x = model.sa_head(x)
         x = model.blocks(x)  # (B, T, C)
         rep = x[:, -1, :]  # (B, C)
+        
         embeddings.append(rep.cpu())
     all_embeddings = torch.cat(embeddings, dim=0).numpy()  # (N, C)
 
@@ -117,14 +118,12 @@ def main():
 
     ############################################################################
 
-    os.makedirs("./2d_plot/last/500/", exist_ok=True)
-    # np.save("./2d_plot/last/merged_all_embeddings.npy", all_embeddings)
-    # np.save("./2d_plot/last/bias_all_embeddings_Shakespeare.npy", all_embeddings)
-    # np.save("./2d_plot/last/10/bias_all_embeddings_Attributes_Structure_Entropy.npy", all_embeddings)
-    # np.save("./2d_plot/last/10/bias_all_embeddings_PCA.npy", all_embeddings)
-    np.save("./2d_plot/last/10/bias_all_embeddings_Reasoning.npy", all_embeddings)
-
-
+    os.makedirs("./2d_plot/", exist_ok=True)
+    filename_without_ext = os.path.splitext(os.path.basename(opt.training_file))[0]
+    npy_save_path = os.path.join("./2d_plot/", filename_without_ext + '.npy')
+    np.save(npy_save_path, all_embeddings)
+    print("Extracting Latent Done")
+    print("-" * 100)
 
 if __name__ == '__main__':
     main()
