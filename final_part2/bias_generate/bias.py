@@ -1,18 +1,44 @@
 import os
 import re
 from pathlib import Path
+import pyfiglet
+import threading
+import time
+
+
+def spinner_task():
+    spinner = ['|', '/', '-', '\\']
+    idx = 0
+    while spinning:
+        print(spinner[idx % len(spinner)], end='\r[sys]\tBiasing.. ', flush=True)
+        idx += 1
+        time.sleep(0.1)
+
 
 # Settings
 input_dir = Path("./bias_generate/clean_txt")
-window_size = int(input("Enter the size of the window: "))
+
+print("#" * 100)
+ascii_art = pyfiglet.figlet_format("HARVEST")
+print(ascii_art)
+print("#" * 100)
+
+window_size = int(input("[sys]\tEnter the size of the window: "))
 # window_size = 100  # number of tokens before and after
 
 # 메뉴
-print("Select a subject to extract biased dataset for training:")
-print("1) Attributes, Structure, & Entropy")
-print("2) PCA")
-print("3) Reasoning")
-choice = input("Enter the number of the subject: ")
+print("[sys]\tSelect a subject to extract biased dataset for training:")
+print("\t1) Attributes, Structure, & Entropy")
+print("\t2) PCA")
+print("\t3) Reasoning")
+choice = input("[sys]\tEnter the number of the subject: ")
+
+spinning = True
+print("[sys]\tBiasing..", end=' ', flush=True)
+spinner_thread = threading.Thread(target=spinner_task)
+spinner_thread.start()
+
+      
 if choice == "1":
     keyword_list = [
         "Attribute","Structure", "Array", "Graph", "Binary Tree", "Decision Tree", "Entropy", "Information Gain"
@@ -29,7 +55,9 @@ elif choice == "3":
     ]
     output_file = Path("./bias_generate/bias_txt/"+str(window_size)+"_bias_Reasoning.txt")
 else:
-    print("Invalid choice or not implemented yet.")
+    print("[sys]\tInvalid choice or not implemented yet.")
+    spinning = False
+    spinner_thread.join()
     exit()
 
 # 모든 텍스트 합치기
@@ -64,8 +92,12 @@ for kw in keyword_list:
 with open(output_file, "w", encoding="utf-8") as f:
     for segment in extracted_windows:
         f.write(segment + "\n")
+spinning = False
+spinner_thread.join()
 
-print(f"Done! Extracted {len(extracted_windows)} segments.")
-print(f"Output saved to: {output_file}")
+print(f"\n[sys]\tDone! Extracted {len(extracted_windows)} segments.")
+print(f"[sys]\tOutput saved to: {output_file}")
+
+print(f"[sys]\tGood-bye~")
 
 # with open("/home/mlee864/aifirst/clean_txt/merged_all_text.txt", "w", encoding="utf-8") as f: f.write(all_text)
