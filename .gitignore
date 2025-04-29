@@ -6,3 +6,4 @@ rouge/
 logs/
 bin/
 final_part1/test_data/*
+final_part2/bias_generate/bias_txt/*
