@@ -5,3 +5,4 @@ models/
 rouge/
 logs/
 bin/
+final_part1/test_data/*
