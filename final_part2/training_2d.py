@@ -1,10 +1,10 @@
 import torch
 import torch.nn as nn
 from torch.nn import functional as F
-from model import GPTLanguageModel
+from model_2 import GPTLanguageModel
 import argparse
 import string
-from utils import get_stats, merge, encode_text_token_basic
+from utils_2 import get_stats, merge, encode_text_token_basic
 import tiktoken
 from sklearn.manifold import TSNE
 import matplotlib.pyplot as plt
@@ -94,17 +94,12 @@ def main():
         x = tok_emb + pos_emb
         x = model.sa_head(x)
         x = model.blocks(x)  # (B, T, C)
-
-        # 1) last token
         rep = x[:, -1, :]  # (B, C)
-
-        # 2) seq mean
-        # rep = x.mean(dim=1)
-
         embeddings.append(rep.cpu())
-
     all_embeddings = torch.cat(embeddings, dim=0).numpy()  # (N, C)
 
+    ############################################################################
+    
 #     print("project to 2D using t-SNE...")
 #     tsne = TSNE(n_components=2, perplexity=30, learning_rate=200, init='pca')
 #     z = tsne.fit_transform(all_embeddings)
@@ -120,6 +115,7 @@ def main():
 #     plt.savefig("tsne_output_bias_tuned.png", dpi=300)
 #     plt.close()
 
+    ############################################################################
 
     os.makedirs("./2d_plot/last/500/", exist_ok=True)
     # np.save("./2d_plot/last/merged_all_embeddings.npy", all_embeddings)

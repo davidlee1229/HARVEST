@@ -1,0 +1,440 @@
+Lecture 07: Data Dimensionality Reduction
+
+Announcements and Upcoming Deadlines
+
+1. Complete the survey this week
+
+Upcoming Deadlines:
+
+2. Lab 1 starts this week
+
+Survey:
+
+3. Hw 2 will be released this week
+
+Thursday, 30-January-2025 @11:59 p.m.
+
+4. Check Piazza daily
+5. Watch the recordings of the two help sessions
+ Python Basics
+ Probability and Statistics
+6. Practice Problems:
+ Set of practice problems for almost every
+lecture
+ Unstarred problems in homework assignments
+
+Lab #1 Report:
+Friday, 07-Feb-2025 @11:59 p.m.
+Homework #2:
+Friday, 07-Feb-2025 @11:59 p.m.
+Quiz #1:
+
+7. Documents, homework, lectures are updated
+regularly
+ Check regularly for updated versions
+2 of 35
+13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Monday, 10-Feb-2025 in class
+
+Outline and Objectives
+
+ Dimensionality Reduction - PCA
+
+Objectives:
+1. Understand the concept of dimensionality reduction
+2. Learn the PCA algorithm
+3. Review Lagrange multiplier
+4. Review SVD of a matrix
+
+3 of 35
+13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Principal Component Analysis (PCA)
+
+In this example we can reduce a set of 3D data to a set in only two dimensions. We do this by forming a plane
+from the first two principal components 1 and 2 . We then project all of the points on to that plane. The points
+are shown in their reduced dimension in the figure on the right.
+4 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Dimensionality Reduction
+Principal Component Analysis (PCA)
+
+ Let us discuss the motivation and the reason of why
+we focus on the highest variation of the data
+U1
+U2
+
+3
+
+x x
+xxx x xx
+x xx
+xx x x
+xx xx x x
+xx x x
+
+2
+1
+1
+
+2
+
+3
+
+4
+
+PC 1
+
+6
+
+4
+
+PC 2
+
+2
+
+0
+-8
+
+-6
+
+-4
+
+-2
+
+0
+
+2
+
+-2
+
+-4
+
+-6
+
+Variable X1
+
+5 of 13
+
+4
+
+6
+
+8
+
+10
+
+ The goal is to preserve as much of the variance in
+the original data as possible in the new coordinate
+systems.
+ Given data on variables, the hope is that the data
+points will lie mainly in a linear subspace of
+dimension lower than .
+
+8
+
+Variable X 2
+
+2
+
+Principal Component Analysis (PCA) is a method of
+dimensionality reduction (or feature extraction) that
+transforms the data from a -dimensional space into a
+new coordinate system of dimension , where 
+(the worst case would be to have = ).
+
+12
+
+ In practice, the data will usually not lie precisely in
+some lower dimensional subspace.
+ The new variables that form a new coordinate
+system are called principal components (PCs).
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+ PCs are denoted by 1 , 2 ,, d .
+ The principal components form a basis for the data.
+ Since PCs are orthogonal linear transformations of
+the original variables, there is at most PCs.
+ Usually not all of the PCs are used, but rather a
+subset of PCs, 1 , 2 ,, .
+
+ Definition: for a given set of data vectors i , 
+[1, ], the principal axes are those orthonormal
+axes onto which the variance retained under
+projection is maximal.
+
+ In order to approximate the space spanned by the
+original data points = [x1, x2 xd ]. We can choose
+ based on what percentage of the variance of the
+original data we would like to maintain.
+ The first PC, 1 , is called first principal component
+and has the maximum variance. Thus, it accounts
+for the most significant variance in the data.
+ The second PC, , is called second principal
+component and has the second highest variance
+and so on until d that has the minimum variance.
+6 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+In order to capture as much of the variability as
+possible, let us choose the first principal component,
+denoted by 1, to have maximum variance. Suppose
+that all centered observations are stacked into the
+columns of an matrix , where each column
+corresponds to a -dimensional observation and there
+are observations.
+Let us first project the data onto vector 1 , 1T . We
+want the result to have maximum variance
+ 1T = 1T1
+Where is the sample covariance matrix of .
+
+7 of 13
+
+This variance is a quadratic function. Thus, the
+variance can be made arbitrarily. This means that the
+variance stated above has no upper limit and so we
+can not find the maximum.
+To solve this problem, we have to add a constraint.
+Choose 1 to maximize 1T1 while constraining 1 to
+have unit length. Therefore, we can rewrite the above
+equation as:
+max 1T1
+1
+
+Subject to 1T1 = 1
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+To solve this optimization problem a Lagrange
+multiplier is introduced:
+ 1, = 1T1 (1T1 1)
+Differentiating with respect to 1 gives n equations,
+1 = 1
+multiplying both sides by 1T we get:
+ 1 = 1 = 
+i.e., the variance of 1 is maximized when is the
+largest eigenvalue of .
+
+8 of 13
+
+Clearly and 1 are an eigenvalue and an
+eigenvector of , respectively. Differentiating with
+respect to the Lagrange multiplier gives us back the
+constraint:
+1T1 = 1
+This shows that the first principal component is given
+by the normalized eigenvector with the largest
+associated eigenvalue of the sample covariance
+matrix. A similar argument can show that the d
+dominant eigenvectors of covariance matrix determine
+the first d principal components.
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+ Explained Variance Ratio: ratio between eigenvalue
+and the sum of all eigenvalues
+
+[1] Generate the PCs
+
+- Center original matrix, to get 
+
+- Compute the SVD of 
+
+ Total/Cumulative Explained Variance: sum of all
+explained variance rations.
+
+- Choose the first PCs
+[2] Conduct dimensionality reduction for 
+
+ = 
+[3] We can map the data back to the original
+coordinates:
+ = 
+
+9 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Notation
+
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+()
+
+Pr( )
+Pr( )
+Pr( | , )
+
+10 of 13
+
+Definition
+
+Entropy of an attribute in set .
+Entropy Information. Entropy Information Gain.
+
+The probability of occurrence of the symbol 
+The probability of occurrence of the sequence 
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Data points (vector)
+
+Notation
+
+Notation
+
+Dimensionality or number of features
+
+Number of samples
+
+(, )
+
+Joint Entropy
+
+(, )
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+ (| 
+ , 
+
+KL Divergence from PX(n) to PY(n)
+Cross Entropy
+
+0
+
+Fundamental Frequency
+
+0
+
+Fundamental Angular Frequency
+
+ 
+
+Imaginary unit
+Complex exponential function used to represent different frequencies within the
+signal
+
+( )
+
+Fourier transform of the discrete time signal x[]
+
+x[]
+
+Discrete time signal, where n is the sample index
+
+conjugate transpose of matrix A
+
+xx
+
+Autocorrelation matrix
+
+11 of 13
+
+Definition
+
+Lagrange multiplier
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [ , , . ]
+
+Notation
+
+Notation
+ = 
+
+ is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+ = 
+
+ is a diagonal mnmn matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+ = 
+
+ is a square orthonormal nnnn matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+In the PCA case, when we choose PCs , the transformed data is
+expressed as 
+
+12 of 13
+
+Definition
+
+If we choose PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as ; the loss takes place
+when < 
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+13 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025

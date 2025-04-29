@@ -1,0 +1,1671 @@
+Lecture 15: Machine Learning SVM
+
+Announcements and Upcoming Deadlines
+
+1. Talk to me before you drop the class
+2. Check Piazza daily
+3. Documents, homework, lectures are updated
+regularly
+ Check regularly for updated versions
+
+2 of 35
+52
+
+Upcoming Deadlines:
+Lab #3 Report:
+Friday, 07-Mar-2025 @11:59 p.m.
+Withdraw with W:
+Wednesday, 12-Mar-2025
+Homework #4:
+Friday, 14-Mar-2025 @11:59 p.m.
+Lab #4 Report:
+Friday, 28-Mar-2025 @11:59 p.m.
+Homework #5:
+Friday, 04-Apr-2025 @11:59 p.m.
+Quiz #2:
+Monday, 07-Apr-2025 in class
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Set up a classification problem
+2. Understand support vectors
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Learn Maximum Margin Classifiers
+4. Learn optimization of support vectors
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3 of 35
+52
+
+5. Revisit regularization
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Learning in an AI System
+Machine Learning
+
+4 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Recap: Regression
+Regression is a predictive task for modeling the relationship between input and output
+
+Amount of sales
+
+Is there a relationship
+between these two
+variables?
+
+The function = 20 + 0.4 represented by
+the red line models a linear relationship
+
+Amount of sales
+
+ In machine learning, regression is a predictive
+task for modeling the relationship between
+input variable and continuous output variable
+ by fitting a function ( ) to observed data.
+This function is called a predictive regression
+model.
+
+Total rainfall
+Total rainfall
+5 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Overview
+What is Classification?
+{}
+ The task of approximating a mapping function from input variables 
+to discrete output variables .
+ That is, given a set of class labels {}, and a set of objects {},
+classification is to label objects in {} with their correct class in 
+
+1
+
+2
+
+3
+
+1
+
+1 =? 2 =?
+
+6 of 52
+
+3 =? 
+
+ 
+
+2
+
+3
+
+1 = 
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+2 = 3 = 
+
+Overview
+Examples of Classification
+
+Drug Design
+
+7 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Overview
+Classification vs Regression vs Clustering
+
+ Classification:
+Finds decision boundary(ies) between labeled data and uses that
+boundary to label new objects.
+ Regression:
+Finds a linear or non-linear real-valued function to predict mapping
+to a single value
+
+ Clustering:
+Grouping together similar non-labeled data into a number of
+clusters. The number of clusters is generally pre-determined, but it
+could be estimated by the clustering method.
+
+8 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Overview
+Terminologies
+Iris flower dataset
+
+ Samples
+ Features
+ Feature Vector
+ Feature Extraction
+ Target class
+ Learning Model
+ Training Algorithm
+ Training/Evaluation set
+9 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Overview
+Terminologies
+
+ Samples: A sample is a data item to process (classify). It
+can be a document, a picture, audio clip, video, row in
+database or CSV file, or whatever you can describe with a
+fixed set of quantitative traits.
+ Features: The collection of distinct traits that can be used to
+describe each data item in a quantitative manner
+ Feature Vector: An n-dimensional vector that contains the
+concatenation of all features that represent a sample
+
+10 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Overview
+Terminologies
+
+ Feature Extraction: A step that transforms the raw data in the high-dimensional space to a space of fewer
+dimensions (feature vector)
+ Learning Model: A class of functions in which an algorithm searches to find one that best estimates the
+mapping between domain data and target output. On the implementation level, a model can have either of
+the following two related meanings:
+a) The structure (usually a graph) that expresses the computational process of how a prediction will be
+computed,
+b) The weights and biases of the computational structure which are determined by learning/training.
+ Training Algorithm: The algorithm which trains the model by updating its parameters based on the training
+dataset to improve its mapping performance.
+
+11 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Revisit gradient descent
+2. Set up a classification problem
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Understand support vectors
+4. Learn Maximum Margin Classifiers
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3
+12ofof35
+52
+
+5. Learn optimization of support vectors
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Decision Trees
+Overview
+
+ Can be used for both Classification and
+Regression
+ The learning process builds classification model in
+the form of a tree structure that mimics rule-based
+human reasoning
+sunny
+humidity
+high
+no
+
+outlook
+rainy
+overcast
+windy
+
+yes
+
+normal
+yes
+
+false
+yes
+
+true
+no
+
+Final decision tree computed based on data in table
+13 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+outlook temp.
+
+humidity windy
+
+play
+
+sunny
+
+hot
+
+high
+
+false
+
+no
+
+sunny
+
+hot
+
+high
+
+true
+
+no
+
+overcast hot
+
+high
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+cool
+Overcas
+cool
+t
+sunny
+mild
+
+normal
+
+true
+
+no
+
+normal
+
+true
+
+yes
+
+high
+
+false
+
+no
+
+sunny
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+normal
+
+false
+
+yes
+
+sunny
+
+mild
+
+normal
+
+true
+
+yes
+
+overcast mild
+
+high
+
+true
+
+yes
+
+overcast hot
+
+normal
+
+false
+
+yes
+
+rainy
+
+high
+
+true
+
+no
+
+mild
+
+Classification Algorithms
+A comparison
+Methods
+
+Assumption
+s on Feat.
+Dist.
+
+Feat.
+Normalizati
+on
+
+Cost
+Function
+
+Regularizati
+on
+
+Linear
+Classifier
+
+Prob.
+View of
+Prediction
+
+Generative/Di
+scriminative
+
+Parametric/
+Nonparametric
+
+Overfitting
+
+Logistic
+Regression
+
+No
+
+Required
+
+BCE
+(convex)
+
+Additional
+term
+
+Linear
+
+Yes
+
+Discriminative
+
+Parametric
+
+Not often
+
+K Nearest
+Neighbors
+
+No
+
+Required
+
+N/A
+
+N/A
+
+Non-linear
+
+N/A
+
+Discriminative
+
+Nonparametric
+
+when k is too
+small
+
+Decision
+Trees
+
+No
+
+Not
+Required
+
+N/A
+
+N/A
+
+Non-linear
+
+N/A
+
+Discriminative
+
+Nonparametric
+
+with large
+depth
+
+Support
+Vector
+Machines
+
+No
+
+Required
+
+Hinge
+(convex)
+
+C (control
+robustness)
+
+Linear/
+Nonlinear(kernel)
+
+N/A
+
+Discriminative
+
+Parametric
+
+Not often
+
+Nave
+Bayes
+
+Conditional
+independent
+
+Not
+Required
+
+N/A
+
+N/A
+
+Non-linear
+/Linear
+(Gaussian)
+
+Yes
+
+Generative
+
+Parametric
+
+Not often
+
+Artificial
+Neural
+Networks
+
+No
+
+Required
+
+Non-convex
+
+Additional
+term
+
+Non-linear
+
+Yes
+
+Discriminative/
+Generative
+
+Parametric
+
+with many
+layers
+
+14 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Revisit gradient descent
+2. Set up a classification problem
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Understand support vectors
+4. Learn Maximum Margin Classifiers
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3
+15ofof35
+52
+
+5. Learn optimization of support vectors
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Linear Hyperplanes
+
+:,3
+
+:,2
+ :,2
+
+:,1
+One-dimensional hyperplane
+
+16 of 52
+
+:,1
+Two-dimensional hyperplane
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Linear Hyperplanes
+
+ Separating -dimensional feature space by a hyperplane
+ Given a single sample = 1, 2, , , we define a
+hyperplane by the following equation:
+ + 11 + + = 0
+or + = 0
+ 0 gives us an affine plane (i.e. it does not pass through the origin)
+ Note: the vector is ANY vector that is perpendicular to the
+hyperplane. However, for simplicity and without loss of generality, we
+will assume is a unit norm vector.
+
+ + > 0
+
+:,2
+
+ + < 0
+:,1
+Separation of two-dimensional feature
+space by a hyperplane
+
+17 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Linear Hyperplanes
+
+:,2
+
+18 of 52
+
+:,2
+
+:,2
+
+:,1
+
+:,1
+
+Multiple separating
+hyperplanes
+
+Perfect separation of
+class data
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+:,1
+No possibility of a true
+separating hyperplane
+
+Support Vector Machines
+Maximal Margin Classifiers
+
+ Our goal is to develop a classifier based on training data that will
+correctly classify test data using only their feature values.
+ We will initially suppose that it is possible, via a means yet to be
+determined, to construct a hyperplane that separates training
+data perfectly according to their class labels.
+ The following diagram is only showing = 2. However, for real
+examples like spam email filtering, > 106 .
+ + > 0, if = 1 (class 1)
+and
+ + < 0, if = 1 (class 2)
+ However, based on the training data, its possible to find many
+hyperplanes that satisfy the above. How do we choose the best ?
+
+19 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+:,2
+
+:,1
+Multiple separating
+hyperplanes
+
+Support Vector Machines
+Maximal Margin Classifiers
+
+ The maximal margin hyperplane (MMH) is the
+separating hyperplane that is farthest from any
+training data.
+ The location of the MMH only depends on the
+training observations that lie directly on the
+margin boundary ( , and )
+ ( , and ) are known as the support vectors.
+ Thus, the goal is:
+
+finding an algorithm that can produce
+the best MMH.
+
+:,2
+
+:,1
+
+ width and highest accuracy
+20 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Width of Maximal Margin Classifiers
+
+ Lets try to write the width of the margin as a function of something we know.
+ Lets change the equation as follows, to ensure no samples are within the margin M
+ + + 1
+ + 1
+
+ + is a class 1 example
+ is a class 2 example
+
+ Note the following from the figure:
+ = 
+But the left-hand side is the inner product and can
+Be written as: 
+ () = 
+
+Thus, =
+= 
+
+:,2
+
+{
+
+Therefore, we want to:
+
+ 
+
+22 of 52
+
+or or 
+
+ 
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+:,1
+
+22
+
+Support Vector Machines
+Accuracy of Maximal Margin Classifiers
+
+ Perceptron with a linear boundary + =0:
+ + > 0,
+ = +1
+ 
+ + < 0,
+ = 1
+ Suppose that all samples could be separated further by
+ + = , the above could be written as following:
+ + 1,
+ = +1
+ 
+ + 1,
+ = 1
+ The above formula could be written as:
+ + 1 0
+ Or equivalently as Margin-Perceptron cost,
+ , , = max 0, 1 + = 0
+
+23 of 52
+
+:,2
+
+{
+
+:,1
+
+This additional 1 prevents the trivial zero
+solution with the original perceptron
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Accuracy of Maximal Margin Classifiers
+
+ We want our classifier to be correct. Hence, we need to satisfy:
+ + + 1
+ + 1
+ Lets multiply both inequalities by .
+
+ Since = 1 for +
+ and = 1 for , we get
+ +
+ +
+ + + 1
+ 
+ (
+ + ) + 1
+ So, the two inequalities become identical, and our optimization objectives become:
+
+1
+ 
+2
+Subject to + 1 0
+
+24 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Summary
+
+ + 1 0
+ The optimization objectives become:
+1
+ 
+2
+Subject to + 1 0
+
+ Or equivalently,
+
+25 of 52
+
+1
+ 
+2
+Subject to max 0, 1 + 
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+=0
+
+Margin-Perceptron cost
+
+1
+ 
+2
+Subject to + 1 0
+
+Support Vector Machines
+
+Optimization
+
+ Since we have a constrained optimization objective, we use Lagrange multiplier to find our cost function.
+
+1
+=
+ 2 + 1
+2
+=1
+
+ We can solve this by taking the derivative and equating it to 0
+
+= = 0 = 
+
+=1
+
+=1
+
+=1
+
+=1
+
+= = 0 = 
+
+ Next, lets plug those values back in the cost function
+
+26 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+
+ = 
+
+Optimization
+
+=1
+
+ = 
+=1
+
+=
+
+1
+ 2 + 1
+2
+=1
+
+1
+=
+ 
+2
+=1
+ 
+
+=
+
+ 
+
+ 
+
+=1
+
+=1
+
+=1
+
+ + 
+
+=1 =1
+
+=1
+
+=1
+
+1
+
+1
+
+ 
+ + 
+2
+=1 =1
+
+=1 =1
+
+=1
+
+1
+ = 
+ + 
+2
+Note that the loss (cost) function is only a sum of the dot products of pairs of samples ( )
+
+27 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Optimization
+
+ Final Objective Function:
+
+Quadratic function
+Linear objective function subjective to linear constraint == Linear programming
+Quadratic objective function subjective to linear constraint == Quadratic programming
+
+=1 =1
+
+=1
+
+1
+maximize( ( ) = 
+ + )
+2
+
+Subject to: 
+=1 = and 0
+Note that loss (cost) function is only a sum of the dot products of pairs of samples ( )
+ Can intuitively think of dot product as measure of similarity.
+ Case 1: If two features , are completely dissimilar, their dot product is 0, and they dont contribute to L.
+ Case 2: If two, features , are completely alike, their dot product is 1.
+
+ Subcase 1: ,and predict the same output value (either +1 or 1). Then is always 1, and the value of 
+ will be positive. But this would decrease the value of L. So, the objective function downgrades similar feature vectors that
+make the same prediction.
+ Subcase 2: ,and make opposite predictions about the output value (i.e., one is +1, the other 1), but are otherwise very
+closely similar: then the product is negative and we are subtracting it, so this adds to the sum, maximizing it.
+This is precisely the examples we are looking for: the critical ones that tell the two classes apart.
+
+28 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Optimization
+
+=1 =1
+
+=1
+
+1
+ = 
+ + 
+2
+ This optimization problem can be solved using any solver to find the values of s and hence, the values of
+ and 
+ = 
+=1 
+ After finding the optimal weights, when we get a new unseen sample to classify, we can simply compute:
+ + 
+(
+=1 ) + 
+ If + > 0, then is classified as class 1 (+1)
+ If + < 0, then is classified as class 2 (-1)
+ Or simply, ( + )
+29 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Revisit gradient descent
+2. Set up a classification problem
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Understand support vectors
+4. Learn Maximum Margin Classifiers
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3
+30ofof35
+52
+
+5. Learn optimization of support vectors
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Classifiers
+
+ Addition of a single point dramatically changes the MMH line
+
+ :,2
+
+ :,2
+
+1
+
+31 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+ :,1
+
+Support Vector Machines
+Classifiers
+
+ Clearly, the case of perfect separability is an ideal one. Most "real world" datasets will not have such perfect
+separability via a linear hyperplane
+ However, if there is no separability then we are unable to construct a MMC by the optimization procedure
+above. So, how do we create a form of separating hyperplane?
+ Essentially, we must relax the requirement that a separating hyperplane will perfectly separate every training
+observation on the correct side of the line (i.e. guarantee that it is associated with its true class label), using
+what is called a soft margin. This motivates the concept of a support vector classifier (SVC).
+
+32 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Soft Margin Classifiers
+
+ Maximum Margin Classifiers (MMC) can be extremely sensitive to the addition of new training observations.
+ We could consider a classifier based on a separating hyperplane that:
+ Does have a greater robustness to the addition of new individual observations
+ Has a better classification on most of the training data.
+ This comes at the expense of some misclassification of a few training data.
+
+1
+ + 
+2
+=1
+Subject to + 1 
+Recall
+1
+ 
+2
+Subject to + 1 0
+
+33 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Soft Margin Classifiers
+
+ A Soft Margin Classifier allows some observations to be on the incorrect side of
+the margin (or hyperplane), hence it provides a "soft" separation.
+
+:,2
+
+:,2
+
+:,1
+1
+
+35 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+:,1
+
+Support Vector Machines
+Soft Margin Classifiers
+
+ Different values of the tuning parameter 
+
+2
+
+2
+
+1
+
+1
+
+smaller 
+
+larger 
+
+Larger penalty for misclassification, results
+in narrower margin
+36 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Revisit gradient descent
+2. Set up a classification problem
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Understand support vectors
+4. Learn Maximum Margin Classifiers
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3
+37ofof35
+52
+
+5. Learn optimization of support vectors
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Multi-Class SVM
+
+ SVMs are by default binary. However, they can be used to perform multi-class classification.
+ Strategy 1:
+ One-Versus-All
+ classes classifiers
+ Class with largest confidence is chosen
+
+38 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Multi-Class SVM
+
+ One-Versus-All
+ classes classifiers
+ Issue:
+ Unbalanced data
+
+39 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Multi-Class SVM
+
+ Strategy 2:
+ One-Versus-One
+ classes 
+
+ 1
+2
+
+classifiers
+
+ Then class is chosen using majority vote
+
+40 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Multi-Class SVM
+
+ One-Versus-One
+ classes 
+
+ 1
+2
+
+classifiers
+
+ Issue:
+ Computationally expensive
+
+41 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Outline and Objectives
+
+1. Classification
+a. Introduction
+b. Problem definition
+
+Objectives:
+1. Revisit gradient descent
+2. Set up a classification problem
+
+2. Classification algorithms
+a. Decision Trees
+b. Comparison
+
+3. Understand support vectors
+4. Learn Maximum Margin Classifiers
+
+3. Support Vector Machine
+a. Linear Separators
+b. Maximum Margin Classification
+c. Soft Margin Classification
+d. Multi-class SVM
+e. Non-linear SVM and kernel tricks
+
+3
+42ofof35
+52
+
+5. Learn optimization of support vectors
+6. Learn assessment of SVMs
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Non-Linear Soft Margin Classifiers
+
+ What if our data samples are not linearly separable?
+
+Linearly Separable
+43 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+NOT Linearly Separable
+
+Support Vector Machines
+Non-Linear Soft Margin Classifiers
+
+ There is no single hyperplane that can correctly separate the classes
+
+44 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Non-Linear Soft Margin Classifiers
+
+ But we can transform to another subspace where the data is linearly separable.
+
+45 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Kernel Trick
+
+ We can use kernel tricks , = to transform linearly non-separable data to
+another subspace where the data is linearly separable.
+
+46 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Kernel Trick
+
+ Recall the loss function of the MMC
+
+=1 =1
+
+=1
+
+1
+ = + 
+2
+ Let us define the transform 
+
+=1 =1
+
+=1
+
+1
+ = + 
+2
+ Let us define the kernel:
+ , = 
+ Now, we dont need to know the transform , we can simply use a kernel which is much easier.
+1
+
+ = 
+
+,
+
++
+ 
+=1 =1 
+=1 
+2
+
+47 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Kernel Trick
+
+ Example kernels
+ , 
+ , 
+ , 
+
+:,2
+
+= 
+ + 1
+
+; polynomial kernel
+
+1
+ 
+ 
+2
+2
+
+=
+
+=
+
+ 
+
+ 
+
+; Gaussian kernel
+
+; Radian Basis Function (RBF)
+
+ :,2
+
+48 of 52
+
+ :,2
+
+ :,2
+
+:,1
+
+:,1
+
+:,1
+
+:,1
+
+data
+
+Linear SVM
+
+Polynomial Kernel
+
+RBF Kernel
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Support Vector Machines
+Pros and Cons
+
+ Advantages
+ High-Dimensionality
+ Memory Efficiency
+ Versatility
+ Disadvantages
+ Feature dimension >> the number of training samples 
+ Non-probabilistic
+
+49 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+a single feature
+
+feature vector (a data sample)
+
+:,
+
+feature vector of all data samples
+
+matrix of feature vectors (dataset)
+
+degree of polynomial
+
+number of features in a feature vector
+
+a single model coefficient (parameter)
+
+coefficient vector
+
+error margin
+
+learning rate
+
+bias factor
+
+Bold
+letter/symbol
+Bold capital
+letters/symbol
+
+50 of 52
+
+Definition
+
+vector
+matrix
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+51 of 52
+
+Definition
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+
+Entropy of an attribute in set .
+
+()
+
+Entropy Information. Entropy Information Gain.
+
+Pr( )
+
+The probability of occurrence of the symbol 
+
+Pr( )
+
+The probability of occurrence of the sequence 
+
+Pr( | , )
+
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+Data points (vector)
+
+Notation
+
+52 of 52
+
+Notation
+
+Definition
+
+Dimensionality or number of features
+
+Number of samples
+
+(, )
+
+Joint Entropy
+
+(, )
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+ (| 
+
+KL Divergence from PX(n) to PY(n)
+
+ , 
+
+Cross Entropy
+
+0
+
+Fundamental Frequency
+
+0
+
+Fundamental Angular Frequency
+
+Imaginary unit
+
+ 
+
+Complex exponential function used to represent different frequencies within the
+signal
+
+( )
+
+Fourier transform of the discrete time signal x[]
+
+x[]
+
+Discrete time signal, where n is the sample index
+
+conjugate transpose of matrix A
+
+xx
+
+Autocorrelation matrix
+
+Lagrange multiplier
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [ , , . ]
+
+Notation
+
+Notation
+ = 
+
+ is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+ = 
+
+ is a diagonal mnmn matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+ = 
+
+ is a square orthonormal nnnn matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+In the PCA case, when we choose PCs , the transformed data is
+expressed as 
+
+53 of 52
+
+Definition
+
+If we choose PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as ; the loss takes place
+when < 
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025
+
+54 of 52
+
+AI First - SVM | G. AlRegib | Mar. 03, 2025

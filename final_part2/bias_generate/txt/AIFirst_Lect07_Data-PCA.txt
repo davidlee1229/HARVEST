@@ -1,0 +1,472 @@
+ECE 2806: AI First (AI Foundations)
+Lecture 07: Data – Dimensionality Reduction
+Ghassan AlRegib
+
+Announcements and Upcoming Deadlines
+
+1. Complete the survey this week
+
+Upcoming Deadlines:
+
+2. Lab 1 starts this week
+
+Survey:
+
+3. Hw 2 will be released this week
+
+Thursday, 30-January-2025 @11:59 p.m.
+
+4. Check Piazza daily
+5. Watch the recordings of the two help sessions
+• Python Basics
+• Probability and Statistics
+6. Practice Problems:
+• Set of practice problems for almost every
+lecture
+• Unstarred problems in homework assignments
+
+Lab #1 Report:
+Friday, 07-Feb-2025 @11:59 p.m.
+Homework #2:
+Friday, 07-Feb-2025 @11:59 p.m.
+Quiz #1:
+
+7. Documents, homework, lectures are updated
+regularly
+• Check regularly for updated versions
+2 of 35
+13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Monday, 10-Feb-2025 in class
+
+Outline and Objectives
+
+• Dimensionality Reduction - PCA
+
+Objectives:
+1. Understand the concept of dimensionality reduction
+2. Learn the PCA algorithm
+3. Review Lagrange multiplier
+4. Review SVD of a matrix
+
+3 of 35
+13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Principal Component Analysis (PCA)
+
+In this example we can reduce a set of 3D data to a set in only two dimensions. We do this by forming a plane
+from the first two principal components 𝐮1 and 𝐮2 . We then project all of the points on to that plane. The points
+are shown in their reduced dimension in the figure on the right.
+4 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Dimensionality Reduction
+Principal Component Analysis (PCA)
+
+• Let us discuss the motivation and the reason of why
+we focus on the highest variation of the data
+U1
+U2
+
+3
+
+x x
+xxx x xx
+x xx
+xx x x
+xx xx x x
+xx x x
+
+2
+1
+1
+
+2
+
+3
+
+4
+
+PC 1
+
+6
+
+4
+
+PC 2
+
+2
+
+0
+-8
+
+-6
+
+-4
+
+-2
+
+0
+
+2
+
+-2
+
+-4
+
+-6
+
+Variable X1
+
+5 of 13
+
+4
+
+6
+
+8
+
+10
+
+• The goal is to preserve as much of the variance in
+the original data as possible in the new coordinate
+systems.
+• Given data on 𝑑 variables, the hope is that the data
+points will lie mainly in a linear subspace of
+dimension lower than 𝑑.
+
+8
+
+Variable X 2
+
+2
+
+Principal Component Analysis (PCA) is a method of
+dimensionality reduction (or feature extraction) that
+transforms the data from a 𝑑-dimensional space into a
+new coordinate system of dimension 𝑝, where 𝑝 ≪ 𝑑
+(the worst case would be to have 𝑝 = 𝑑).
+
+12
+
+• In practice, the data will usually not lie precisely in
+some lower dimensional subspace.
+• The new variables that form a new coordinate
+system are called principal components (PCs).
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+• PCs are denoted by 𝐮1 , 𝐮2 ,…, 𝐮d .
+• The principal components form a basis for the data.
+• Since PCs are orthogonal linear transformations of
+the original variables, there is at most 𝑑 PCs.
+• Usually not all of the PCs are used, but rather a
+subset of 𝑝 PCs, 𝐮1 , 𝐮2 ,…, 𝐮𝑝 .
+
+• Definition: for a given set of data vectors 𝒙i , 𝑖 ∈
+[1, … 𝑛], the 𝑝 principal axes are those orthonormal
+axes onto which the variance retained under
+projection is maximal.
+
+• In order to approximate the space spanned by the
+original data points 𝐱 = [x1, x2 … xd ]. We can choose
+𝑝 based on what percentage of the variance of the
+original data we would like to maintain.
+• The first PC, 𝐮1 , is called first principal component
+and has the maximum variance. Thus, it accounts
+for the most significant variance in the data.
+• The second PC, 𝐮𝟐 , is called second principal
+component and has the second highest variance
+and so on until 𝐮d that has the minimum variance.
+6 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+In order to capture as much of the variability as
+possible, let us choose the first principal component,
+denoted by 𝐮1, to have maximum variance. Suppose
+that all centered observations are stacked into the
+columns of an 𝑑 × 𝑛 matrix 𝑿 , where each column
+corresponds to a 𝑑-dimensional observation and there
+are 𝑛 observations.
+Let us first project the data onto vector 𝒖1 , 𝐮1T𝑿 . We
+want the result to have maximum variance
+𝒗𝒂𝒓𝒊𝒂𝒏𝒄𝒆 𝐮1T𝑿 = 𝐮1T𝑪𝒖1
+Where 𝑪 is the 𝑑 × 𝑑 sample covariance matrix of 𝑿.
+
+7 of 13
+
+This variance is a quadratic function. Thus, the
+variance can be made arbitrarily. This means that the
+variance stated above has no upper limit and so we
+can not find the maximum.
+To solve this problem, we have to add a constraint.
+Choose 𝒖1 to maximize 𝐮1T𝑪𝒖1 while constraining 𝒖1 to
+have unit length. Therefore, we can rewrite the above
+equation as:
+max 𝐮1T𝑪𝒖1
+𝒖1
+
+Subject to 𝐮1T𝒖1 = 1
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+To solve this optimization problem a Lagrange
+multiplier 𝜆 is introduced:
+𝐿 𝒖1, 𝜆 = 𝐮1T𝑪𝒖1 − 𝜆(𝐮1T𝒖1 − 1)
+Differentiating with respect to 𝒖1 gives n equations,
+𝑪𝒖1 = 𝜆𝒖1
+multiplying both sides by 𝐮1T we get:
+𝑢𝟏𝑻 𝑪𝒖1 = 𝜆𝑢𝟏𝑻 𝒖1 = 𝜆
+i.e., the variance of 𝒖1 is maximized when 𝜆 is the
+largest eigenvalue of 𝑪.
+
+8 of 13
+
+Clearly 𝜆 and 𝑢1𝑇 are an eigenvalue and an
+eigenvector of 𝑪, respectively. Differentiating with
+respect to the Lagrange multiplier 𝝀 gives us back the
+constraint:
+𝐮1T𝒖1 = 1
+This shows that the first principal component is given
+by the normalized eigenvector with the largest
+associated eigenvalue of the sample covariance
+matrix. A similar argument can show that the d
+dominant eigenvectors of covariance matrix determine
+the first d principal components.
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+PCA
+
+• Explained Variance Ratio: ratio between eigenvalue
+and the sum of all eigenvalues
+
+[1] Generate the PCs
+෩
+- Center original matrix, 𝐗 to get 𝑿
+෩
+- Compute the SVD of 𝑿
+
+• Total/Cumulative Explained Variance: sum of all
+explained variance rations.
+
+- Choose the first 𝑘 PCs
+[2] Conduct dimensionality reduction for 𝑘
+෩
+𝒀 = 𝑼𝑻 𝑿
+[3] We can map the data back to the original
+coordinates:
+𝑿𝒓𝒆𝒄𝒐𝒏 = 𝑼𝒀
+
+9 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Notation
+
+Notation
+𝜎
+
+Standard Deviation
+
+𝑆
+
+A Set,
+
+𝑆𝑖
+
+𝑖𝑡ℎ element of set 𝑆
+
+𝐴
+
+A Feature
+
+𝐶
+
+The set of classes in 𝑆
+
+𝑃𝑟 𝐶
+𝐼𝐺(𝑆, 𝐴)
+
+Proportion of the number of elements in class 𝐶 to the number of elements in set
+𝑆.
+Information Gain. The change in certainty measured before and after a set 𝑆 is split based
+on feature 𝐴.
+
+𝐸 𝑆
+
+Entropy of an entire set 𝑆. (σ𝑐∈𝐶 −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐))
+
+𝐻(𝑆)
+
+Entropy or the average number of information bits per symbol of the sequence 𝑆
+
+𝐸 𝑆, 𝐴
+𝐼(𝑆)
+
+Pr(𝑆𝑖 )
+Pr(𝑆𝑖 𝑆𝑗 𝑆𝑘 )
+Pr(𝑆𝑖 |𝑆𝑗 , 𝑆𝑘 )
+
+10 of 13
+
+Definition
+
+Entropy of an attribute 𝐴 in set 𝑆.
+Entropy Information. Entropy – Information Gain.
+
+The probability of occurrence of the symbol 𝑆𝑖
+The probability of occurrence of the sequence 𝑆𝑖 𝑆𝑗 𝑆𝑘
+The probability of occurrence of the sequence 𝑆𝑖 given that 𝑆𝑗 𝑆𝑘 has occurred
+already
+
+𝐺
+
+Graph
+
+𝑉
+
+Vertices (nodes)
+
+𝐸
+
+Edges. Elements of 𝐸 are pair (v, w) where v, w are vertices.
+
+𝒙 = (𝒙 , 𝒙 )
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+Data points (vector)
+
+Notation
+
+Notation
+𝑃
+
+Dimensionality or number of features
+
+𝑁
+
+Number of samples
+
+𝐻(𝑋, 𝑌)
+
+Joint Entropy
+
+𝐼(𝑋, 𝑌)
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+𝐷𝐾𝐿 (𝑋| 𝑌
+𝐶𝐸 𝑋, 𝑌
+
+KL Divergence from PX(n) to PY(n)
+Cross Entropy
+
+𝑓0
+
+Fundamental Frequency
+
+𝑤0
+
+Fundamental Angular Frequency
+
+𝑗
+𝑒 𝑗𝑤
+
+Imaginary unit
+Complex exponential function used to represent different frequencies within the
+signal
+
+𝑋(𝑒 𝑗𝑤 )
+
+Fourier transform of the discrete time signal x[𝑛]
+
+x[𝑛]
+
+Discrete time signal, where n is the sample index
+
+𝐀𝐻
+
+conjugate transpose of matrix A
+
+𝑹xx
+
+Autocorrelation matrix
+
+𝜆
+11 of 13
+
+Definition
+
+Lagrange multiplier
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+𝐔
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [𝐮𝟏 , 𝐮𝟐 , … . 𝐮𝐝 ]
+
+Notation
+
+Notation
+𝑨 = 𝑼Σ𝑽𝑻
+
+𝑈 is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+𝑨 = 𝑼Σ𝑽𝑻
+
+Σ is a diagonal m×nm×n matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+𝑨 = 𝑼Σ𝑽
+
+𝑻
+
+𝑉 𝑇 is a square orthonormal n×nn×n matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+𝒀
+
+In the PCA case, when we choose 𝑘 ≤ 𝑑 PCs , the transformed data is
+expressed as 𝒀
+
+𝑿𝒓𝒆𝒄𝒐𝒏
+
+12 of 13
+
+Definition
+
+If we choose 𝑘 ≤ 𝑑 PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as 𝑿𝒓𝒆𝒄𝒐𝒏; the loss takes place
+when 𝑘 < 𝑑
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+13 of 13
+
+Data - PCA | G. AlRegib | Jan. 29, 2025
+
+

@@ -1,0 +1,1201 @@
+ECE 2806: AI First (AI Foundations)
+Lab #1: Data
+
+Spring 2025
+Date: 28 Jan 30 Jan 2025
+
+You should read the Pre-Lab section of the lab and do all the exercises in the Pre-Lab section before
+your assigned lab time. You must complete the online Pre-Lab exercise at the beginning of your lab session.
+You can use any notes you might have, but you cannot discuss the exercises with any other students. You
+could use approximately 15 minutes at the beginning of your lab session to complete the online Pre-Lab
+exercise.
+Verification: The In-Lab Exercise section of each lab must be completed during your assigned Lab time
+and the steps marked Instructor Verification must also be signed off during the lab time. For the labs that
+span over two weeks, these steps can be completed over the two sessions.
+When you have completed a step that requires verification, simply raise your hand and demonstrate the step
+to the TA or instructor. After completing the in-lab exercise section, make sure the TA marks the step as
+completed before leaving the lab.
+Forgeries and plagiarism are a violation of the honor code and will be referred to the Dean of Students for
+disciplinary action. You are allowed to discuss lab exercises with other students, but you cannot give or
+receive any written material or electronic files. In addition, you are not allowed to use or copy material
+from old reports from previous semesters. Your submitted work must be your own original work.
+
+1
+
+Introduction
+
+1.1
+
+Foundations of AI
+
+For millennia, the fields of philosophy, sociology, and psychology have attempted to formulate and understand
+how we, as human beings, think. Artificial intelligence (AI) goes one step further by attempting to build
+machines that analyze intelligent reasoning and are imbued with their own notion of intelligence. Due to the
+ambiguity surrounding studying intelligence, many different definitions exist for defining what AI really is.
+Examples of definitions include:
+(a) The study of the computations that make it possible to perceive, reason, and act. [1]
+(b) The art of creating machines that perform functions that require intelligence when performed by people.
+[2]
+(c) The exciting new effort to make computers think . . . machines with minds, in the full and literal sense.
+[3]
+While each of these quotes skirts around the same general ideas, it is interesting to note that they exhibit
+differing levels of practicality. [3] argues for machines that have their own mind, while [2] has the lesser
+requirement of machines that can perform human functions. These discrepancies are encapsulated by the
+thought experiment known as the Turing Test [4]. This test is designed to measure the performance of
+1
+
+intelligence in machines through comparison against a human being. Turing called it an imitation game where
+a machine and human are placed in two different rooms. A third room houses an interrogator whose job is
+to probe the human and machine on various topics. After asking many questions, if the interrogator cannot
+distinguish between the human being and the machine, then the machine can be considered as intelligent.
+In order to pass this test, the machine would need to have a variety of capabilities that constitutes the subfields
+of AI. These subfields are documented in [5] as:
+1. Natural Language Processing to enable successful communication;
+2. Knowledge Representations to store what it learns in a tractable manner;
+3. Automated Reasoning to use the stored information to derive novel conclusions;
+4. Machine Learning to adapt to and detect new patterns in its environment;
+5. Computer Vision to sense its surroundings;
+6. Robotics to interact with its environment.
+
+./Figures/block_diagram_ai.jpg
+Figure 1: This diagram shows the overall workflow behind an AI system.
+These fields are not studied independently and, in practice, require ideas from each other in order to
+successfully build AI systems. Despite this list seemingly serving as a road-map towards a truly artificially
+intelligent system, the reality is that few researchers are actually interested in passing the Turing Test. AI
+research, according to [6], can also be taxonomized based on scientific and engineering goals. The scientific
+goal is concerned with theories about representing knowledge, rule-based systems, and trying to explain a
+variety of different types of intelligence. The engineering goals of AI are to use it to solve real-world problems
+without any concern for whether it truly approximates the intellectual processes of a human being. In this
+class, we will consider both the scientific and engineering perspectives through a hands-on exploration of the
+6 sub-fields of AI and their associated challenges and subtopics. A broad overview of the development of an
+AI system is shown in Figure 1. Data is acquired via some type of sensing device from the outside world and
+pre-processed into a form that can be loaded as input into an AI system. The AI system itself is composed of
+a block for learning, representing knowledge it has learnt, and then reasoning about relationships that exist in
+its representations. From this reasoning process, the system can then perform its Task T directly or perform
+an additional planning step depending on the nature of the task. The performance of this execution step is
+evaluated compared to an expected output and this difference is used as feedback to improve the AI system.
+Depending on the application, this task execution corresponds to some real-world actuator such as the servos
+required to control a robotic arm. Finally, all these blocks are subject to ethical considerations regarding the
+societal impacts of their usage. All of these blocks will be explored in some capacity throughout the semester.
+In the first part of the course, we will explore the problem of data and its role in motivating AI research as
+well as serving as a bottleneck towards its successful deployment.
+
+1.2
+
+The Role of Data
+
+Humans and animals are capable of learning large quantities of background information with relatively few
+trials simply by observing their surrounding environment. Ideally, achieving machine artificial intelligence
+2
+
+would work in the same way. However, the reality is that the statistical techniques developed to mimic human
+intelligence relies on presenting a system with a huge amount of data (with at least 10,000 samples) and
+having it optimize its parameter space based on patterns that it detects.
+Originally, AI research revolved around formalizing the notion of intelligence as well as developing heuristic
+and logic-based systems that could automate very specific tasks. For example, in 1954 IBM and Georgetown
+demonstrated a system that could convert Russian words to English [7]. At the time, media outlets described
+this development as a breakthrough result in the field of artificial intelligence. Additionally, the engineers of
+the system described the system as a working model of the brain. In reality, no language was learned in a
+conventional sense. Instead, the system was based on logical rules that could only translate 250 words that
+were curated for the demonstration. For context, [8] found that a working vocabulary of at least 8000 words
+is necessary for reliable comprehension of written text. Despite the downsides of these approaches, they were
+the basis of many research grants and start-up companies due to the potential of automating knowledge-based
+processes. One potential turning point was the advent of the Dendral [9] program in 1970. This program
+marked the first attempt to explicitly model the problem-solving behavior and decision making process of
+a human expert within the context of creating novel organic chemistry compounds. This motivated further
+research into knowledge extraction directly rather than relying on a set of logic-based rules.
+
+Figure 2: This illustration visually shows the impact of the curse of dimensionality. Notice how many more
+points are needed to fill the space as the dimensionality increases.
+The central issue at the time was that there did not exist a general formulation by which knowledge extraction
+could take place. The development of the modern backpropagation algorithm [10] and its subsequent
+application to multi-layer perceptrons (MLPs) [11] provided the practical framework for a model to learn
+statistical trends in data. By this point, there existed a variety of approaches to extract knowledge from
+data and significant advances in the design of models, but the research community ran into the problem
+of generalization. Generalization refers to the idea that a model must perform well on data that it was not
+exposed to during training. However, achieving generalization on a task becomes exponentially more difficult
+as the dimensionality of the task increases. This idea, known as the curse of dimensionality [12], has many
+different implications, but one practical issue is that more data is required to achieve generalization on higher
+dimensional datasets such as images, videos, or large amounts of text. A simple way to understand this is
+through imagining how to fill the space of different common geometric shapes as shown in Figure 2. A
+1-dimensional (1D) line can be filled with only a few points, a 2D square needs more points to cover the area,
+and a 3D cube needs even more points to cover the volume. Images on the other hand can potentially be an
+object of size 1024 x 1024 which could be considered a million dimensional object. Practically speaking,
+it would be nearly impossible to sample all possible million dimensional images such that a model can be
+exposed to the space of all possible images. This results in the following issues:
+(a) Data sparsity: Most high-dimensional space is empty. This makes clustering and classifying data
+challenging.
+(b) Increased Computation: More dimensions require more computational resources and time for processing and extracting features of the data.
+3
+
+(c) Overfitting: In higher dimensions, models are more prone to learning the pattern of noise, rather than
+the underlying structure of the data. This decreases generalization performance.
+For most of the history of AI research, the requirement of access to a large data pool encumbered progress
+because hardware and memory storage devices did not have the capacity to support training on large datasets.
+Consequently, throughout the 1980s and 90 an AI winter resulted where interest and funding of AI
+stalled in the wake of practical deployment concerns. In the last two decades, the AI winter subsided as the
+development of larger capacity memory storage systems and graphical processing units (GPUs) enabled the
+development of AI to the point of integration into a variety of products such as cars, phones, and educational
+materials. The problem of developing AI systems changed from one of physical constraints regarding device
+capacity to one of understanding how data should best be utilized. Questions to address regarding optimal
+usage of data include:
+(A) Does the sensed or collected data precisely describe the observed of the underlying physical phenomenon? How can we tell?
+(B) How should the data best be represented?
+(C) How should data be processed for optimal feature extraction?
+(D) What is the best way to store data?
+(E) Does the distribution of samples in my data reflect real-world application scenarios?
+(F) How can we address noise and corruption in data?
+(G) Does the data come with a significant bias or ethical concerns?
+In Studio 1, students will gain an intuition regarding the variety of challenges that come with using data
+within AI systems. They will acquaint themselves with the environments and tools necessary throughout the
+semester as well as receive practice in applying data processing concepts to machine learning tasks. As any
+practitioner knows, most of the artificial intelligence workflow cycle is spent curating, processing, and quality
+controlling data. As such, this first lesson will be dedicated towards introducing students to the wide variety
+of perspectives that exist with respect to the choices that must be made with the data itself.
+
+Figure 3: Reasoning of the Alpha-Zero chess playing AI under different scenarios [13]. Shades of green
+indicate the degree of attention placed on different locations on the board.
+
+4
+
+1.3
+
+Knowledge Representation, Reasoning, and Logic
+
+The goal of training an AI system is to extract knowledge from the data and to enable the model to reason
+about trends that exist within the inputs provided to a model. From this reasoning, the model will output some
+decision or prediction that corresponds to the task of interest. However, without proper contextualization of
+the ideas of knowledge and reasoning it is difficult to approach the problem of developing an AI system.
+Generally, knowledge representation and reasoning is the part of AI concerned with how an AI agent thinks
+and what behaviors result from this thinking process. Closely related to reasoning is the idea of logic. Logic
+uses the reasoning of a system to develop a set of rules for actions taken in various situations.
+These concepts can be understood through the lens of teaching an AI system to play chess. During the
+training process, the AI must learn to first represent the chess board and the associated positions in a way
+that constitutes its knowledge of the game. It must then take this associated knowledge and reason about
+general strategies that are indicative of successful chess moves. During the process of reasoning, a set of
+rules may be developed as a form of logic that guides the decision making process. This can be visualized in
+Figure 3 where the attention that the model places on the board when confronted with various scenarios is
+shown in order to decide and plan for the next move.
+In general, knowledge is defined as the facts, information, and skills acquired by a person or machine
+through experience or education. Knowledge representation, in this context, is the process of converting these
+real-world concepts into a form that can be easily processed or integrated by a machine. The different types
+of knowledge include declarative, procedural, meta, heuristic, and structural. Reasoning is the logical process
+of drawing conclusions, making predictions, and constructing approaches towards a particular idea with the
+help of an existing knowledge base. The different types of reasoning include deductive, inductive, common
+sense, monotonic, and abductive. We will go deeper into these concepts in future studios. However, for this
+data-centric Studio 1, it is important to note that data must be processed in a way that enables the knowledge
+extraction and reasoning process of the AI system.
+
+Figure 4: The size of datasets grows at a rapid pace over time. (Image taken from this article.)
+
+1.4
+
+Data Modalities
+
+Just as humans interact with the world through our senses, AI systems use different types of input data, or
+modalities, to perceive and engage with their surroundings. AI models can combine various modalities of
+input data to create a multi-dimensional understanding of the environment. Commonly, there are multiple
+types of modalities such as vision, audio, text, and etc. that each represent different forms of input data. Lets
+explore each of these distinct input data types.
+5
+
+Figure 5: Our senses - eyes, auditory systems, and touch - work together to give us a comprehensive
+understanding of our world.
+
+Figure 6: The color information in image data facilitates identifying and differentiating between pedestrians
+and other vehicles.
+Image Just as the human eye interprets light to form visual images, AI systems use camera sensors to
+capture visual information. This allows autonomous vehicles and other AI applications to see and understand
+their environment, facilitating tasks such as object detection or traffic sign recognition.
+LiDAR Point Clouds In the same way our depth perception gives us spatial awareness, LiDAR sensors
+offer AI systems with the ability to discern distance and shape. Autonomous vehicles rely heavily on LiDAR
+(Light Detection and Ranging) sensors to get the exact distance for their environment. LiDAR uses laser
+beams to create high-resolution 3D maps of their surroundings. This offers precise distance measurements
+and enables the detection of objects, vehicles, and pedestrians even under varying lighting conditions.
+
+Figure 7: LiDAR is capable of pinpointing precise location and heading angles of objects.
+
+Depth Image Similar to a humans understanding of volume and space, depth cameras measure the distance
+between objects and the sensor. They are different from 2D cameras that capture the visual appearance of a
+scene. Thus, depth cameras are indispensable for applications requiring accurate depth perception, as they not
+only capture the appearance of a scene, but also provide a comprehensive understanding of its 3-dimensional
+structure.
+
+6
+
+Figure 8: Depth map representing the 3D space of a given image.
+Audio Data A humans auditory system interprets sound waves as meaningful information. AI uses audio
+data for voice recognition. Audio data is captured as waveforms that illustrates the sounds amplitude
+over time. Processing audio data involves transforming these waveforms into a suitable format, such as
+spectrograms, in order to effectively capture the temporal and frequency information necessary for models to
+recognize speech patterns.
+Tabular Data The human brain constantly processes various forms of structured information, from recognizing patterns in events to logical reasoning. Tabular data offers structured data that can represent anything
+from financial trends to behavioral statistics. Tabular data is structured into rows and columns, each representing different entities and their attributes, respectively. This data type is crucial for tasks involving
+classification, regression, and forecasting where relationships between various variables must be analyzed.
+
+1.5
+
+Tools of Data
+
+1.5.1
+
+Data Statistics
+
+The design decisions of a machine learning model are guided by the statistics of the data it is trained on.
+Therefore, a first step in the AI design process is to get a statistical understanding of the dataset itself. In order
+to perform this analysis, a variety of statistics and measurements regarding the data space should be collected.
+Basic Analysis To perform an analysis of data, we need to consider the tasks that the data is associated with.
+Ideally, we want to use our training data to build a model that will generalize to a task of interest. Therefore,
+all statistical analyses must be geared towards identifying whether the data exhibits certain characteristics
+that are desirable for this end goal. Additionally, if it does not have these desirable characteristics then this
+indicates that pre-processing steps are necessary. Furthermore, depending on the nature of the data, certain
+types of statistics are more informative than others.
+Basic statistical analyses include the measures of central tendency: mean, median, mode, and standard
+deviation. Associated with these basic statistics are other measures that give a more fine-grained understanding
+such as the percentile that a certain feature belongs to. Below we show the formulas associated with a variety
+of basic statistics:
+Population mean (raw data)
+P
+
+x
+N
+
+=
+where:
+1. denotes the population mean.
+7
+
+(1)
+
+2. x denotes any value.
+3. N denotes the number of the values in the population.
+Sample mean The population mean is the average of all observations in a specific population, while the
+sample mean is the average of a subset (sample) of observations taken from a larger population.
+P
+x
+x =
+(2)
+n
+where:
+1. x denotes the sample mean.
+2. n denotes the number of values in the sample.
+3. x denotes any value.
+Median
+(3)
+The midpoint of the values after they have been ordered from the minimum to the maximum values. The data
+must be at least an ordinal level of measurement.
+Mode
+(4)
+The value of the observation that appears most frequently. It is especially useful in summarizing ordinal level
+data.
+Population variance
+(x )2
+(5)
+N
+Note: The population variance 2 in essence mitigates the dilemma of a single sample. In the first sample the
+deviation between observed value x and the population mean might differ to a great extent, in a second
+sample the deviation might well be very different again. Here, 2 provides a measure for the average variance
+accounting for all samples for one unit of the population.
+where:
+2
+
+P
+
+ =
+
+1. 2 is the population variance.
+2. x is the value of a particular observation in the population.
+3. is the arithmetic mean of the population.
+4. N is the number of observations in the population.
+Population standard deviation
+rP
+(x )2
+=
+(6)
+N
+Note: Here, provides a measure for the average deviation accounting for all samples for one unit of the
+population in the same unit of measure as in the sample.
+where:
+8
+
+1. is the population standard deviation.
+2. x is the value of a particular observation in the population.
+3. is the arithmetic mean of the population.
+4. N is the number of observations in the population. By taking the square root of the variance the deviation is now
+of the same unit of measurement as the original data.
+
+Location of percentile
+ + 1)
+
+P
+100
+
+(7)
+
+where:
+1. P is the percentile.
+2. n is the number of observations.
+3. Lp is the location of the percentile.
+The above statistics are important tools in a general sense. However, certain measures take on a more
+important role within the context of specific machine learning tasks. For example, models tend to overfit to
+the class with the most number of samples. Therefore, simple measures such as the count of samples and the
+minimum and maximum number of samples per class can guide certain design considerations. For instance:
+1. The minimum number of samples per class can highlight the need for oversampling or data augmentation to balance the dataset.
+2. The maximum number of samples per class can identify potential overrepresentation, which might
+necessitate techniques like downsampling or class-weight adjustments during training.
+Alongside simple statistics of the data, machine learning has a variety of measures that are concerned about
+analyzing the data space itself. This includes measures that quantify the distance and direction between
+different points. Basic measures include the following:
+Euclidean Distance
+
+v
+u n
+uX
+d(x, y) = t (xi yi )2
+
+(8)
+
+where:
+1. x is a vector with elements xi .
+2. y is a vector with elements yi .
+3. n is the number of observations in each vector.
+The Euclidean distance is particularly useful in machine learning for evaluating model fit and data clustering.
+For example:
+1. In classification, the distance between a data point and its nearest neighbor can help determine the
+models accuracy in grouping similar classes.
+
+9
+
+2. In clustering, minimizing intra-cluster Euclidean distances ensures that points within a cluster are
+similar, while maximizing inter-cluster distances promotes clear separation between clusters.
+Cosine similarity
+
+Pn
+
+i yi )
+ (x
+pPn
+2
+2
+ (xi )
+ (yi )
+
+cos() = pPn
+
+(9)
+
+where:
+1. x is a vector with elements xi .
+2. y is a vector with elements yi .
+3. n is the number of observations in each vector.
+L1 Norm
+|x|1 =
+
+n
+X
+
+|xi |
+
+(10)
+
+where:
+1. x is a vector with elements xi .
+2. n is the number of observations in each vector.
+
+Metrics for Assessing Performance Another statistic of interest is the metric used to assess a models
+performance. Within a regression setting, metrics such as the mean absolute error, mean squared error,
+root mean squared error, and R-squared coefficient are commonly used. Within a classification setting,
+the accuracy, precision, recall, F1 -score, and AUROC are used to assess model performance. Examples of
+commonly used metrics are shown below.
+Accuracy
+C
+N
+
+(11)
+
+TP
+TP + FP
+
+(12)
+
+ of correctly classified samples.
+2. number of samples.
+Precision
+P This metric is used in a binary classification setting which assumes a positive and a negative class.
+2. of samples correctly classified as the positive class.
+3. of samples correctly classified as the negative class.
+4. of samples falsely classified as the positive class.
+5. of samples falsely classified as the negative class.
+10
+
+Recall
+
+TP
+TP + FN
+
+1. This metric is used in a binary classification setting which assumes a positive and a negative class.
+2. of samples correctly classified as the positive class.
+3. of samples correctly classified as the negative class.
+4. of samples falsely classified as the positive class.
+5. of samples falsely classified as the negative class.
+
+1.5.2
+
+Data Representations
+
+What is meant by a representation of data? According to the Oxford dictionary, a representation is the
+description or portrayal of someone or something in a particular way or as being of a certain nature. Within
+the context of data, this oftentimes means transforming an input sample into a different form that is more
+conducive to a particular form of analysis. Within electrical engineering, the most famous example of this is
+the Fourier Transform. The idea is to take a sample and transform it from the temporal or spatial domain to
+its frequency domain. Within the frequency domain, different components of the original input space can
+be more effectively analyzed. For example, if a signal has noise, oftentimes it is impossible to separate the
+noise out of the true information content. However, by transforming the signal to the frequency spectrum, it
+is possible for the components of the signal that represent the noise to be readily identified. There are many
+different types of Fourier transforms; however, we will focus on the discrete Fourier transform (DFT) for
+illustrative purposes. The DFT and inverse DFT are:
+Discrete Fourier Transform
+
+1
+X
+
+k
+
+xn ej2 N n
+
+(14)
+
+1. x is a sequence of N complex numbers {x0 , . . . , xN 1 }. This can be thought of as the original signal
+data.
+2. X is a sequence of N complex numbers {X0 , . . . , XN 1 }. This is the components of the frequency
+spectrum of the original signal.
+3. N is the total number of items in the sequence.
+4. k is the index of items in the sequence
+Inverse Discrete Fourier Transform
+N 1
+
+1 X
+Xk ei2 N n
+N
+
+(15)
+
+1. x is a sequence of N complex numbers {x0 , . . . , xN 1 }. This can be thought of as the original signal
+data.
+
+11
+
+Figure 9: a) The original signal with frequency components at 27 Hz and 135 Hz. b) The original signal with
+random Gaussian noise added.
+
+Figure 10: a) The Discrete Fourier Transform (DFT) of the noisy signal. Notice the peaks at 27 Hz and 135
+Hz. b) The frequency spectrum after removing all frequencies with a magnitude less than 300.
+2. X is a sequence of N complex numbers {X0 , . . . , XN 1 }. This is the components of the frequency
+spectrum of the original signal.
+3. N is the total number of items in the sequence.
+4. k is the index of items in the sequence
+We will not present a rigorous mathematical justification for the above equations. However, the basic intuition
+is that by taking the original signal and weighting it by a summation of equally-spaced exponentials, we are
+effectively probing the signal for a frequency response. In this way, we can represent the time-series signal
+in its frequency form. The inverse Fourier transform performs the reverse operation where the frequency
+components are used to recover the original signal. We illustrate the importance of this through the example
+shown in Figure 9. We construct a signal with frequency components at 27 Hz and 135 Hz. We then add
+random Gaussian noise on top of this signal. In this case, the representation of the signal in the time-domain
+is useless because we cannot retrieve any information due to the presence of the noise. However, an alternate
+representation of the data may resolve this issue. In Figure 10, we take the DFT of the noisy signal. In part
+(a) we observe that the noise exists in the frequency representation as well, but we can also more easily
+observe the presence of peaks at the frequency components of the original signal. By setting all points with a
+magnitude less than 300 to 0, we get the frequency spectrum with only peaks at the frequency components of
+interest. We see in Figure 11 that the inverse Fourier transform exactly recovers the original signal. From
+12
+
+Figure 11: a) The original signal without noise. b) The inverse Fourier transform of the noisy signal after the
+noise frequency components were removed.
+
+Figure 12: (a) The task is to localize the presence of a bird. However, the original image has a lot of other
+information that has nothing to do with birds. (b) The features most important for a bird are the tail, neck,
+and beak. (c) We can train an AI model to learn a representation of the bird that captures only these essential
+factors.
+this example, we see that a more suitable representation of the original data space can oftentimes improve
+performance on the task of interest. However, there are limitations to what the Fourier transform can do. This
+signal was devised under favorable conditions, but real-world data does not always have such a predictable
+structure. Additionally, methods like this do not always capture useful information on high-dimensional data
+or within the context of specific tasks. This has motivated the usage of AI for extracting knowledge-guided
+representations of data.
+Dimensionality Reduction with PCA Dimensionality reduction refers to a family of techniques to reduce
+the number of features in a dataset while retaining as much important information as possible. For example,
+in Figure 13 we see examples from the MNIST dataset. This dataset is composed of images taken from
+photos of handwritten numbers from zero to nine. Note that all images have the number of interest, but also a
+lot of empty space surrounding each number. Each of these images are of size 28 x 28 which corresponds
+to a feature vector of size 784. However, only specific portions of this feature vector hold the important
+information that denotes the number corresponding to the image. Therefore, through dimensionality reduction
+13
+
+Figure 13: This figure shows the projection of the MNIST dataset into 2 principal components with the
+principal components analysis (PCA) algorithm.
+we can compress the data into a representation with fewer features that captures the essence of each number.
+One dimensionality reduction technique is called principal component analysis (PCA). The PCA algorithm
+works in three steps:
+1. Construct the covariance matrix for the data. The covariance matrix describes the degree of correlation
+between all pairwise variables in a dataset. An entry in this matrix denotes how much one variable
+varies as another variable varies. A positive entry means that the two variables increase or decrease
+together while a negative entry indicates that one variable increases while the other decreases and vice
+versa.
+2. Compute the eigenvectors and eigenvalues from this covariance matrix. A detailed explanation of the
+process to extract these quantities is outside the scope of Studio 1. However, intuitively eigenvectors
+represent a vector that points in the direction where the most variance exists in a dataset. Eigenvalues
+represent the associated magnitude of this vector. Eigenvectors with a higher eigenvalue magnitude
+indicates that the eigenvector is pointing in the direction where more variation in the data space exists.
+Eigenvectors can be ranked in importance by the magnitude of their corresponding eigenvalue.
+3. Form a projection matrix using the N largest eigenvectors. N represents the dimensionality of the
+space that we want to project the original data to.
+4. Multiply the projection matrix by the matrix representing the original data to form a version of the
+original data projected to a lower dimensional space.
+In Figure 13 we show a plot of the MNIST dataset after projection into two principal components with PCA.
+We observe that the lower dimensional space still maintains much of the structure of the original space in
+the sense that elements of the same numerical class are still clustered close to each other. However, there is
+considerable overlap between different numbers which indicates that perhaps a better learn representation
+could exist.
+Knowledge-Guided Representations in AI This idea of transforming data into a more suitable form lies
+at the heart of AI. However, unlike a fixed equation as in the case of the Fourier transform or PCA, AI
+uses knowledge gained during training to guide the representation transformation process. This is shown
+in Figure 12. The goal of this model is to detect the presence of a bird. However, high dimensional data
+like images oftentimes has more information than just the target of interest. In this case, the only relevant
+14
+
+information towards the task of localizing a bird are the tail, beak, and neck. However, the image itself has a
+lot of background information that is not directly useful towards the bird detection task. The advantage of
+AI is that we can produce a representation of the original image that only reflects these semantic factors by
+enforcing it with knowledge of the structure of a bird during training. The field of representation learning
+reflects this search for informed semantic components. [14] defines representation learning as learning
+abstractions of data that make it easier to extract useful information for predictive tasks.
+
+1.6
+
+Data Visualization
+
+Why visualize the data? Society is now in the Age of Big Data! Visualizing data is essential to make
+sense of the vast amounts of data generated daily. It enables the transformation of complex datasets into a
+more understandable format to effectively communicate a story and spotlight features of importance in a
+dataset.
+How to choose the most effective data visualization technique? While exploring data, the effectiveness
+of a visualization depends largely on the observational target. To convey insights accurately and efficiently,
+common questions include:
+1. Is there any specific distributional pattern that the data exhibits? Are there any common values
+between data points? One of the fundamental aspects that must be examined is the distribution
+of values within a single variable. There are two primary visualization methods for this purpose:
+histograms for numerical data and bar plots for categorical data.
+2. Is there any relationship between the variables?
+
+Figure 14: This histogram visualization represents the occurrence of occluded and truncated objects in the
+KITTI training dataset. (a) The degree of occlusion is categorized into four levels ranging from 0 to 3. 0
+indicates no occlusion. 3 indicates the object is increasingly obscured by other objects in the scene. (b)
+Truncation levels are represented on a scale from 0 to 1. 0 denotes the entire object is within the frame of the
+image. 1 implies severe truncation.
+
+1. Histograms (Numerical Data) Numerical data can be effectively visualized using histograms. The
+x-axis represents bins of the variables values, while the y-axis shows the count of how many data
+points fall into each bin. For instance, lets imagine the existence of a public dataset for autonomous
+driving research. The goal is to understand the extent to which objects within this dataset are occluded
+15
+
+or truncated. The data can be divided into different levels of occlusion and truncation. Then, for each
+level, it is possible to count the number of objects that fall into each category and plot this information
+on a graph. This is shown in Figure 14. The shape of the histogram varies slightly depending on the
+size of the interval we choose.
+
+Figure 15: The bar plot visualization represents the number of instances of each class in the KITTI training
+dataset. It can be observed that the car class is significantly more prevalent than other classes.
+
+2. Bar Plots (Categorical Data) Data that falls into distinct categories rather than numerical values can
+be visualized with a bar plot. The x-axis shows the different categories and the y-axis shows the count
+of occurrences for each category. Let us consider the example mentioned in Figure 14. Suppose the
+goal is to understand the distribution of images across different classes in the dataset. This can be done
+by categorizing the images by class and use a bar plot to visualize the number of images in each class,
+as shown in Figure 15. Now it becomes immediately apparent that the car class is significantly more
+prevalent than other classes within the dataset.
+
+Figure 16: The box-and-whisker plot visualization represents each objects size and its variation.
+3. Box-and-Whisker Plots Box-and-Whisker plots display data distributions across a range with its four
+main features:
+
+16
+
+(a) Median (Center Line of Box) The line in the middle of each box represents the median value of
+the relative height for each object type.
+(b) Interquartile Range (IQR, Box Length) Each box spans from the first quartile (Q1, 25th
+percentile) to the third quartile (Q3, 75th percentile) of the data.
+(c) Whiskers (Lines extending from Boxes) Whiskers extend from the top and bottom of the box
+to the highest and lowest values within 1.5 times the inter-quartile range from the Q1 and Q3
+partitions respectively.
+(d) Outliers (Individual Points) The data points beyond the end of the whiskers are considered
+outliers.
+For example, suppose that the goal is to see each objects size in the KITTI dataset. By plotting a
+box-and-whisker plot as shown in Figure 16, it is possible to get insights into the diversity of different
+object categories. Unlike cyclist, car, pedestrian, and person sitting, truck, van, misc, and
+tram show a larger inter-quartile range which indicates more variation in their sizes.
+
+Figure 17: The heatmap visualization represents which part of the shark image contributes to the final decision
+of the neural network.
+4. Heat Map A heatmap visualization is used when identifying patterns within categorical data. This
+is usually expressed visually with color. It is easy to find at a glance where the important points are
+and where to focus on without reading the exact values of each data point. Heatmap visualizations
+are actively applied to explaining complex models such as neural networks. For example, a Class
+Activation Map (CAM), as shown in Figure 17, indicates which part of the image contributes to the
+final classification decision of neural network.
+
+Figure 18: This is a scatter-plot visualization of LiDAR intensity value in the (x,y,z) 3D plane. We observe
+that the intensity in the license plate is stronger than at other points.
+
+17
+
+5. Scatter Plot For examining the relationship between two axes of numerical data, a scatter plot is widely
+used. For example, suppose the goal is to know the relationship between the LiDARs intensity value in
+terms of its location. However, a single timestamp of LiDAR data can have more than 100000 points.
+One way to visualize this is to plot the numerical information of the intensity value in the (x,y,z) 3D
+plane. This is shown in Figure 18. By plotting these points, observe that the intensity corresponding to
+the license plate is stronger than others without having to read each of the 100, 000 point cloud values.
+
+2
+
+Pre-Lab
+
+Let us begin with hands-on activities to process the diverse data modalities. This includes transforming
+raw inputs into structured forms ready for deep learning networks and AI systems to actually train neural
+networks. This hands-on exploration not only involves technical skills in handling data, but also cultivates
+an understanding of how different types of information contribute to an AI systems overall perception and
+decision-making capabilities.
+
+2.1
+
+Environment Setup
+
+Before diving into Python coding and PyTorch basics, we first need to set up a proper environment. At
+the beginning of each lab it may be necessary to download the latest version of the codebase:
+1. From the command line, navigate to the directory where you keep your code for the class.
+2. Pull in the latest version of the codebase with the following command:
+git clone https://github.gatech.edu/olivesgatech/Lab1.git
+
+3. Perform the following commands to update the conda environment you made in Lab 0:
+cd Lab1
+conda activate AI_ENV
+pip install -r requirements.txt
+
+For this specific lab, we need the additional PySoundFile library for audio related tasks.
+
+2.2 PyTorch Basics
+Begin with PyTorch by understanding tensors, which are similar to NumPy arrays but can run on GPUs:
+import torch
+# Create a random 5x3 tensor
+, 3)
+print(x)
+
+Learn to perform operations on tensors:
+# Tensor addition
+, 3)
+print(x + y)
+
+Now, build a basic neural network using PyTorchs nn module:
+
+18
+
+import torch.nn as nn
+import torch.nn.functional as F
+class SimpleNet(nn.Module):
+def __init__(self, input_size, output_size):
+super().__init__()
+self._size, output_size)
+def forward(self, x):
+
+return out
+
+print(net)
+
+The result should be look like as this Figure 19. It has an input layer, one hidden layer, and one output layer:
+
+Figure 19: The simple neural network using pytorch nn module.
+
+3
+
+Lab
+
+In this part, we will be working on the lab material during the lab sessions. You are welcome to work on these
+exercises before the lab sessions. Students can work in groups and interact with others to complete the tasks
+in this part of the lab. However, verification by the instructor can only be obtained during the lab sessions.
+
+3.1
+
+Data Denoising Challenge
+
+Image Denoising Example: Noise in an image can be thought of as any unwanted information or distortion
+that obscures the true content. For example, dark noise can significantly affect the visibility of an image,
+making it appear underexposed and obscuring details in the shadows. In this exercise, we will get the chance
+of enhancing the dark image. For the dataset, we will use the CURE-OR dataset which consists of 1, 000, 000
+different images that has 18 different kinds of noise challenges.
+1. Open the Data Denoising Challenge.ipynb file.
+2. Run Cell 1 to load all required libraries.
+3. Visualize the image. As a hint, you can use plt.imshow() and plt.imshow() functions.
+filename = 'image/cureOR-darkening.jpg'
+# Read the image.
+
+19
+
+# Convert the color from BGR to RGB.
+, cv2.COLOR_BGR2RGB)
+## Todo: Visualize the image.
+## Hints:
+## 1. Use plt.imshow(IMAGE_THAT_YOU_WANT_TO_SHOW) to specify the image you want
+to visualize.
+## 2. Use plt.show() to display the plot with the image.
+# Add your code below this line.
+
+4. In Cell 3, calculate the histogram of the given image. Using the 1st channel (, which
+corresponds to R channel of the RGB image) of the given image. As we can see in Figure 20, the
+histogram distribution is significantly skewed to left side (indicating darkness). Your task is to visualize
+the histogram of the given image.
+# Step 2: Calculate Histogram
+def calculate_histogram(image, :
+=[image], channels=[channel], , histSize
+=[256], ranges=[0, 256])
+return hist
+plt.title('Grayscale histogram of above image')
+## TODO: plot the histogram of the histogram distribution of the above image.
+## Hints:
+## 1. Use plt.plot(plot that you want to show) to specify the image you want to
+visualize.
+## 2. Use plt.show() to display the plot.
+# Add your code below this line.
+
+Figure 20: Dark image data and its histogram analysis
+5. Run Cell 4 to re-distribute the histogram by using histogram equalization technique. Histogram
+equalization transforms images that are overly dark or overly bright, where the pixel values are clustered
+within a narrow range, into clearer and more distinct images by spreading out the brightness values.
+Your task is to plot both images (original image and denoised image using histogram equalization).
+#Histogram equalization for outfocus images
+def histogram_equalization(image):
+
+20
+
+Figure 21: Histogram Equalization Result
+# Convert to YCrCb color space
+ycrcb_, cv2.COLOR_RGB2YCrCb)
+# Apply histogram equalization only on the luminance channel
+ycrcb_img[:, :, 0] = cv2.equalizeHist(ycrcb_img[:, :, 0])
+# Convert back to RGB color space
+equalized__img, cv2.COLOR_YCrCb2RGB)
+return equalized_img
+## TODO: Given the image (img), try to get the equalized histogram of the image
+. Store it to the variable 'equalized_img'.
+## Hint: use the histogram_equalization() function created above.
+equalized_img = ### Complete the code.
+
+# Display the original and equalized images
+# We will visualize the original image and the histogram equalized image at the
+same time using subplots.
+plt.figure(, 6))
+plt.subplot(1, 2, 1)
+## TODO: For this subplot, show the original image using plt.imshow().
+######## WRITE THE CODE HERE ###########
+plt.title('Original Image')
+plt.axis('off')
+plt.subplot(1, 2, 2)
+## TODO: For this subplot, show the histogram equalized image using plt.imshow
+().
+######## WRITE THE CODE HERE ###########
+plt.title('Histogram-Equalized Image')
+plt.axis('off')
+plt.show()
+
+6. Run Cell 5 to see how well distributed the histogram is, across the entire range, by plotting two
+histograms.
+_histogram(img)
+_histogram(equalized_img)
+plt.title('Grayscale histogram of above image')
+
+21
+
+Figure 22: Histogram Equalization Result. We can see the histogram of the result image is well-distributed
+across the entire range.
+plt.plot(before, color = 'b', label = 'before histogram equalization')
+plt.plot(after, color = 'r', label = 'after histogram equalization')
+plt.show()
+
+3.2
+
+Data Pre-processing & Representation Challenge
+
+Analyzing and Pre-processing Audio Data: We will experiment with the AudioMNIST dataset [15].
+This dataset consists of 30,000 audio files drawn from 60 different speaker. Every speaker says the numbers
+0 9 and the waveform associated with saying the number is recorded. The goal of this dataset is to train an
+algorithm to automatically classify which number each audio waveform belongs to.
+1. Load all required libraries by running Cell 1 in the audio representation.ipynb notebook
+located in the Data Representation Challenge folder for Lab 1.
+2. Run Cell 2. You should update the data path at the start of Cell 2 reflect the appropriate path within
+your own directory. It can be found at the following path:
+/home/hice1/<GT_USER_NAME>/AIFirst_F25_data/datasets/AudioMNIST/data/
+
+3. Pandas dataframes are data structures specific to the PyTorchprogramming language that
+effectively organizes the analysis of datasets. In Cell 3, print out the dataset attributes. You can print
+out the top-5 informtaion and attributes, and the unique values in each attributes. And then, plot
+the histograms of the information available in the AudioMNIST dataset with Pandas dataframe. An
+example of what you should observe is shown in Figure 23. This includes statistics that describe the
+origin of each speaker, their gender, their accent, the type of room they were recorded in, and their
+nativity.
+## Get the dataframe with get_df() function that we created.
+_df()[0]
+## TODO: Print out the top-5 information and attributes about each dataset.
+print(## Complete the code)
+print('------------------------')
+## TODO: Print out the unique values in the attribute 'recordingroom'.
+print(## Complete the code)
+
+22
+
+## Print the plot of each features.
+plot_features(get_df()[0])
+
+Figure 23: Distribution of various parameters in the Audio MNIST dataset.
+4. Run Cell 4 to view audio waveforms corresponding to our chosen groupings of subsets of our data. In
+this example code, we show how the audio waveforms of different numbers differ from each other as
+well as differences between waveforms of the same number spoken with different accents.
+5. Copy the code from Cell 4 to Cell 5 and generate your own custom waveform comparisons. Examples
+include:
+(a) Plot the same number spoken in different recording rooms.
+(b) Plot the same number spoken by speakers at significantly different ages.
+(c) Plot different numbers and see which ones overlap more or less compared to others.
+Generate at least 4 different comparison plots and describe which behavior you were trying to observe
+in each plot.
+# Waveforms of Different Numbers
+df_0 = dataframe[dataframe['label'] == 0]
+_0.iloc[0,0])
+plt.plot(zero[1],label='zero')
+df_1 = dataframe[dataframe['label'] == 5]
+_1.iloc[0,0])
+plt.plot(five[1],label='five')
+plt.title('Waveforms of Different Numbers')
+plt.legend()
+plt.show()
+
+# Waveforms of Number 0(Same number), spoken with Different Accents
+
+23
+
+df_0 = dataframe[(dataframe['accent'] == 'german') & (dataframe['label'] == 0)]
+_0.iloc[3,0])
+plt.plot(german[1],label='german')
+df_1 = dataframe[(dataframe['accent'] == 'tamil') & (dataframe['label'] == 0)]
+_1.iloc[0,0])
+plt.plot(tamil[1],label='tamil')
+plt.title('Waveforms of Number 0 with Different Accents')
+plt.legend()
+plt.savefig('waveform.png')
+plt.show()
+
+Fourier Analysis of Audio Data:
+1. Run Cell 6 in the Jupyter notebook. This cell produces the frequency spectrum of the audio waveforms
+that we showed in Cell 4.
+2. Copy the code from Cell 6 to Cell 6-1. Modify it to produce frequency spectrum of different comparisons
+of the dataset similarly to the task performed in Cell 5. Generate at least 3 different comparison plots
+and describe which behavior you were trying to observe in each plot. Additionally, comment on
+whether the frequency spectrum is a more useful representation for this data and your reasoning for the
+assessment you arrive at.
+# Fourier Spectrum Plot
+from scipy.fft import rfft,rfftfreq
+df_0 = dataframe[(dataframe['accent'] == 'german') & (dataframe['label'] == 0)]
+_0.iloc[3,0])
+[1])
+[0]
+[1])
+,steps)
+plt.plot(xf,np.abs(yf),label='german')
+df_1 = dataframe[(dataframe['accent'] == 'tamil') & (dataframe['label'] == 0)]
+_1.iloc[0,0])
+[1])
+[0]
+[1])
+,steps)
+plt.plot(xf,np.abs(yf),label='tamil')
+plt.title('Fourier Spectra of 0 with Different Accents')
+plt.legend()
+plt.grid()
+plt.savefig('fourier.png')
+plt.show()
+
+3. When training AI models with audio data, learning improves when using a representation that captures
+both the original signal and the frequency spectrum simultaneously. This type of representation is
+known as a spectrogram. A spectrogram is a visual representation of the spectrum of frequencies of a
+signal as it varies with time. Run Cell 7 to observe an example of a spectrogram.
+#Spectrogram Plot Example
+from scipy import signal
+df_0 = dataframe[(dataframe['accent'] == 'german') & (dataframe['label'] == 0)]
+_0.iloc[3,0])
+
+24
+
+Figure 24: Original waveform and frequency spectrum for speakers with different accents saying the number
+zero.
+frequencies, times, [1], german[0])
+plt.pcolormesh(times, frequencies, np.log(spectrogram))
+plt.colorbar()
+plt.title('German Speaker Saying the Number 0')
+plt.savefig('spectra_german.png')
+plt.show()
+df_1 = dataframe[(dataframe['accent'] == 'tamil') & (dataframe['label'] == 0)]
+_1.iloc[0,0])
+frequencies, times, [1], tamil[0])
+plt.pcolormesh(times, frequencies, np.log(spectrogram))
+#plt.imshow(spectrogram)
+plt.colorbar()
+plt.title('Tamil Speaker Saying the Number 0')
+plt.savefig('spectra_tamil.png')
+plt.show()
+
+Figure 25: This is the spectrograms from two different speakers saying the number 0.
+
+Training and Inference for Audio Task:
+1. In this section, we will attempt to train an AI model to perform the classification task after training on
+the provided numerical signal data. Note that in machine learning, we train models on one dataset and
+test them on another to ensure that the model generalizes well to unseen data. To begin, run Cell 8 to
+build the code for loading the dataset into the model.
+25
+
+2. Run Cell 9 to load the code that processes the data into the spectrogram format that the model will be
+trained on.
+3. Run Cell 10 to visually display the components of the data loader. Comment on differences in the
+representations shown by this output.
+4. Run Cell 11 to load the code for training the AI model with.
+5. Run Cell 12 to perform the training process and display the loss and accuracy curves.
+
+3.3
+
+Bias and Manual Knowledge Extraction Challenge
+
+Credit Card Fraud Data: When approaching any machine learning task, the first step is to get a basic
+sense of the nature of the data. Our dataset is associated with a credit card fraud detection challenge from
+Kaggle. The dataset is composed of 284807 credit card transactions. Every transaction comes with 27 features
+(V1 - V27) that represents different aspects of the transaction. Due to privacy reasons, the exact meaning of
+each column is unknown, but we do know that each column is normalized in some common manner. The only
+information revealed to us is the transaction amount and whether the transaction was normal or fraudulent. In
+this activity, we will attempt to first perform the knowledge extraction of an AI model by analyzing the data
+and manually identifying features that may indicate
+Data Analysis:
+1. Load all required libraries by running Cell 1 in the class imbalance Challenge.ipynb
+notebook.
+2. The data for this section can be found at the following path:
+/home/hice1/<GT-USER-NAME>/AIFirst_F25_data/datasets/creditcard.csv
+
+Please update the path line at the start of Cell 2 to reflect the appropriate path within your own directory.
+You are also free to download the CSV with the provided link in the lab manual.
+3. Set the path variable in Cell 2 to the location of the creditcard.csv file on your machine. Run
+Cell 2 and Cell 3 to load the CSV file into a pandas dataframe and print out statistics regarding its
+structure.
+import pandas as pd
+_csv("path_to_credit_card.csv")
+print(df.head())
+print(df.describe())
+print(df.columns)
+
+4. In Cell 4, we show the code corresponding to the feature extraction analysis of this lab activity. The
+dataset is composed of a variety of features and a label indicating whether the given transaction is
+fraudulent or not. The goal of an AI model would be to identify which features or combination is
+features is most useful to differentiating between fraudulent and lawful transactions. We will take on
+the role of an AI and see whether any simple statistical analysis can perform this task. Run Cell 4 and
+observe the density plot distribution of the Amount feature with respect to both classes.
+
+26
+
+import seaborn as sns
+import matplotlib.pyplot as plt
+fig, , 2, ,4))
+# Generate two new Dataframes.
+df_[df['Class'] == 0]
+df_[df['Class'] == 1]
+# Extract the values associated with both fradulent and legal transactions
+amount_val__fraud['Amount'].values
+amount_val__lawful['Amount'].values
+# Use distplot to show density of data with respect to the value on x-axis.
+sns.distplot(amount_val_fraud, [0], color='r')
+sns.distplot(amount_val_lawful, [1], color='b')
+plt.show()
+
+Figure 26: Distribution of transaction amounts across both classes of data.
+5. Run the code in Cell 5. This code calculates the mean and standard deviation statistic for each feature
+across both classes. Which features seem most separable based on these statistics and why? What is a
+potential pitfall of analyzing data trends in this way?
+6. Copy the code from Cell 5 to Cell 6 and modify it to produce statistics for each feature vector. Compute
+the difference in means between the feature vectors of both classes, the range of the data for both
+classes, and the euclidean distance between the average feature vector of both classes. Identify which
+of the computed statistics seems most useful for identifying separable features.
+# Low Level Statistics can also be the basis of classification decisions
+df_[df['Class'] == 0]
+df_[df['Class'] == 1]
+# Extract statistics of each feature
+for col in df.columns:
+val__fraud[col].values
+print('Feature: {}'.format(col))
+print('Mean of Fradulent Data: {}'.format( np.mean(val_fraud)))
+print('Std of Fradulent Data: {}'.format( np.std(val_fraud)))
+val__lawful[col].values
+print('Mean of Lawful Data: {}'.format( np.mean(val_lawful)))
+print('Std of Lawful Data: {}'.format( np.std(val_lawful)).'\n')
+
+Class Imbalance Problem:
+27
+
+1. Run the code in Cell 8 to view the distribution of the number of samples in each class. Run the code in
+Cell 9 to view this difference graphically.
+sns.countplot('Class', 
+plt.title('Class Distributions \n (0: No Fraud || 1: Fraud)')
+plt.show()
+
+2. Run the code in Cell 10 to form a training and testing set for the data.
+3. Run the code in Cell 11 to initialize a simple logistic regression model. This is a linear classification
+model that attempts to learn a hyperplane that can separate the data into two classes. This code also
+prints out low level statistics comparing the predictions on the test set as well as the ground truth labels
+of the original dataset.
+# First we have to separate our feature vectors from our labels
+'Class', 
+['Class']
+# We need to split the data into a training and test set
+X_train, X_test, y_train, y__test_split(X, y, test_
+# Turn the values into an array for feeding the classification algorithms.
+X__train.values
+X__test.values
+y__train.values
+y__test.values
+
+4. Run Cell 12 to produce the confusion matrix for the predictions of the dataset. This plot shows how
+each prediction compared to the ground truth and gives a sense of the number of true positives, false
+positives, true negatives, and false negatives. From this plot, can we say that accuracy is a good metric
+to assess the efficacy of the model for this task? Why or why not?
+
+logisticRegr.fit(X_train, y_train)
+_test)
+
+print('Length of Test Set: ', len(predictions))
+print('Predicted Count of 0: ', predictions.count(0))
+print('Predicted Count of 1: ', predictions.count(1))
+print('\n')
+_test, y_test)
+y__test.tolist()
+print('Ground Truth Count of 0: ', y_test.count(0))
+print('Ground Truth Count of 1: ', y_test.count(1))
+print(score)
+_matrix(y_test, predictions)
+plt.figure(,9))
+sns.heatmap(cm, , fmt=".3f", , ;
+plt.ylabel('Actual label');
+plt.xlabel('Predicted label');
+all_sample_title = 'Accuracy Score: {0}'.format(score)
+plt.title(all_sample_title, ;
+
+5. In Cell 13, use the confusion matrix statistics to compute the precision and recall metrics for the
+28
+
+classification task. Comment on whether these metrics better reflect the efficacy of the classification
+model.
+
+29
+
+Lab #1
+ECE-2806 (AI First) Spring-2025
+INSTRUCTOR VERIFICATION SHEET
+In this part, students will be working on the materials during the lab sessions. Students are welcome to work
+on these exercises before the lab sessions. Students can work in groups and interact with others to complete
+the tasks in this part of the lab. However, verification by the instructor can only be obtained during the lab
+sessions.
+Make sure to complete all tasks on this page, and make sure the TA marks them completed on Canvas before
+the end of your scheduled Lab time.
+Name:
+
+gtLoginUserName:
+
+Date:
+
+Studio-1-Verif-1 (Data Denoising Challenge): Show the instructor your visualizations of Cell 2, Cell 3, and
+Cell 4 in Section 3.1.
+Verified:
+
+Date/Time:
+
+Studio-1-Verif-2 (Data Representation Challenge): Show the instructor your cell outputs of Cell 5 in
+Section 3.2. Explain the modifications you performed to the code based on the instructions within the studio
+document.
+Verified:
+
+Date/Time:
+
+Studio-1-Verif-3 (Bias and Manual Knowledge Extraction): In Section 3.3, complete from Cell 1 to Cell
+12. Specifically, in Cell 6, modify the code from cell 5 to produce statistics for each feature vector. Compute
+the difference in means between the feature vectors of both classes, the range of the data for both classes, and
+the euclidean distance between the average feature vector of both classes. Identify which of the computed
+statistics seems most useful for identifying separable features.
+Verified:
+
+Date/Time:
+
+30
+
+Lab #1
+ECE-2806 (AI First) Spring-2025
+LAB REPORT QUESTION
+Turn your report on Canvas or Gradescope by 7-February-2025 at 11:59 p.m.
+Name:
+
+gtLoginUserName:
+
+Date:
+
+(A) In Section 3.1, in Cell 3, you calculated the histogram of the 1st channel (, which corresponds
+to the R channel of the RGB image. Now, Calculate the histogram for the 2nd channel (G channel)
+and the 3rd channel (B channel) of the same RGB image. Repeat the histogram equalization process
+for both the G and B channels. And finally, Show the original and equalized histograms for both the G
+channel and the B channel. (Hint: Refer to Cell 3 to see how the channel parameter is used to calculate
+histograms and apply the same logic for the G and B channels.)
+(B) In Section 3.2, you noticed the frequency spectrum of audio waveforms in Cell 6. Now copy the code
+from Cell 6 to Cell 6-1. Modify it to produce frequency spectra for different comparisons of the dataset
+similarly to the task performed in Cell 5. You can produce the time signal and frequency spectrum of
+the nativity of the speaker, their gender, and their accent.
+Between the frequency domain and time domain, which representation do you think is a more useful
+representation for the data based? Explain your reasoning using time or frequency plot examples from
+the dataset.
+(C) Write the code for computing precision and recall for the classification task of Section 3.3. You can
+refer to this link. In Cell 12 and Cell 13, you witnessed the classification results from different metrics
+(accuracy, precision, and recall). Explain whether accuracy is a good metric or not based on results
+from this section.
+
+31
+
+References
+[1] Patrick Henry Winston, Artificial intelligence, Addison-Wesley Longman Publishing Co., Inc., 1992.
+[2] Ray Kurzweil, Robert Richter, Ray Kurzweil, and Martin L Schneider, The age of intelligent machines,
+vol. 580, MIT press Cambridge, 1990.
+[3] John Haugeland, Artificial intelligence: The very idea, MIT press, 1989.
+[4] Alan M Turing, Computing machinery and intelligence (1950), The Essential Turing: the Ideas That
+Gave Birth to the Computer Age, pp. 433464, 2012.
+[5] Stuart J Russell and Peter Norvig, Artificial intelligence a modern approach, London, 2010.
+[6] KR Chowdhary, Fundamentals of artificial intelligence, Springer, 2020.
+[7] W John Hutchins, The georgetown-ibm experiment demonstrated in january 1954, in Conference of
+the Association for Machine Translation in the Americas. Springer, 2004, pp. 102114.
+[8] I Nation, How large a vocabulary is needed for reading and listening?, Canadian modern language
+review, vol. 63, no. 1, pp. 5982, 2006.
+[9] Edward A Feigenbaum, Bruce G Buchanan, and Joshua Lederberg, On generality and problem solving:
+A case study using the dendral program, Tech. Rep., 1970.
+[10] Seppo Linnainmaa, The representation of the cumulative rounding error of an algorithm as a Taylor
+expansion of the local rounding errors, Ph.D. thesis, Masters Thesis (in Finnish), Univ. Helsinki, 1970.
+[11] Paul J Werbos, Applications of advances in nonlinear sensitivity analysis, in System Modeling and
+Optimization: Proceedings of the 10th IFIP Conference New York City, USA, August 31September 4,
+1981. Springer, 2005, pp. 762770.
+[12] Mario Koppen, The curse of dimensionality, in 5th online world conference on soft computing in
+industrial applications (WSC5), 2000, vol. 1, pp. 48.
+[13] Thomas McGrath, Andrei Kapishnikov, Nenad Tomasev, Adam Pearce, Martin Wattenberg, Demis
+Hassabis, Been Kim, Ulrich Paquet, and Vladimir Kramnik, Acquisition of chess knowledge in
+alphazero, Proceedings of the National Academy of Sciences, vol. 119, no. 47, pp. e2206625119, 2022.
+[14] Yoshua Bengio, Aaron Courville, and Pascal Vincent, Representation learning: A review and new
+perspectives, IEEE transactions on pattern analysis and machine intelligence, vol. 35, no. 8, pp.
+17981828, 2013.
+[15] Soren Becker, Johanna Vielhaben, Marcel Ackermann, Klaus-Robert Muller, Sebastian Lapuschkin,
+and Wojciech Samek, Audiomnist: Exploring explainable artificial intelligence for audio analysis on a
+simple benchmark, Journal of the Franklin Institute, vol. 361, no. 1, pp. 418428, 2024.
+
+32

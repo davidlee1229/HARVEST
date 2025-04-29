@@ -1,0 +1,862 @@
+Lecture 05: Data Distances & Similarities
+
+Announcements and Upcoming Deadlines
+
+1. Work on Lab #0 in lab this week
+ Make it a habit to complete the steps in the
+Pre-Lab and the Lab sections before coming
+to the studio
+
+Upcoming Deadlines:
+
+2. Check Piazza daily
+ Ask your questions for the studio report and the
+homework under the created threads
+
+Homework #1:
+
+3. Documents, homework, lectures are updated
+regularly on Canvas
+ Check regularly for updated versions
+4. Added Practice Problems to lectures 2 through 4
+ Most lectures will have such practice problems
+posted on Canvas
+
+Verification of Participation:
+21-January-2025
+Thursday Friday, 2324-Jan-2025 @11:59 p.m.
+
+Survey:
+Thursday, 30-January-2025 @11:59 p.m.
+
+Lab #1 Report:
+Thursday Friday, 0607-Feb-2025 @11:59 p.m.
+
+Homework #2:
+Thursday Friday, 0607-Feb-2025 @11:59 p.m.
+
+Quiz #1:
+Monday, 10-Feb-2025 in class
+2 of 35
+33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Outline and Objectives
+
+1. Recap:
+I. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+2. Similarities and Distances
+II. Mahalanobis distance
+III. Hamming Distance
+IV. Correlation
+
+Objectives:
+1. Review similarity and distance measures
+2. Review covariance and correlation
+3. Understand the Mahalanobis Measure
+4. Differentiate between information-based measure and
+other distances
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+III. Cross Entropy
+3 of 35
+33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Information-based Measures
+
+ Information theory is a well-developed and
+fundamental field
+ Communication systems
+ Compression: JPEG, MP3, AAC
+ Some similarity measures are based on information
+theory
+ Mutual information in various versions
+ Maximal Information Coefficient (MIC) and
+related measures
+ General and can handle non-linear
+relationships
+ Can be complicated and time intensive to
+compute
+
+4 of 33
+
+ The more certain an outcome, the less information
+that it contains and vice-versa
+ For example, if a coin has two heads, then an
+outcome of heads provides no information
+ More quantitatively, the information is related to the
+probability of an outcome
+ The smaller the probability of an outcome, the
+more information it provides and vice-versa
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Mutual Information
+Definition
+
+ a measure of how much information one set of
+values provides about another, given that the values
+come in pairs, e.g., height and weight.
+ If the two sets of values are independent, i.e.,
+the value of one tells us nothing about the
+other, then their mutual information is 0.
+
+ Information one variable provides about another
+Formally, , = + (, ), where
+H(X,Y) is the joint entropy of X and Y,
+ , = log 2 
+
+where pij is the probability that the ith value of X
+and the jth value of Y occur together, i.e., joint
+probability
+ For discrete variables, this is easy to compute
+ Maximum mutual information for discrete variables
+is log2(min( nX, nY ) ), where nX (nY) is the number of
+values of X (Y)
+
+5 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Mutual Information
+Definition
+
+Our ambiguity about Y when we dont know X is H(Y).
+If we are told X, our ambiguity about Y decreases to
+H(Y | X). The difference between our ambiguity about
+Y when we know X and when we dont know it is the
+amount of information that X provides about Y.
+Therefore, the mutual information between X and Y is
+defined as , = (/).
+
+ , = log 2 
+
+ = log 2 
+
+ = log 2 
+
+ / = log 2 /
+
+ 0
+0 / 
+ , = + /
+ , = + (, )
+ , = / = (/)
+ , = (, )
+
+6 of 33
+
+The amount of information that X provides about Y
+equals that which Y provides about X, justifying the
+name mutual information.
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Mutual Information
+Example
+
+ Evaluating Nonlinear Relationships with Mutual
+Information
+
+ I(x, y) = H(x) + H(y) H(x, y) = 1.9502
+
+ Recall Example = 2
+ = 3, 2, 1, 0, 1, 2, 3
+and
+ = 9, 4, 1, 0, 1, 4, 9
+ , = 0
+
+H(Y/X) = 0; what does this mean?
+H(X/Y) = 0.8572
+
+7 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Mutual Information
+Example
+Student Count
+Status
+
+p
+
+-plog2p
+
+Undergrad
+
+45
+
+0.45
+
+0.5184
+
+Grad
+
+55
+
+0.55
+
+0.4744
+
+Total
+
+100
+
+1.00
+
+0.9928
+
+Grade
+
+Count
+
+p
+
+-plog2p
+
+A
+
+35
+
+0.35
+
+0.5301
+
+B
+
+50
+
+0.50
+
+0.5000
+
+C
+
+15
+
+0.15
+
+0.4105
+
+Total
+
+100
+
+1.00
+
+1.4406
+
+Student Grade
+Status
+
+Count
+
+p
+
+-plog2p
+
+Undergrad
+
+A
+
+5
+
+0.05
+
+0.2161
+
+Undergrad
+
+B
+
+30
+
+0.30
+
+0.5211
+
+Undergrad
+
+C
+
+10
+
+0.10
+
+0.3322
+
+Grad
+
+A
+
+30
+
+0.30
+
+0.5211
+
+Grad
+
+B
+
+20
+
+0.20
+
+0.4644
+
+Grad
+
+C
+
+5
+
+0.05
+
+0.2161
+
+100
+
+1.00
+
+2.2710
+
+Total
+
+ Mutual information of Student Status and + 1.4406 - 2.2710 = 0.1624
+
+8 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Outline and Objectives
+
+1. Recap:
+I. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+2. Similarities and Distances
+II. Mahalanobis distance
+III. Hamming Distance
+IV. Correlation
+
+Objectives:
+1. Review similarity and distance measures
+2. Review covariance and correlation
+3. Understand the Mahalanobis Measure
+4. Differentiate between information-based measure and
+other distances
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+III. Cross Entropy
+3
+9 of 35
+33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Kullback-Leibler Divergence
+Motivation
+
+The Kullback-Leibler divergence (KL divergence) is to
+determine the difference between two probability
+distributions.
+Motivation Example:
+Given the following distribution (P(n)), which one of the
+three Gaussian distributions (Q1(n), Q2(n), or Q3(n)) ) is a
+better estimate?
+
+10 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Kullback-Leibler Divergence
+Definition
+
+In the discrete case, suppose that there are two probability
+distribution PX(n) and PY(n). Usually, is the true
+probability while ()is the estimated probability. Then
+the KL divergence from PY(n) to PX(n) is
+
+Observations:
+1. When = (), (| = 0
+2. If there is an such that = 0, while 
+0, then (| 
+
+3. (| 0
+4. (| (| 
+5. = In 
+
+ (| = , 
+
+X
+
+X
+
+11 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
++ 
+
+Kullback-Leibler Divergence
+Example
+
+ =
+
+0.15 = 1
+0.15 = 2
+0.35 = 3 =
+0.35 = 4
+0 
+
+0.25 = 1
+0.25 = 2
+0.25 = 3 =
+0.25 = 4
+0 
+
+0.1 = 1
+0.2 = 2
+0.3 = 3
+0.4 = 4
+0 
+
+DKL ( X || Y ) = 0.15ln 0.15 + 0.15ln 0.15 + 0.35ln 0.35 + 0.35ln 0.35
+0.25
+0.25
+0.25
+0.25
+
+DKL (Y || X ) = 0.25ln 0.25 + 0.25ln 0.25 + 0.25ln 0.25 + 0.25ln 0.25
+0.15
+0.15
+0.35
+0.35
+DKL ( X || Z ) = 0.15ln 0.15 + 0.15ln 0.15 + 0.35ln 0.35 + 0.35ln 0.35
+0.1
+0.2
+0.3
+0.4
+
+DKL ( Z || X ) = 0.1ln 0.1 + 0.2ln 0.2 + 0.3ln 0.3 + 0.4ln 0.4
+0.15
+0.15
+0.35
+0.35
+12 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+ (| 
+ (| 
+ (| 
+ (| 
+
+= 0.0823
+= 0.0872
+= 0.0249
+= 0.0242
+
+Kullback-Leibler Divergence
+Example
+
+Consider the probability distributions generated using
+texts from Simple Wikipedia (a simplified version of
+Wikipedia) and Wikipedia
+
+Probabilities generated using text targeting
+younger versus more mature audiences
+
+ (| = 0.47218
+
+The vocabulary distribution for children versus
+more mature audiences is indeed different
+
+Words
+
+Probability based
+on Simple Wiki
+
+Probability based
+on Wikipedia
+
+Blue
+
+0.0042
+
+0.0043
+
+Car
+
+0.0039
+
+0.0048
+
+Barbie
+
+0.0056
+
+0.0002
+
+Auburn
+
+0.00000001
+
+0.0439
+
+Software
+
+0.0003
+
+0.0756
+
+Toy
+
+0.0076
+
+0.0037
+
+Skibidi, Skibidi toilet, Rizz, Rizzler, L Rizz, W Rizz, Freddy
+Fazbear(ing), Ohio, Fanum Tax, Fanum'd, Skibidi'd, Backrooms,
+Uncanny, Griddy, Sigma, Sigma'd, Ohio'd, Uncanny, Gyatt, Cook, Let
+him Cook, Bro 
+
+13 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Outline and Objectives
+
+1. Recap:
+I. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+2. Similarities and Distances
+II. Mahalanobis distance
+III. Hamming Distance
+IV. Correlation
+
+Objectives:
+1. Review similarity and distance measures
+2. Review covariance and correlation
+3. Understand the Mahalanobis Measure
+4. Differentiate between information-based measure and
+other distances
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+III. Cross Entropy
+3
+14ofof35
+33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Cross Entropy
+Definition
+
+Recall that KL divergence, also known as relative
+entropy, measures the difference between two
+probability distributions X and Y. It quantifies the
+amount of information loss when Y is used to
+approximate X.
+Cross entropy measures the average number of bits
+needed to encode events from one probability
+distribution (X) using the optimal code for another
+probability distribution (Y).
+ Cross-Entropy: Average number of total bits to
+represent an event from Y instead of X.
+ Relative Entropy (KL Divergence): Average
+number of extra bits to represent an event from Y
+instead of X.
+15 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Cross Entropy
+Definition
+
+Recall that KL divergence, also known as relative
+entropy, measures the difference between two
+probability distributions X and Y. It quantifies the
+amount of information loss when Y is used to
+approximate X.
+Cross entropy measures the average number of bits
+needed to encode events from one probability
+distribution (X) using the optimal code for another
+probability distribution (Y).
+
+ , = (| + ()
+
+ ()
+ (| = , = In
+ ()
+
+ = In 
+
+(, ) = In
+
+ 0
+
+ ()
+ In( ())
+ ()
+
+ , = In( ())
+
+ Cross-Entropy: Average number of total bits to
+represent an event from Y instead of X.
+
+Notes: , (, ), , ()
+
+ Relative Entropy (KL Divergence): Average
+number of extra bits to represent an event from Y
+instead of X.
+16 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Cross Entropy
+Definition a second one
+
+Suppose that both X and Y are Bernoulli distribution
+ 0 = 1 , 1 = 1
+| 0|0 = 1 1, | 1|0 = 1
+| 0|1 = 1 2 , | 1|1 = 2
+The cross-entropy of X and Y is given as follows:
+ , 
+= 0 log 2 | 0,0 1 log 2 | 1,1
+ , = 1 log 2 1 1 2 (2 )
+
+Bernoulli distribution is a random variable which takes
+the value 1 with probability p and the value 0 with
+probability (1-p). Less formally, it can be thought of as
+a model for the set of possible outcomes of any single
+experiment that asks a yesno question.
+
+In general,
+ , = log 2 | (, )
+
+This definition is used in machine learning.
+Notes: , (, ), , 0
+17 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Cross Entropy
+Example
+
+ , = In( ())
+
+or
+
+ , = In | (, ) or
+
+ , = log 2( ())
+ , = log 2 | (, )
+
+PX,Y(n, m)
+
+0.3
+
+0.1
+
+0.2
+
+0.4
+
+Using definition 1: 0 = 1 = 0.5; 0 = 0.4; 1 = 0.6
+ , = In 
+
+= 0.5 In 0.4 0.5 In 0.6 = 0.7136
+
+Using definition 2: | 0|0 = 0.6, 1|1 = 0.8
+ , = In | , = 0.5In 0.6 0.5In 0.8 = 0.3670
+18 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+KL Divergence versus Cross Entropy
+
+Cross Entropy:
+
+KL Divergence:
+
+ , = In( ())
+
+ ()
+ (| = In
+ ()
+
+ Used in supervised learning tasks, particularly for
+classification problems, where the goal is to minimize the
+difference between predicted probabilities and true
+probabilities (i.e., ground truth labels).
+
+ Used when measuring the information loss when
+approximating one distribution by another, which is useful
+in tasks such as compression, statistical modeling, and
+information retrieval.
+
+ Suitable when comparing a predicted distribution with a
+fixed target distribution, as in supervised learning settings.
+
+ Applicable in unsupervised learning settings, such as
+clustering, dimensionality reduction, and density
+estimation, where the goal is to uncover structure in the
+data by minimizing the divergence between the true data
+distribution and the learned model distribution.
+
+ Easier to compute
+
+both cross entropy and KL divergence measure the difference between two probability distributions; cross
+entropy is used to evaluate the average number of bits needed to encode events from one distribution using
+the optimal code for another distribution, whereas KL divergence measures the information loss when one
+distribution is used to approximate another.
+19 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Notation
+
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+20 of 33
+
+Definition
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+
+Entropy of an attribute in set .
+
+()
+
+Entropy Information. Entropy Information Gain.
+
+Pr( )
+
+The probability of occurrence of the symbol 
+
+Pr( )
+
+The probability of occurrence of the sequence 
+
+Pr( | , )
+
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+Data points (vector)
+
+Notation
+
+Notation
+
+Dimensionality or number of features
+
+Number of samples
+
+H(X,Y)
+
+Joint Entropy
+
+I(X,Y)
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+ (| 
+
+KL Divergence from PX(n) to PY(n)
+
+ , 
+
+Cross Entropy
+
+ , 
+
+Distance measurement of two samples, , 
+
+ , 
+
+Similarity measurement of two samples, , 
+
+ , 
+
+Covariance between , 
+
+ , 
+
+21 of 33
+
+Definition
+
+Pearson correlation between , 
+
+Data - Distance & Simmilarity | | Jan. 22, 2025
+
+37
+37
+22 of 33
+
+Data - Distance & Simmilarity | | Jan. 22, 2025

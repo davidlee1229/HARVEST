@@ -1,0 +1,654 @@
+ECE 2806: AI First (AI Foundations)
+Lecture 01: Introduction
+Ghassan AlRegib
+
+Announcements and Upcoming Deadlines
+
+1. Read the syllabus
+
+Upcoming Deadlines:
+
+2. Make sure you have access to Canvas and Piazza
+
+Homework 1:
+Thursday, 16-January-2025 @11:59 p.m.
+Studio #0 Report:
+Thursday, 23-January-2025 @11:59 p.m.
+
+2 of 35
+x
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Outline and Objectives
+
+1. Definition of AI
+
+Objectives:
+
+2. Syllabus and Class Structure
+
+1. Introduce the various definitions of AI and its elements.
+
+3. AI Makerspace
+
+2. Review the syllabus
+3. Discuss the structure of the class and the studios
+4. Introduce the AI Makerspace
+
+3 of 35
+x
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+What is AI?
+Variety of Definitions – not easy to define precisely
+Agreements versus Differences across these definitions
+1. “The study of the computations that make it possible to perceive, reason, and act.”
+2. “The art of creating machines that perform functions that require intelligence when performed by people.”
+3. “The exciting new effort to make computers think . . . machines with minds, in the full and literal sense.”
+4. “Ability to learn and solve problems.”
+5. “Ability to act rationally.”
+
+4 of 35
+x
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+What is AI?
+Four Perspectives
+Viewing AI fall into four different perspectives
+• Thinking versus Acting
+
+Human-like
+intelligence
+
+• Human versus Rational
+
+Ideal Intelligence /
+Pure Rationality
+
+Thought/Reasoning 2. Thinking Humanly
+
+3. Thinking Rationally
+
+Behavior/Actions
+
+4. Acting Rationally
+
+• Which is easier?
+• Which is closest, or furthest, to ‘real’
+human?
+
+5 of 35
+x
+
+1. Acting Humanly
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+What is AI?
+Four Perspectives
+2. Systems that think like humans
+
+3. Systems that think rationally
+
+1. Systems that act like humans
+
+4. Systems that act rationally
+
+Note: A system may be able to
+act like a human without
+thinking like a human! Could
+easily “fool” us into thinking it
+was human!
+
+6 of 35
+x
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Acting Humanly
+The Turing Test
+
+Human-like
+intelligence
+
+7 of 35
+x
+
+Ideal Intelligence /
+Pure Rationality
+
+Thought/Reasoning 2. Thinking Humanly
+
+3. Thinking Rationally
+
+Behavior/Actions
+
+4. Acting Rationally
+
+1. Acting Humanly
+→ Turing Test
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Acting Humanly
+The Turing Test - Measures the performance of intelligence
+Imitation Game
+measures the performance of intelligence in machines
+through comparison against a human being
+a machine and human are placed in two different
+rooms. A third room houses an interrogator whose job
+is to probe the human and machine on various topics.
+After asking many questions, if the interrogator cannot
+distinguish between the human being and the
+machine, then the machine can be considered as
+intelligent.
+Is there a value? Deception is allowed!
+
+8 of 35
+x
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Thinking Humanly
+Cognitive Modeling
+
+Human-like intelligence
+
+9 of 35
+x
+
+Ideal Intelligence / Pure
+Rationality
+
+Thought/Reasoning 2. Thinking Humanly
+→ Cognitive modeling
+
+3. Thinking Rationally
+
+Behavior/Actions
+
+4. Acting Rationally
+
+1. Acting Humanly
+→ Turing Test
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Thinking Humanly
+Cognitive Modeling
+
+• Top-down models (Cognitive Science)
+• Predicting and testing behavior of human subjects
+• Bottom-up (Cognitive Neuroscience)
+• Identification from neurological data
+
+• Hardware
+• Neuron versus GPU
+
+10 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Thinking Rationally
+Laws of Thoughts
+
+• Making the right inference
+• Effective in science,
+math, and
+engineering
+• Logical representation of
+knowledge underlying
+intelligence is quite nontrivial
+• Knowledge
+representation,
+probabilistic
+representation … etc.
+
+11 of x35
+
+Human-like intelligence
+
+Ideal Intelligence / Pure
+Rationality
+
+Thought/Reasoning 2. Thinking Humanly
+→ Cognitive modeling
+
+3. Thinking Rationally
+→ Formulating Laws of
+Thoughts
+
+Behavior/Actions
+
+4. Acting Rationally
+
+1. Acting Humanly
+→ Turing Test
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Algorithms
+Algorithms from Al-Khwarizmi (780 to 850 CE)
+• Al-Khwarizmi,
+• “Father” of algebra
+• “Father” of computer science
+• Algorithm definition: “a procedure for solving a
+mathematical problem in a finite number of steps; a
+step-by-step procedure for solving a problem”
+
+12 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Acting Rationally
+Current AI
+
+Human-like
+intelligence
+
+capabilities:
+• Natural Language Processing to enable
+successful communication;
+• Knowledge Representations to store what it
+learns in a tractable manner;
+• Automated Reasoning to use the stored
+information to derive novel conclusions;
+• Machine Learning to adapt to and detect new
+patterns in its environment;
+
+Thought/Reas 2. Thinking Humanly
+oning
+→ Cognitive
+modeling
+
+3. Thinking
+Rationally
+→ Formulating
+Laws of Thoughts
+
+Behavior/Acti
+ons
+
+4. Acting
+Rationally
+→ AI Advances
+
+• Computer Vision to sense its surroundings;
+and
+• Robotics to interact with its environment.
+
+13 of x35
+
+Ideal Intelligence
+/ Pure Rationality
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+1. Acting Humanly
+→ Turing Test
+
+AI Systems
+The Overall Workflow Behind an AI Systems
+
+14 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Artificial versus Natural Intelligence
+AI-driven systems have higher speed of execution, have higher operational ability and
+accuracy, specifically in tedious and monotonous jobs compared to humans
+
+Speed
+15 of x35
+
+Bias
+
+Accuracy
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Artificial versus Natural Intelligence
+The true challenge to AI: Solving tasks that are easy for humans to perform but hard to
+formalize; e.g., Face recognition
+
+Speed
+16 of x35
+
+Bias
+
+Accuracy
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Comprehension of Limitations!
+Not So Easy!
+
+“The best-laid plans of sensors and networks often go
+awry”
+- Engineers, probably
+
+17 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Comprehension of Limitations!
+Challenges have persisted for a while!
+
+18 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Ultimate Concern
+Ethics
+
+19 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Outline and Objectives
+
+1. Definition of AI
+2. Syllabus and Class Structure
+3. AI Makerspace
+
+1. Introduce the various definitions of AI and its
+elements.
+2. Review the syllabus
+3. Discuss the structure of the class and the studios
+4. Introduce the AI Makerspace
+
+20 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Staff
+• Instructor:
+• Prof. Ghassan AlRegib alregib@gatech.edu
+• Staff:
+•
+Teaching Fellows:
+•
+Kiran P. Kokilepersaud kpk6@gatech.edu
+•
+Seulgi Kim seulgi.kim@gatech.edu
+•
+Teaching Assistants:
+•
+AnuvabSen asen74@gatech.edu
+•
+Dulani Wijayarathne dwijayarathne3@gatech.edu
+•
+Undergraduate TAs:
+•
+TBD
+
+• Course Days, Times, and Locations*:
+• Lectures on MW 12:30-1:20 p.m. in TSRB 132
+(May change)
+• Studios:
+• T & TH 09:30 – 11:20 a.m. Klaus 2440
+• T & TH 05:00 – 07:20 p.m. Klaus 2440
+• Office Hours: TBD
+
+Centergy One
+Building on
+fifth street and
+Spring street
+21 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Textbook
+
+Textbook: No required textbook but following books could serve as references for this class:
+• Stuart Russell and Peter Norvig, Artificial Intelligence: A Modern Approach, Pearson (Fourth Edition) 2020.
+(https://aima.cs.berkeley.edu/) (ISBN-13 9780134610993)
+• Chowdhary, K.R., Fundamentals of Artificial Intelligence, Springer, 2020. (ISBN 978-81-322-3972-7)
+• http://openbookproject.net/thinkcs/python/english3e/
+
+The studios materials have extensive notes that serve as reading materials. Also,
+lecture slides are the key source of materials.
+
+22 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Course Objectives
+
+Course Description: Establish AI literacy for all students.
+Students will gain experience and practice with algorithm
+design, data structure, logical thinking, reasoning,
+explanations, and AI systems. A focus is on developing skills
+and experience in utilizing the AI Makerspace to perform
+certain functionalities on real data.
+
+An introduction to AI Foundations.
+1. To understand the basic concepts of Artificial Intelligence
+2. To build on the basic concepts of computer programming in a high-level language
+3. To understand the principles of data literacy
+4. To understand the math principles for AI
+5. To understand the process and skills necessary to effectively deal with problem solving in relation to
+constructing AI algorithms
+6. To be able to test and evaluate AI models and systems
+7. To understand the societal and ethical implications of AI systems
+8. To become comfortable with common software packages in use today such as numpy and scikit-learn
+
+23 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Grading
+
+Homework 25%
+Studios
+
+30%
+
+Quiz 1
+Final
+Project
+
+10% Quiz 2
+
+10%
+
+20% Participation 5%
+
+tentative Dates are as follows:
+Quiz 1 - Wednesday, 05-February-2025 (in class)
+Quiz 2 - Wednesday, 12-March-2024 (in class)
+
+Notes:
+- The homework with the lowest grade, per student, will
+be dropped and the final homework grade will be
+calculated according to the remaining homework
+assignments grades.
+
+24 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Canvas and Piazza
+
+25 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Syllabus
+Academic Honesty
+
+Academic Honesty: All violations of the Georgia Tech Honor Code will be handled by referring the case directly to
+the Dean of Students for investigation and penalties. Past infractions have included cheating on tests, copying lab
+results, copying homework, and forging TA signatures. Additionally, you are not permitted to complete any in-class
+exercises or attendance checks for another student other than yourself. Doing so will be considered a violation of
+the Georgia Tech Honor Code and be handled accordingly. As a reminder to students, violations of the Honor Code
+can be met with minimum drop of one letter grade in their final course grade and potentially academic probation.
+The complete honor code can be found online at: http://www.policylibrary.gatech.edu/student-affairs/academichonor-code
+
+26 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Outline and Objectives
+
+1. Definition of AI
+2. Syllabus and Class Structure
+3. AI Makerspace
+
+1. Introduce the various definitions of AI and its
+elements.
+2. Review the syllabus
+3. Discuss the structure of the class and the studios
+4. Introduce the AI Makerspace
+
+27 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+AI Makerspace
+
+Vision:
+The AI Makerspace is where students can efficiently and
+effectively experiment, prototype, and demonstrate their
+AI and data-centric ideas
+
+28 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+AI Makerspace
+Hardware Specifications
+
+Phase I
+20: Nvidia H100-HGX servers, each with:
+• 8 x Nvidia H100 GPUs (SXM5 form-factor)
+• 2 x 32-Core Intel Sapphire Rapids CPUs
+(2.8 GHz)
+• 2TB 4800 MHz DDR5 DRAM
+• 3 x 3.84 TB NVMe storage
+• 1 x ConnectX-7 IB NIC (400 Gbps)
+
+29 of x35
+
+The total system provides
+• 160 Nvidia H100 GPUs
+• 1,280 Intel Sapphire Rapids CPU cores
+• 40TB 4800 MHz DDR5 DRAM
+• 230.4 TB NVMe storage
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+AI Makerspace
+VIP Team: AI Makerspace Nexus
+Supporting AI First (ECE2806), FunML(ECE4252), and other courses
+
+30 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Why AI First?
+
+• Jumpstart your utilization of the AI Makerspace
+• Comprehend the capabilities and the limitations of
+AI systems
+• Use of AI in other academic activities
+• Prepare for the job market
+
+31 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Python Packages
+
+Package
+
+Description
+
+Google Colab Link
+
+numpy
+
+The fundamental package for scientific
+computing with Python
+
+Introduction to NumPy
+
+matplotlib
+
+A comprehensive library for creating
+static, animated, and interactive
+visualizations in Python
+
+Visualization with
+Matplotlib
+
+sklearn
+
+Simple and efficient machine learning
+library for predictive data analysis
+
+Introducing Scikit-Learn
+
+scipy
+
+Python library used for mathematics,
+science, and engineering
+
+SciPy - Library of
+scientific algorithms for
+Python
+
+pandas
+
+Python library for data manipulation and
+analysis
+
+Intro to pandas
+
+32 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Python-related Resources
+
+• https://canvas.gatech.edu/
+• https://colab.research.google.com/
+• A guide to Colaboratory markdown
+• Introduction to NumPy
+• Visualization with Matplotlib
+• Introducing Scikit-Learn
+• SciPy - Library of scientific algorithms for Python
+• Intro to pandas
+
+33 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+Resources
+
+• https://canvas.gatech.edu/
+• https://colab.research.google.com/
+• A guide to Colaboratory markdown
+• Introduction to NumPy
+• Visualization with Matplotlib
+• Introducing Scikit-Learn
+• SciPy - Library of scientific algorithms for Python
+• Intro to pandas
+
+34 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+35 of x35
+
+[AI First - Introduction] | [Ghassan AlRegib] | [Jan. 06, 2025]
+
+

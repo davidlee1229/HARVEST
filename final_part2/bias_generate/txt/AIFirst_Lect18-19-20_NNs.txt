@@ -1,0 +1,4054 @@
+ECE 2806: AI First (AI Foundations)
+Lectures 18-19-20: Machine Learning–Neural Networks
+
+Ghassan AlRegib
+
+Announcements and Upcoming Deadlines
+
+1. Check Piazza daily
+2. Documents, homework, lectures are updated
+regularly
+• Check regularly for updated versions
+
+2 of 122
+
+Upcoming Deadlines:
+Withdraw with ’W’:
+Wednesday, 12-Mar-2025
+Homework #4:
+Friday, 14-Mar-2025 @11:59 p.m.
+Lab #4 Report:
+Friday, 28-Mar-2025 @11:59 p.m.
+Homework #5:
+Friday, 04-Apr-2025 @11:59 p.m.
+Quiz #2:
+Monday, 07-Apr-2025 in class
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+3 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Learning in an AI System
+Machine Learning
+
+4 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Classifier Comparison
+Methods
+
+Assumption
+s on Feat.
+Dist.
+
+Feat.
+Normalizati
+on
+
+Cost
+Function
+
+Regularizati
+on
+
+Linear
+Classifier
+
+Prob.
+View of
+Prediction
+
+Generative/Di
+scriminative
+
+Parametric/
+Nonparametric
+
+Overfitting
+
+Logistic
+Regression
+
+No
+
+Required
+
+BCE
+(convex)
+
+Additional
+term
+
+Linear
+
+Yes
+
+Discriminative
+
+Parametric
+
+Not often
+
+K Nearest
+Neighbors
+
+No
+
+Required
+
+N/A
+
+N/A
+
+Non-linear
+
+N/A
+
+Discriminative
+
+Nonparametric
+
+when k is too
+small
+
+Naïve
+Bayes
+
+Conditional
+independent
+
+Not
+Required
+
+N/A
+
+N/A
+
+Non-linear
+/Linear
+(Gaussian)
+
+Yes
+
+Generative
+
+Parametric
+
+Not often
+
+Decision
+Trees
+
+No
+
+Not
+Required
+
+N/A
+
+N/A
+
+Non-linear
+
+N/A
+
+Discriminative
+
+Nonparametric
+
+with large
+depth
+
+Support
+Vector
+Machines
+
+No
+
+Required
+
+Hinge
+(convex)
+
+C (control
+robustness)
+
+Linear/
+Nonlinear(kernel)
+
+N/A
+
+Discriminative
+
+NonParametric
+
+Not often
+
+Artificial
+Neural
+Networks
+
+No
+
+Required
+
+Non-convex
+
+Additional
+term
+
+Non-linear
+
+Yes
+
+Discriminative/
+Generative
+
+Parametric
+
+with many
+layers
+
+5 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Biological Neurons
+
+• The brain has approximately 100 billion
+neurons
+• Neurons communicate through electrochemical signals. Neurons are connected
+through junctions called synapses.
+• Each neuron receives thousands of
+connections with other neurons, constantly
+receiving incoming signals.
+• If the resulting sum of the signals surpasses a
+certain voltage threshold, a response is sent
+through the axon. This is a non linear relation
+and motivates the use of activation
+
+6 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Artificial Neuron
+
+• A computational unit consisting of:
+• A single output
+• Multiple inputs
+• Input weights
+• A bias input
+• An activation function
+
+7 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Artificial Neurons within a Network
+
+• Typically, artificial neurons in ANNs are
+connected in layers:
+• An input layer (Layer 0)
+• An output layer (Layer 𝐾)
+• Zero or more hidden (middle) layers (Layers
+1 … 𝐾 − 1)
+
+8 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+9 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Common Activation Functions
+
+Sigmoid 𝜎 𝑥 = (1+𝑒1 −𝑥)
+
+Tanh tanh 𝑥
+
+𝑒 𝑥 −𝑒 −𝑥
+= 𝑒 𝑥 +𝑒 −𝑥
+
+ReLU max(0, 𝑥)
+10 of 122
+
+Leaky ReLU max(0.1𝑥, 𝑥)
+
+Maxout 𝑚𝑎𝑥 𝑤1𝑇 𝑥 + 𝑏1 , 𝑤2𝑇 𝑥 + 𝑏2
+
+SoftPlus 𝑓 𝑥 = 𝑙𝑛(1 + 𝑒 𝑥 )
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+11 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+The Perceptron
+weighted input to the neuron output of the neuron
+after activation 𝜑
+before activation 𝜑
+
+• Single-layer Perceptron (SLP)
+input
+signals
+
+𝒙𝑖
+𝑥𝑖1
+𝑥𝑖2
+
+⋮
+⋮
+
+weights
+
+1
+ℎ𝑖1
+
+𝒘11
+
+1
+
+activation 𝜑 ℎ𝑖1
+output
+
+∑
+
+1
+ℎ𝑖1
+
+1
+
+1
+
+= ℎ𝑖1 , the outputs are binary
+
+𝜑
+
+1
+ℎ𝑖1
+
+(i.e. 𝑦𝑖1 ∈ {1, −1}):
+
+1
+
+𝑦𝑖1
+
+1
+𝑦𝑖1
+
+=
+
++1, 𝑖𝑓 𝒘𝑗
+
+1
+
+−1, 𝑖𝑓 𝒘𝑗
+
+1
+
+𝑇
+𝑇
+
+1
+
+𝒙𝑖 + 𝑏1
+
+≥0
+
+1
+
+𝒙𝑖 + 𝑏1 < 0
+
+The above model applies to linearly separable data
+1
+
+𝑏1
+
+bias
+12 of 122
+
+1
+
+𝜑 ℎ𝑖1
+
+1
+
+1
+𝑤12
+
+𝑤1𝑃
+
+𝑥𝑖𝑃
+
+1
+
+𝒙𝑖 + 𝑏1
+
+The simplest form of the perceptron uses linear
+
+1
+𝑤11
+
+⋮
+⋮
+
+= 𝒘𝑗
+
+𝑇
+
+1
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+13 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+The SLP Perceptron Model
+
+• Linear separability in the perceptron
+
+𝑤1𝑥1 + 𝑤2𝑥2 + 𝑏 = 0
+
+14 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+𝑤1 𝑥1 + 𝑤2 𝑥2 + 𝑤3 𝑥3 + 𝑏 = 0
+
+Artificial Neural Networks
+The SLP Perceptron Learning Algorithm
+
+1.
+
+Weight Initialization
+Initial weights 𝒘 = [𝑤1 , 𝑤2 , … , 𝑤𝑃 ] are set to random values
+
+2.
+
+Neuron Activation
+Calculate perceptron outputs with activation function such as
+sigmoid:
+𝑦 = 𝜎 𝒘𝑇 𝒙 + 𝑏
+
+3.
+
+Weight Update
+Weights are updated based on the learning rule:
+𝑤𝑖𝑡+1 = 𝑤𝑖𝑡 + 𝛼𝑥𝑖𝑡 𝑒 𝑡
+where
+•
+𝑒: difference between the calculated output and
+desired output
+•
+𝛼: learning rate which is a positive constant less
+than 1
+
+4.
+
+Iteration
+Input next training sample, and the algorithm keeps iterating
+between steps 2 and 3 until convergence
+
+15 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+The XOR Problem
+
+The XOR, or “exclusive or”, problem is a classic
+problem in ANN research. It is the problem of using a
+neural network to predict the outputs of XOR logic
+gates given two binary inputs.
+
+o is the output=0
+● is the output=1
+These are not linearly separable
+using one neuron (a line
+hyperplane).
+We need a decision plane! ➔
+hidden layer (MLP)
+16 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Hidden Layers
+
+• Single neurons with linear activation fail to classify
+non-linearly separable dataset
+• Non-linearly separable data requires
+• Non-linear Activation
+• Multi-layer networks of neurons (Multi-layer
+perceptron)
+
+SLP with linear activation classifying non-linearly separable data
+
+17 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Solving XOR with Hidden Layers
+Output Neuron
+Input Neurons
+
+20
+𝑤ℎ1 =
+20
+𝑏ℎ1 = −10
+𝑜𝑢𝑡ℎ1 = 𝜎ℎ1(𝑤ℎ1 𝑥1 𝑥2 + 𝑏ℎ1)
+
+−20
+−20
+𝑏ℎ2 = 30
+
+x1
+
+𝑤𝑦 =
+
+𝑜𝑢𝑡ℎ2 = 𝜎ℎ2(𝑤ℎ2 𝑥1
+20
+20
+
+-20
+
+𝑥2 + 𝑏ℎ2)
+
+𝑜𝑢𝑡𝑦 = 𝜎𝑦 (𝑤𝑦 𝑜𝑢𝑡ℎ1
+
+Sigmoid 𝜎 𝑥 = (1+𝑒1 −𝑥)
+
+𝑏𝑦 = -30
+20
+20
+
+y
+
+𝑜𝑢𝑡𝑦 = 𝜎𝑦 (20 h1 + 20 h2 – 30)
+
+h2
+
+𝑏ℎ2= 30
+
+𝑜𝑢𝑡ℎ2 + 𝑏ℎ2)
+
+𝑜𝑢𝑡ℎ1 = 𝜎ℎ1 (20 x1 + 20 x2 – 10)
+
+h1
+
+-20
+x2
+
+20
+20
+𝑏𝑦 = −30
+
+𝑤ℎ2 =
+
+𝑏ℎ1= -10
+
+18 of 122
+
+y
+
+h2
+
+h1
+
+𝑜𝑢𝑡ℎ2 = 𝜎ℎ2 (-20 x1 - 20 x2 + 30)
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Solving XOR with Hidden Layers
+
+𝑏ℎ1 = -10 𝑜𝑢𝑡ℎ1 = 𝜎ℎ1 (20 x1 + 20 x2 – 10)
+
++
+
+-
+
+- +
+
+x1
+
+20
+20
+
+20
+20
+
+-20
+x2
+
+-20
+
+𝑏𝑦 = -30
+
+h1
+
+y
+
+𝑜𝑢𝑡𝑦 = 𝜎𝑦 (20 h1 + 20 h2 – 30)
+
+h2
+
+𝑏ℎ2= 30
+
+𝑜𝑢𝑡ℎ2 = 𝜎ℎ2 (-20 x1 - 20 x2 + 30)
+
+Input (0,0) ➔ σ (20 X 0 + 20 X 0– 10) ≈ 0
+
+σ (-20 X 0 - 20 X 0 +30) ≈ 1 1 σ (20 X 0 + 20 X 1 1– 30) ≈ 0
+
+Input (1,1) ➔ σ (20 X 1 + 20 X 1– 10) ≈ 1
+
+σ (-20 X 1 - 20 X 1 +30) ≈ 0 0. σ (20 X 1 + 20 X 0 0– 30) ≈ 0
+
+Input (0,1) ➔ σ (20 X 0 + 20 X 1– 10) ≈ 1
+
+σ (-20 X 0 - 20 X 1 +30) ≈ 11 σ (20 X 1 + 20 X 1 1– 30) ≈ 1
+
+Input (1,0) ➔ σ (20 X 1 + 20 X 0– 10) ≈ 1
+
+σ (-20 X 1 - 20 X 0 +30) ≈ 11 σ (20 X 1 + 20 X 1 1– 30) ≈ 1
+
+19 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Solving XOR with Hidden Layers
+
+𝑏ℎ1 = -10 𝑜𝑢𝑡ℎ1 = 𝜎ℎ1 (20 x1 + 20 x2 – 10)
+
++
+
+-
+
+- +
+
+x1
+
+20
+20
+
+20
+20
+
+-20
+x2
+
+-20
+
+𝑏𝑦 = -30
+
+h1
+
+y
+
+𝑜𝑢𝑡𝑦 = 𝜎𝑦 (20 h1 + 20 h2 – 30)
+
+h2
+
+𝑏ℎ2= 30
+
+𝑜𝑢𝑡ℎ2 = 𝜎ℎ2 (-20 x1 - 20 x2 + 30)
+
+Input (0,0) ➔ σ (20 X 0 + 20 X 0– 10) ≈ 0
+
+σ (-20 X 0 - 20 X 0 +30) ≈ 1 1 σ (20 X 0 + 20 X 1 1– 30) ≈ 0
+
+Input (1,1) ➔ σ (20 X 1 + 20 X 1– 10) ≈ 1
+
+σ (-20 X 1 - 20 X 1 +30) ≈ 0 0. σ (20 X 1 + 20 X 0 0– 30) ≈ 0
+
+Input (0,1) ➔ σ (20 X 0 + 20 X 1– 10) ≈ 1
+
+σ (-20 X 0 - 20 X 1 +30) ≈ 11 σ (20 X 1 + 20 X 1 1– 30) ≈ 1
+
+Input (1,0) ➔ σ (20 X 1 + 20 X 0– 10) ≈ 1
+
+σ (-20 X 1 - 20 X 0 +30) ≈ 11 σ (20 X 1 + 20 X 1 1– 30) ≈ 1
+
+20 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Hidden Layers
+
+• A NN with one hidden layer can represent:
+• any bounded continuous function (to some
+arbitrary ε) [Universal Approximation Theorem, Cybenko
+1989]
+
+• any Boolean Function, but it requires 2 k hidden
+units for 1K inputs
+
+output layer
+input layer
+
+input layer
+hidden layers
+
+21 of 122
+
+hidden layers
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output layer
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+22 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Artificial Neural Networks
+Multiple Hidden Layers
+
+Layer-wise organization: MLP consists
+of fully-connected layers in which
+neurons between two adjacent layers
+are fully pairwise connected, while
+neurons within a single layer share no
+connections.
+Sizing MLP: the number of neurons or
+the number of parameters (more
+commonly)
+
+𝒘𝑖
+
+1
+
+∈ ℝ3
+
+2
+
+∈ ℝ4
+
+𝒘𝑖
+
+3
+
+∈ ℝ4
+
+output layer
+input layer
+
+• The network has 4 + 4 + 2=10 neurons, [3
+x 4] + [4 x 4] + [4 x 2] = 12 + 16 + 8 = 36
+weights and 4 + 4 + 2 = 10 biases, for a
+total of 46 learnable parameters.
+
+23 of 122
+
+𝒘𝑖
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+hidden layers
+
+Backpropagation
+Notations
+
+Neuron 1 in layer 1:
+1
+
+𝑤11
+•
+
+(1)
+Let 𝒘1 =
+
+1
+
+• Let 𝑏1
+
+1
+
+be the neuron’s weights vector,
+where 𝑃 is the number of
+features in the input layer
+
+𝑤12
+⋮
+1
+𝑤1𝑃
+
+be the neuron’s bias
+
+1
+• Let ℎ𝑖1
+
+1
+
+1
+
+1
+
+𝑇
+
+1
+
+= 𝒘𝑗
+𝒙𝑖 + 𝑏1 be the weighted input to
+the neuron before activation
+
+• Let 𝑧𝑖1 = 𝜑 ℎ𝑖1 be the activation associated with
+the neuron using any activation function 𝜑 such as
+the sigmoid function, 𝜎 :
+1
+1
+1
+1
+𝑧𝑖1 = 𝜑 ℎ𝑖1 = 𝜎 ℎ𝑖1 =
+1
+−ℎ𝑖1
+1+𝑒
+24 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Backpropagation
+Notations
+
+Example: The 1𝑠𝑡 neuron in layer 1, processing a 4dimensional input
+1
+
+𝑤11
+
+𝑥𝑖1
+1
+𝑥𝑖2
+𝑤12
+(1)
+• Input: 𝒙𝑖 = 𝑥 , Weights: 𝒘1 =
+1
+𝑖3
+𝑤13
+𝑥𝑖4
+1
+𝑤14
+1
+
+• Bias: 𝑏1
+
+1
+• Weighted input: ℎ𝑖1
+
+1
+
+=
+1
+
+= 𝜎 ℎ𝑖1
+
+• Output: 𝑧𝑖1 = 𝜑 ℎ𝑖1
+25 of 122
+
+𝑇
+
+1
+𝒘1
+
+1
+
+𝒙𝑖 + 𝑏1
+
+1
+
+1
+
+=
+1+𝑒
+
+−ℎ
+
+1
+𝑖1
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Backpropagation
+Notations
+
+hidden
+vector
+
+General notation, neuron 𝑗 in layer 𝑘:
+
+•
+
+(𝑘)
+Let 𝒘𝑗 =
+
+be the neuron’s weights vector,
+where 𝑃 𝑘−1 is the number of
+neurons in the previous layer 𝑘 − 1
+
+𝑘
+
+𝑤𝑗1
+⋮
+𝑘
+𝑤𝑗𝑃 𝑘−1
+
+(𝑃 0 = 𝑃, the number of features in the input vector)
+
+• Let 𝑏𝑗
+
+𝑘
+𝑘
+
+be the neuron’s bias
+𝑘
+
+𝑇
+
+(𝑘−1)
+
+• Let ℎ𝑖𝑗 = 𝒘𝑗
+𝒛𝑖
++ 𝑏𝑗
+neuron before activation
+𝑘
+
+𝑘
+
+𝑘
+
+be the weighted input to the
+
+• Let 𝑧𝑖𝑗 = 𝜑 ℎ𝑖𝑗 be the activation associated with the
+neuron using any activation function 𝜑 such as the sigmoid
+function, 𝜎 :
+1
+𝑘
+𝑘
+𝑘
+𝑧𝑖𝑗 = 𝜑 ℎ𝑖𝑗 = 𝜎 ℎ𝑖𝑗 =
+𝑘
+−ℎ𝑖𝑗
+1+𝑒
+26 of 122
+
+𝒛𝑖 𝑘−1
+Output vector from previous layer
+
+𝑘
+
+𝑤𝑗1
+
+(𝑘−1)
+𝑧𝑖1
+(𝑘−1)
+
+𝑧𝑖2
+
+⋮
+⋮
+(𝑘−1)
+𝑧𝑖𝑃 𝑘−1
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+weights
+vector
+
+𝒘𝑗
+
+𝑘
+
+𝑘
+
+neuron 𝑗 in layer 𝑘
+𝑘−1
+processing output 𝒛𝑖
+received from previous layer
+
+𝑤𝑗1
+
+𝑘
+
+𝑤𝑗2
+
+⋮
+⋮
+
+∑
+
+𝑘
+ℎ𝑖𝑗
+
+𝑘
+
+𝑤𝑗𝑃 𝑘−1
+𝑏𝑗
+
+𝑘
+
+𝜑
+
+𝑘
+ℎ𝑖𝑗
+
+𝑘
+
+𝑧𝑖𝑗
+
+Backpropagation
+Notations
+
+Example: The 2𝑛𝑑 neuron in layer 5, processing a 4dimensional input
+
+hidden
+vector
+
+(𝟒)
+𝒛𝑖
+
+𝑧𝑖1
+𝑧𝑖2
+(4)
+(5)
+• Input: 𝒛𝑖 = 𝑧 , Weights: 𝒘2 =
+𝑖3
+𝑧𝑖4
+
+5
+𝑤21
+5
+𝑤22
+5
+𝑤23
+5
+𝑤24
+
+(4)
+
+𝑧𝑖1
+
+(4)
+𝑧𝑖2
+
+𝒘25
+
+neuron 2 in layer 5 processing
+
+5
+
+received from layer 4
+
+𝑤21
+
+(4)
+
+5
+• Weighted input: ℎ𝑖2 =
+
+5
+
+5
+
+• Output: 𝑧𝑖2 = 𝜑 ℎ𝑖2
+
+5
+𝒘2
+
+𝑇 (4)
+5
+𝒛𝑖 + 𝑏2
+
+5
+
+= 𝜎 ℎ𝑖2
+
+=
+
+1
+5
+−ℎ
+1+𝑒 𝑖2
+
+𝑧𝑖3
+
+(4)
+
+𝑧𝑖4
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+(𝟒)
+
+output 𝒛𝒊
+
+5
+
+𝑤22
+5
+
+5
+
+• Bias: 𝑏2
+
+27 of 122
+
+weights
+vector
+
+𝑤23
+
+∑
+
+5
+
+ℎ𝑖2
+
+5
+
+𝑤24
+
+5
+
+𝑏2
+
+5
+
+𝜑 ℎ𝑖2
+
+5
+
+𝑧𝑖2
+
+Backpropagation
+Optimum Weights via Gradient Descent
+• For a simple linear perceptron model, we can try to find
+the optimum 𝒘 and 𝑏 by minimizing a Least Squares cost
+function
+• Let 𝐿 𝜽 be the MSE loss function defined over the entire
+dataset such that:
+1
+෡−𝒀 2
+𝐿 𝜽 = 𝑀𝑆𝐸 𝑿, 𝜽 =
+𝒀
+𝐹
+𝑁
+෡ is a matrix
+where 𝒀 is a matrix of all target outputs 𝒚 and 𝒀
+ෝ, and 𝑿 𝟐𝑭 = 𝑇𝑟 𝑿𝑿𝑇 is the
+of all predicted outputs 𝒚
+Frobenius norm of a matrix which is the square root of the
+sum of the absolute squares of its elements.
+• Let 𝜽∗ be the set of optimum weights and biases such that:
+𝜽∗ = argmin 𝐿(𝜽)
+𝜽
+
+• Considering the change in the loss function with respect to
+𝜽, the loss function is minimum when
+
+𝑑𝐿 𝜽
+𝑑𝜽
+
+=0.
+
+• Finding the 𝜽∗ where the loss is minimum can be achieved
+either by:
+• Solving the Normal Equation
+• Training by Gradient Descent
+
+28 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+In general, cost functions of NNs are nonconvex with flat areas, and many saddle
+points.
+
+Backpropagation
+Optimum Weights for a Single Neuron
+
+• An iterative process where the neuron learns
+iteratively from training samples to find the optimum
+weights at which the loss function reaches its
+minimum.
+• The basic idea is to compute the gradient
+(derivative) of the loss function in a sequence of
+epochs (intake of the dataset) and update the
+weights in proportion to the gradient according to
+the update rule:
+𝜕 𝐿(𝜽)
+𝑾 𝑡+1 =𝑾 𝑡 −𝛼
+𝜕𝑾
+2 𝑻
+෡−𝒀
+=𝑾 𝑡 −𝛼 𝑿 𝒀
+𝑁
+where 𝑡 + 1 and 𝑡 indicate the new and current
+epochs, respectively, and 𝛼 is a predetermined
+learning rate usually smaller than 0.5
+29 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Backpropagation
+Variants of GD
+
+• Three variants of GD based on how loss is computed, and weights updated
+• Batch GD: at the dataset level:
+Loss gradient is computed, and weights updated based on the difference between the entire
+computed and target outputs.
+
+• Mini-batch GD: after each subset of data samples:
+Loss gradient is calculated, and weights updated after every small batch of samples based on
+difference between the batch’s computed and target outputs
+• Stochastic GD: at the data sample level:
+Loss gradient is computed, and weights updated after every sample 𝒙𝑖 based on difference
+between the sample’s computed and target output
+
+30 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Backpropagation
+Terminologies
+
+31 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Backpropagation
+Terminologies
+
+Forward propagation
+
+output layer
+input layer
+hidden layers
+
+Backward propagation
+32 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Neural Networks
+Backpropagation
+x1
+
+f1
+
+h1
+
+g1
+
+xk
+
+hi
+tkm
+
+xn
+1.
+2.
+3.
+4.
+
+ujk
+fk
+
+vij
+
+gj
+
+wi
+
+y
+
+h3
+
+For a new sample 𝒙 = 𝑥1, … 𝑥𝑛
+Feed forward: compute gj based on units fk from the previous layer using 𝑔𝑗 = 𝜎(𝑏𝑗0 + ∑𝑘 𝑢𝑗𝑘 𝑓𝑘 )
+Think of 𝜎 ′ ℎ𝑖 𝑣𝑖𝑗 as a scalar; if h is around 0, then changing g will impact
+Predict y as y*
+h a lot; if h is close to 1 or 0, then this expression has no impact
+Backpropagate error: 𝑒 = 𝑦 − 𝑦 ∗
+1.
+
+Determine whether we need 𝑔𝑗 to be lower or higher (assuming we already determined the better values for h
+from a previous step) by
+
+𝜕𝑒
+
+𝜕𝑔𝑗
+
+= ∑𝑖 𝜎 ′ ℎ𝑖 𝑣𝑖𝑗
+
+𝜕𝑒
+
+𝜕ℎ𝑖
+
+, or in other words by determining how h i will change as gj changes
+
+AND by inspecting if hi was too high or too low
+2.
+
+Update weights: update the weight ujk that feeds gj by
+
+𝜕𝑒
+𝜕𝑢𝑗𝑘
+
+=
+
+𝜕𝑒
+𝜕𝑔𝑗
+
+𝜎 ′ 𝑔𝑗 𝑓𝑘 , or in other words by determining if we
+
+want gj to be higher or lower AND by determining how gj will change if ujk becomes higher or lower; now update
+𝜕𝑒
+the weight with a learning rate multiplier of
+33 of 122
+
+𝜕𝑢AlRegib
+𝑗𝑘
+AI First - NNs | G.
+| Mar. 10-24, 2025
+
+Artificial Neural Networks
+Backpropagation Summary
+
+• Feed forward propagate the sample 𝒙, compute activation
+outputs of neurons from previous layers and compute the
+predicted output 𝑦
+• Compute the backpropagation error: 𝑒 = 𝐿(𝑦, 𝑦 ∗ ), where 𝐿
+is the loss function
+• Assume using
+sigmoid activation 𝜎, for a weight ujk
+𝜕𝑒
+compute 𝜕𝑢 using chain rule:
+𝑗𝑘
+
+𝜕𝑒
+
+𝜕𝑒
+
+• Compute 𝜕𝑔 by carrying 𝜕ℎ from later layers,
+𝑗
+𝑖
+𝜕𝑒
+𝜕𝑒
+𝑖. 𝑒. ,
+= ∑𝑖 ℎ𝑖 1 − ℎ𝑖 𝑣𝑖𝑗
+𝜕𝑔𝑗
+
+•
+
+h1
+
+𝜕ℎ𝑖
+
+𝜕𝑒
+𝜕𝑒
+Compute 𝜕𝑢 = 𝑔𝑗 1 − 𝑔𝑗 𝑓𝑘 𝜕𝑔
+𝑗𝑘
+𝑗
+
+hi
+
+ujk
+fk
+
+gj
+
+• Update weights using gradient descent
+𝑔𝑗 = 𝜎(𝑏𝑗0 + ෍ 𝑢𝑗𝑘 𝑓𝑘 )
+𝜕𝑒
+• 𝑢𝑗𝑘 𝑡 + 1 = 𝑢𝑗𝑘 𝑡 − 𝛼 𝜕𝑢 , where 𝛼 is the learning
+𝑘
+𝑗𝑘
+rate
+• Iterate the above steps until the error 𝑒 converges
+
+35 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+vij
+h3
+ℎ𝑖 = 𝜎(𝑏𝑖0 + ෍ 𝑣𝑖𝑗 𝑔𝑗 )
+𝑗
+
+y
+
+wi
+
+𝑦 = 𝜎(𝑏0 + ෍ 𝑤𝑖 ℎ𝑖 )
+𝑖
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+36 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Neural Networks
+Softmax Probabilities
+Exponential normalization
+
+𝑒 𝑠0
+𝑒 𝑠1
+𝑒 𝑠2
+,
+,
+∑𝑖 𝑒 𝑠𝑖 ∑𝑖 𝑒 𝑠𝑖 ∑𝑖 𝑒 𝑠𝑖
+
+[𝑠0 , 𝑠1 , 𝑠2]
+
+SoftMax activation:
+𝑒 𝑠𝑖
+𝑓(𝑠𝑖 ) =
+∑𝑖 𝑒 𝑠𝑖
+
+• Suppose the raw outputs of a 3-class ANN is 𝒔 = [𝑠0, 𝑠1, 𝑠2], where 𝑠1<0. The raw outputs can not be interpreted as probability
+distribution.
+• Exponentiating each element in 𝒔 gives nonnegative values [𝑒 𝑠0, 𝑒 𝑠1, 𝑒 𝑠2], maintaing the ordering of each element. If we
+normalize the the values by sum, we obtain the discrete probability distributions
+𝑒 𝑠0
+𝑒 𝑠1
+𝑒 𝑠2
+,
+,
+∑𝑖 𝑒 𝑠𝑖 ∑𝑖 𝑒 𝑠𝑖 ∑𝑖 𝑒 𝑠𝑖
+
+of the model outputs. All entries now sum to 1
+• This exponential normalization is referred to as SoftMax activation
+37 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+materials adapted from Machine Learning Refined Book (2nd edition)
+
+Review: Artificial Neural Networks
+Backpropagation Summary
+During the inference, predict the class with the highest probability with SoftMax activation: 𝐚𝐫𝐠𝐦𝐚𝐱 𝒋 𝒇 𝒚𝒊𝒋
+
+Assume the raw
+outputs 𝑦i =
+𝑦𝑖1 , 𝑦𝑖2 , 𝑦𝑖3
+= [3.2, 5.1, −1.7]
+
+Sample 𝑥𝑖
+
+output layer
+input layer
+hidden layers
+unnormalized
+probabilities
+
+Raw outputs
+
+𝑦𝑖1 = 3.2
+𝑦𝑖2 = 5.1
+𝑦𝑖3 = -1.7
+38 of 122
+
+exp
+
+24.5
+164.0
+0.18
+
+probabilities
+
+normalize 𝑓 𝑦𝑖1 = 0.13
+𝑓 𝑦𝑖2 = 0.87
+𝑓 𝑦𝑖3 = 0.00
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+SoftMax activation:
+𝑒 𝑦𝑖𝑗
+𝑓 𝑦𝑖𝑗 =
+∑𝑘 𝑒 𝑦𝑖𝑘
+predict class 2 with highest
+probability
+
+Review: Artificial Neural Networks
+Backpropagation Summary
+During training, for every sample, we set the ground-truth label as a one-hot vector 𝟏, 𝟎, … , 𝟎 𝐓 with 1 for the correct class and 0
+for every other class. Backpropagate the error and repeat for every sample.
+
+Assume the raw
+outputs 𝑦i =
+𝑦𝑖1 , 𝑦𝑖2 , 𝑦𝑖3
+= [3.2, 5.1, −1.7]
+
+Sample 𝑥𝑖
+
+output layer
+input layer
+hidden layers
+unnormalized
+probabilities
+
+Raw outputs
+
+Assume ground- 𝑦𝑖1 = 3.2
+truth class is
+𝑦𝑖2 = 5.1
+class 1
+𝑦𝑖3 = -1.7
+39 of 122
+
+exp
+
+24.5
+164.0
+0.18
+
+probabilities
+
+One-hot ground-truth label
+
+normalize 𝑓 𝑦𝑖1 = 0.13 Loss function 1.00
+0.00
+𝑓 𝑦𝑖2 = 0.87
+𝑓 𝑦𝑖3 = 0.00 to obtain error 0.00
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Neural Networks
+Training MLP for Image Classification
+
+• P-dimensional input vectors, 2 hidden layers with 100 neurons in each, and
+10 neurons in output layer.
+
+𝑥11
+𝑥21
+𝑿= ⋮
+𝑥𝑁1
+
+𝑥12
+𝑥22
+⋮
+𝑥𝑁2
+
+…
+…
+⋮
+…
+
+…
+…
+⋮
+…
+
+Input
+
+Layer 1
+
+Layer 2
+
+P-dim
+
+100 (sigmoid)
+
+100 (sigmoid)
+
+𝑾1 =
+
+⋮
+
+1
+𝑤100,1
+40 of 122
+
+𝑤121
+𝑤221
+⋮
+
+1
+𝑤100,2
+
+…
+…
+⋮
+…
+
+10 (SoftMax)
+
+𝒁 2 = 𝜑(𝒁 1 𝑾 2
+𝒁 1 = 𝜑(𝑿 𝑾 1
+
+𝑥1𝑃
+𝑥2𝑃
+⋮
+𝑥𝑁𝑃
+
+…
+
+𝑦ො11
+෡ = 𝑦ො21
+𝒀
+𝑦ො𝑁1
+
+⋮
+
+P = 784(28x28x1) for MNIST
+P = 3072(32x32x3) for CIFAR-10
+
+𝑤111
+𝑤211
+
+Output layer
+
+෡=𝒁3
+𝒀
+𝒁 3 = 𝜑(𝒁 2 𝑾 3
+
+𝑤1𝑃1
+𝑤2𝑃1
+
+⋮
+
+⋮
+
+…
+⋮
+⋮
+1
+… 𝑤100,𝑃
+
+𝒁1 =
+
+…
+…
+…
+
+𝑇
+
+𝑇
+
++ 𝒐(𝒃 3 )𝑇 )
+
+𝑇
+
++ 𝒐(𝒃 2 )𝑇 )
+
++ 𝒐(𝒃 1 )𝑇 )
+
+𝑦ො1,10
+𝑦ො2,10
+𝑦ො𝑁,10
+
+⋮
+
+𝑧111
+
+𝑧121
+
+𝑧211
+
+𝑧221
+
+⋮
+
+⋮
+
+1
+𝑧𝑁,1
+
+1
+𝑧𝑁,2
+
+…
+
+1
+𝑧1,100
+1
+𝑧2,100
+
+…
+⋱
+⋮
+1
+… 𝑧𝑁,100
+
+𝑾2
+
+=
+
+𝑤112
+
+𝑤122
+
+…
+
+2
+𝑤1,100
+
+𝑤212
+
+𝑤222
+
+…
+
+2
+𝑤2,100
+
+𝑤312
+
+𝑤322
+
+…
+
+2
+𝑤3,100
+
+2
+𝑤100,1
+
+2
+𝑤100,2
+
+2
+… 𝑤100,100
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+𝑤113
+⋮
+𝑾3 =
+3
+𝑤10,1
+
+𝑤123
+⋮
+3
+𝑤10,2
+
+𝑤133
+⋮
+3
+𝑤10,3
+
+𝑤143
+⋮
+3
+𝑤10,4
+
+Review: Artificial Neural Networks
+Common Activation Functions
+
+Sigmoid 𝜎 𝑥 = (1+𝑒1 −𝑥)
+
+Tanh tanh 𝑥
+
+𝑒 𝑥 −𝑒 −𝑥
+= 𝑒 𝑥 +𝑒 −𝑥
+
+ReLU max(0, 𝑥)
+41 of 122
+
+Leaky ReLU max(0.1𝑥, 𝑥)
+
+Maxout 𝑚𝑎𝑥 𝑤1𝑇 𝑥 + 𝑏1 , 𝑤2𝑇 𝑥 + 𝑏2
+
+SoftPlus 𝑓 𝑥 = 𝑙𝑛(1 + 𝑒 𝑥 )
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Review: Activation Functions
+Sigmoid and Tanh
+Sigmoid is used for its neuron’s firing and non-firing interpretation
+• Sigmoids saturate and kill gradients. When the neuron's
+activation saturates at either tail of 0 or 1, the gradient at
+these regions is almost zero. Recall that during
+backpropagation, this (local) gradient will be multiplied to
+the gradient of this gate's output for the whole objective.
+Therefore, if the local gradient is very small, it will
+effectively "kill" the gradient and almost no signal will flow
+through the neuron to its weights and recursively to its
+data. Additionally, one must pay extra caution when
+initializing the weights of sigmoid neurons to prevent
+saturation. For example, if the initial weights are too large
+then most neurons would become saturated and the
+network will barely learn.
+Tanh: Like the sigmoid neuron, its
+activations saturate, but unlike the
+sigmoid neuron its output is zerocentered. Therefore, in practice the tanh
+non-linearity is always preferred to the
+sigmoid nonlinearity.
+42 of 122
+
+• Sigmoid outputs are not zero-centered. This is
+undesirable since neurons in later layers of processing in a
+Neural Network would be receiving data that is not zerocentered. This has implications on the dynamics during
+gradient descent, because if the data coming into a neuron
+is always positive, then the gradient on the weights will,
+during backpropagation, become either all positive, or all
+negative. This could introduce undesirable zig-zagging
+dynamics in the gradient updates for the weights.
+However, notice that once these gradients are added up
+across a batch of data the final update for the weights can
+have variable signs, somewhat mitigating this issue.
+Therefore, this is an inconvenience, but it has less severe
+consequences compared to the saturated activation
+problem.
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Review: Activation Functions
+ReLU
+
+• It was found to greatly accelerate the convergence
+of stochastic gradient descent compared to the
+sigmoid/tanh functions. It is argued that this is due
+to its linear, non-saturating form.
+• Compared to tanh/sigmoid neurons that involve
+expensive operations (exponentials, etc.), the ReLU
+can be implemented by simply thresholding a matrix
+of activations at zero.
+
+• Unfortunately, ReLU units can be fragile during training
+and can "die". For example, a large gradient flowing
+through a ReLU neuron could cause the weights to update
+in such a way that the neuron will never activate on any
+datapoint again. If this happens, then the gradient flowing
+through the unit will forever be zero from that point on.
+That is, the ReLU units can irreversibly die during training
+since they can get knocked off the data manifold. For
+example, you may find that as much as 40% of your
+network can be "dead" (i.e. neurons that never activate
+across the entire training dataset) if the learning rate is set
+too high. With a proper setting of the learning rate this is
+less frequently an issue.
+• Leaky ReLU. Leaky ReLUs are one attempt to fix the
+"dying ReLU" problem. Instead of the function being zero,
+a leaky ReLU will instead have a small negative slope (of
+0.01, or so). Some people report success with this form of
+activation function, but the results are not always
+consistent.
+
+43 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+44 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+PyTorch
+Basics
+
+• What is PyTorch?
+• A Python-based scientific computing package for executing dynamic computational
+graphs over Tensor objects that behave similarly as Numpy arrays.
+
+• Why PyTorch?
+• It comes with a powerful automatic differentiation engine that removes the need for
+manual back-propagation
+
+45 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+PyTorch
+AutoGrad: Automatic Differentiation
+• Given a vector valued function 𝑦 = 𝑓(𝑥), 𝑥 ∈ ℝ𝑛 , 𝑦 ∈ ℝ𝑚 , the gradient of 𝑦 w.r.t. 𝑥 is a Jacobian matrix:
+
+torch.autograd
+
+𝜕𝑦1
+𝜕𝑥1
+𝐽= ⋮
+𝜕𝑦𝑚
+𝜕𝑥1
+
+⋯
+⋱
+⋯
+
+𝜕𝑦1
+𝜕𝑥𝑛
+⋮
+𝜕𝑦𝑚
+𝜕𝑥𝑛
+
+𝑣1
+𝑣
+• Generally, torch.autograd is an engine for computing vector-Jacobian product. That is, given any vector 𝑣 = 2 ,
+⋮
+𝑣𝑚
+𝜕𝑙
+
+𝜕𝑦1
+𝜕𝑙
+
+compute the product 𝑣 𝑇 𝑱. If 𝑣 happens to be the gradient of a scalar function 𝑙 = 𝑔(𝑦 ), that is, 𝑣 = 𝜕𝑦2 , then by
+⋮
+𝜕𝑙
+
+the chain rule, the vector-Jacobian product would be the gradient of 𝑙 w.r.t. 𝑥.
+
+46 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+𝜕𝑚
+
+PyTorch
+AutoGrad: Toy Example
+
+Given 𝒚 = 𝒙1 − 𝒙𝟐 𝟐𝟐
+Compare 2(𝒙𝟏 − 𝒙𝟐 ) and
+
+𝜕𝒚
+𝜕𝒙1
+
+using PyTorch autograd
+
+import torch
+x1 = torch.randn(2, 2).requires_grad_(True)
+x2 = torch.randn(2, 2).requires_grad_(True)
+y = torch.sum((x1-x2)**2)
+y.backward()
+print(2*(x1-x2))
+print(x1.grad)
+# ======= output ========
+# tensor([[ 0.1411, 3.9669], [-1.2993, 2.1217]])
+# tensor([[ 0.1411, 3.9669], [-1.2993, 2.1217]] ,
+grad_fn=<MulBackward0>)
+
+47 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+manually computed
+gradient 2(𝒙1 − 𝒙2)
+
+𝜕𝒚
+using PyTorch autograd
+𝜕𝒙1
+
+PyTorch
+Numpy vs PyTorch
+
+Given example, we can compare the gradients computed manually with NumPy
+and PyTorch autograd (see highlighted lines)
+for i in range(max_iter):
+
+for i in range(max_iter):
+
+Y_hat = X@W.T + o@b.T
+
+y_hat = X_tensor@W_tensor.t() + o_tensor@b_tensor.t()
+
+# MSE loss
+
+# MSE loss
+
+loss = np.sum((Y_hat-Y)**2)/num_samples
+#FrobeniusNorm
+W_gradients = (2/num_samples)*(Y_hat.T - Y.T)@X
+b_gradients = (2/num_samples)*(Y_hat.T - Y.T)@o
+# follow the negative gradients
+
+loss.backward()
+
+W_gradient = W_tensor.grad
+b_gradient= b_tensor.grad
+# updating the weights
+
+W = W - alpha*W_gradients
+matrix
+
+# update the weight
+
+b = b - alpha*b_gradients
+matrix
+
+# update the biases
+
+Y_hat = X@W.T + o@b.T
+"probabilities
+
+loss = F.mse_loss(y_hat, y_tensor)
+
+with torch.no_grad():
+W_tensor.data = W_tensor.data - alpha*W_gradient
+b_tensor.data = b_tensor.data - alpha*b_gradient
+
+# predicted
+
+y_hat = X_tensor@W_tensor.t() + o_tensor@b_tensor.t()
+# predicted "probabilities
+
+#W gradients: [ 0.06089246 -0.01254302]
+
+#W gradients: [ 0.06089246 -0.01254302]
+
+#b gradients: -0.34077861476403615
+
+#b gradients: -0.34077861476403615
+
+Iteration:120 | Loss = 0.1104 | Train Acc = 0.80
+
+Iteration:120 | Loss = 0.1104 | Train Acc = 0.80
+
+48 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Given example, we can compare the gradients computed
+PyTorch
+manually with NumPy and PyTorch autograd (see
+Numpy vs PyTorch: Sigmoid and BCE Loss highlighted lines)
+for i in range(max_iter):
+
+for i in range(max_iter):
+
+H = X@W.T + o@b.T
+
+h_hat = X_tensor@W_tensor.t() + o_tensor@b_tensor.t()
+
+Y_hat = 1. / (1. + np.exp(-H))
+
+y_hat = torch.sigmoid(h_hat)
+
+# BCE loss
+
+# BCE loss
+
+loss = -1. * np.sum(Y * np.log(Y_hat) + (1-Y) *
+np.log(1-Y_hat)) / num_samples
+W_gradients = (1./num_samples)*(Y_hat.T - Y.T)@X
+b_gradients = (1./num_samples)*(Y_hat.T - Y.T)@o
+# follow the negative gradients
+
+loss = F.binary_cross_entropy(y_hat, y_tensor)
+
+loss.backward()
+W_gradient = W_tensor.grad
+b_gradient = b_tensor.grad
+# updating the weights
+
+W = W - alpha*W_gradients
+matrix
+
+# update the weight
+
+b = b - alpha*b_gradients
+matrix
+
+# update the biases
+
+with torch.no_grad():
+W_tensor.data = W_tensor.data - alpha*W_gradient
+b_tensor.data = b_tensor.data - alpha*b_gradient
+
+#W gradients: [0.07499208 -0.05085141]
+
+#W gradients: [0.07499208 -0.05085141]
+
+#b gradients: -0.16729619094308953
+
+#b gradients: -0.16729619095070608
+
+Iteration:120 | Loss = 0.3512 | Train Acc = 0.90
+
+Iteration:120 | Loss = 0.3512 | Train Acc = 0.90
+
+49 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+PyTorch
+Basic Modules
+
+Basic Modules in PyTorch:
+nn.Module API: defines arbitrary network architectures, while automatically
+tracking every learnable parameters.
+torch.optim package: implements all the common optimizers, such as SGD,
+RMSProp, Adagrad, and Adam, etc.
+
+50 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+PyTorch
+Basic Modules
+To use the Module API,
+follow the steps below:
+1. Subclass nn.Module
+2. In the constructor
+__init__() define all the
+layers and components
+you need as class
+attributes
+3. In the forward() method,
+define the connectivity of
+your network
+
+# Give your network class an intuitive name like
+`SNC(Sigle Neuron Classifier)`.
+class SNC(nn.Module):
+def __init__(self):
+super(SNC, self).__init__()
+# define a single neuron
+self.single_neuron= nn.Linear(in_features=2,
+out_features=1, bias=True) # the layer will learn an
+additive bias
+self.non_linearity = nn.Sigmoid()
+def forward(self, x):
+x = self.single_neuron(x)
+x = self.non_linearity(x)
+return x
+PyTorch example – single neuron classifier
+
+51 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+example
+
+PyTorch
+Implementing Single Neuron Classifier
+# Sigle Neuron Nonlinear Classifier
+class SNC(nn.Module):
+def __init__(self): # define the layer(s) and network components
+super(SNC, self).__init__()
+self.single_neuron= nn.Linear(in_features=num_features,
+out_features=1, bias=True) # the layer will learn an additive bias.
+self.non_linearity = nn.Sigmoid()
+
+def forward(self, x): # here we define the forward pass for network
+x = self.single_neuron(x)
+x = self.non_linearity(x)
+return x
+network = SNC()
+
+optimizer = optim.SGD(network.parameters(), lr=2) #Stochastic gradient
+descend
+criterion = nn.BCELoss() # using BCE loss for training
+
+for i in range(max_iter):
+network.zero_grad() # clearning all gradients in the network
+y_hat_tensor = network(X_tensor) #forward pass
+loss = criterion(y_hat_tensor, y_tensor)
+loss.backward()
+
+52 of 122
+
+optimizer.step()
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+⋮
+Iteration 20#, training acc = 1.00
+Loss: 𝐿(𝜃)= 0.0321
+W gradients:
+𝝏𝑳(𝜽)
+= 𝟎. 𝟎𝟎𝟖𝟑, 𝟎. 𝟎𝟑𝟓𝟓 𝑻
+𝟏
+𝝏𝑾
+b gradients:
+𝝏𝑳(𝜽)
+= −0.0133
+𝝏𝒃 𝟏
+
+PyTorch
+Implementing MLP
+# Multi-Layer non-linear Classifier
+class MLP(nn.Module):
+def __init__(self, num_classes): # define the layer(s) and network components
+super(MLP, self).__init__()
+
+self.layer1= nn.Linear(in_features=num_features, out_features=4, bias=True)
+self.out= nn.Linear(in_features=4, out_features=1, bias=True)
+self.non_linearity = nn.Sigmoid()
+def forward(self, x): # here we define the forward pass for network
+y = self.layer1(x)
+y = self.non_linearity(y)
+y = self.out(y)
+
+y = self.non_linearity(y)
+return y
+network = MLP(num_classes=1)
+optimizer = optim.SGD(network.parameters(), lr=1.2) criterion = nn.BCELoss()
+for i in range(max_iter):
+network.zero_grad() # clearning all gradients in the network
+
+y_train_hat = network(X_train_tensor) #forward pass
+loss = criterion(y_train_hat, y_train_tensor)
+
+53loss.backward()
+of 122
+optimizer.step()
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Outline and Objectives
+
+1. ANNs
+a. Artificial Neuron
+b. Activation Functions
+c. Perceptron
+d. Single-layer Perceptron (SLP)
+i. Hidden Layers
+ii. Backpropagation
+e. Multi-layer Perceptron (MLP)
+i. Backpropagation
+f. Softmax
+2. PyTorch
+3. CNNs
+a. Convolution
+b. Pooling
+54 of 122
+
+Objectives:
+1. Learn the main parts of a neuron
+2. Understand activation functions
+3. Understand the concept of a perceptron
+4. Learn the power of a hidden layer
+5. Understand backpropagation
+6. Appreciate PyTorch
+7. Learn convolution
+8. Learn pooling
+9. Learn softmax
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+MLPs/ANNs
+Limitations of Multi Layer Perceptrons
+
+Example of a single layer Neural
+Network:
+Input: 200x200 pixels image
+4
+(vectorized image 𝒙 ∈ ℝ4×10 )
+4×104
+
+For a single neuron, 𝒘𝑖 ∈ ℝ
+104 weights)
+
+(4 ×
+
+For 100 neurons: 4 × 104 x100
+~4M parameters!!!
+• Spatial correlation is local
+• Waste of resources while not enough training samples…
+55 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Locally Connected Neural networks
+Local Connectivity
+
+Example of a locally connected layer:
+Input: 200x200 pixels image (vectorized
+4
+image 𝒙 ∈ ℝ4×10 )
+For a single neuron (filter), 𝒘𝑖 ∈
+ℝ3×3 (9 shared weights)
+For 100 neurons: 9 x100
+900 parameters
+
+56 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Locally Connected Neural networks
+Local Connectivity
+
+This is good when:
+• The inputs are (roughly) registered (e.g., face recognition)
+
+• The object can be anywhere
+
+57 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Ethan Fetaya, Introduction to Machine Learning, CSC411
+
+Locally Connected Neural networks
+Local Connectivity
+
+STATIONARITY?
+Statistics are similar at different
+locations
+
+58 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Locally Connected Neural networks
+Parameter Sharing
+
+• Connect each neuron to an input
+patch
+• Share the same parameters
+across different locations
+(assuming input is stationary):
+
+Convolutions with learned kernels
+
+59 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Locally Connected Neural networks
+ANNs vs CNNs
+
+Artificial Neural Networks:
+• number of parameters scales quadratically with the size of the input
+• does not leverage stationarity
+Convolutional layers:
+• connect each neuron to a patch of the input
+• share the weight across spatial locations
+
+60 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolution
+2D Discrete Convolution
+
+• Two-dimensional (discrete):
+𝑘1 −1 𝑘2 −1
+
+𝒀[𝑡1 , 𝑡2 ] = ෍ ෍ 𝑿 𝑡1 + 𝑎, 𝑡2 + 𝑏 𝑾[𝑎, 𝑏]
+𝑎=0 𝑏=0
+
+𝑘1
+𝑿[𝑡1 , 𝑡2]
+
+𝑾[0,0]
+
+𝑘2
+
+𝒀[𝑡1 , 𝑡2 ]
+
+𝑾
+𝑿[𝑡1 + 𝑘1 − 1, 𝑡2 + 𝑘2 − 1]
+𝒀
+
+𝑿
+61 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+2D Discrete Convolution
+
+𝑾: 3x3 kernel
+
+𝑿[0,3]
+
+𝒀[0,3]
+𝑾
+
+𝑿
+𝒀
+3−1 3−1
+
+𝒀[0,3] = 𝜎 ෍ ෍ 𝑿 0 + 𝑎, 3 + 𝑏 𝑾[𝑎, 𝑏] (𝜎 : non-linear activation)
+𝑎=0 𝑏=0
+62 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Layer
+2D Discrete Convolution
+
+𝑿[1,3]
+
+𝑾: 3x3 kernel
+
+𝒀[1,3]
+𝑾
+
+𝑿
+𝒀
+3−1 3−1
+
+𝒀[1,3] = 𝜎 ෍ ෍ 𝑿 1 + 𝑎, 3 + 𝑏 𝑾[𝑎, 𝑏] (𝜎 : non-linear activation)
+𝑎=0 𝑏=0
+63 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Layer
+2D Discrete Convolution
+
+𝑾: 3x3 kernel
+𝑾
+
+𝑿[3,3]
+𝑿
+
+𝒀
+𝒀[3,3]
+3−1 3−1
+
+𝒀[3,3] = 𝜎 ෍ ෍ 𝑿 3 + 𝑎, 3 + 𝑏 𝑾[𝑎, 𝑏] (𝜎 : non-linear activation)
+𝑎=0 𝑏=0
+64 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Layer
+Kernel Intuition
+
+A 3x3 kernel slides over the input
+features, performing an elementwise multiplication with the current
+patch of the input, summing up the
+results into a single output at every
+location it slides over.
+
+output features (3×3 matrix)
+
+input features (5×5 matrix )
+
+65 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+0
+Kernel: 2
+0
+
+1
+2
+1
+
+2
+0
+2
+
+Convolutional Layer
+Kernel
+
+The Convolutional layer is the core building block of a Convolutional
+Network that does most of the computational heavy lifting.
+The properties of convolutional layer:
+• Local Connectivity
+• Parameter sharing
+• Spatial arrangement
+
+In this course: Kernels = Filters
+
+66 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+(32x32)x3 image → preserve spatial structure
+Multi-dimensional input
+
+32 height
+
+32 width
+3 depth
+
+67 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+Filters always extend the full
+depth of the input volume
+
+(32x32)x3 image
+
+(5x5)x3 filters*
+32 height
+
+5
+3
+
+32 width
+
+5
+
+Convolve the filter with the
+image i.e. “slide over the
+image spatially, computing
+dot products”
+
+3 depth
+* A collection of 3 unique 2-dimensional filters, of which dimension is 5x5
+68 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+consider the first filter
+32x32x3 image
+5x5x3 filter 𝒘 ∈ ℝ5×5×3
+32 height
+
+32 width
+3 depth
+
+output 1 scalar number:
+the result of taking a dot product between filter
+and a small 5x5x3 patch of the image
+(i.e. 5*5*3 = 75-dimensional dot product + bias)
+
+𝒘𝑇 𝒙 + 𝑏 (vectorized)
+where 𝒙∈ℝ5×5×3
+
+69 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+activation/feature map
+
+32x32x3 image
+5x5x3 filter 𝒘 ∈ ℝ5×5×3
+32 height
+
+28
+
+convolve (slide) over all
+spatial locations
+32 width
+3 depth
+
+70 of 122
+
+28
+1
+Note: depth=1
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+consider a second filter
+activation/feature maps
+
+32x32x3 image
+5x5x3 filter 𝒘 ∈ ℝ5×5×3
+32 height
+
+28 28
+
+convolve (slide) over all
+spatial locations
+32 width
+3 depth
+
+71 of 122
+
+28
+1
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+If we had 6 filters of size 5x5x3, the outputs are 6 separate activation
+maps:
+activation/feature maps
+6 filters of (5x5x3)
+32
+28
+Convolution Layer
+
+28
+
+32
+3
+
+6
+
+We stack these up to get a set of output feature maps of size 28x28x6!
+72 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+output
+
+7
+
+input
+73 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+output
+
+7
+
+input
+74 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+output
+
+7
+
+input
+75 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+output
+
+7
+
+input
+76 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+output
+
+7
+
+input
+77 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+
+7
+
+=> 5x5 output
+
+output
+
+input
+78 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 2
+
+7
+
+input
+79 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+stride 2
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 2
+
+7
+
+input
+80 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+stride 2
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 2
+
+7
+
+input
+81 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+stride 2
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 2
+
+stride 2
+
+7
+
+input
+82 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+stride 2
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 2
+
+stride 2
+
+7 => 3x3 output!
+
+input
+83 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+output
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 3?
+
+7
+
+input
+84 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+A closer look at spatial dimensions:
+7
+7x7 input (spatially)
+assume 3x3 filter
+applied with stride 3?
+
+7
+
+doesn’t fit!
+cannot apply 3x3 filter on
+7x7 input with stride 3.
+
+input
+85 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+• Input size: P x P
+• Filter (kernel) size: 𝑘x 𝑘
+• Output size: (P - k) / stride + 1
+
+P
+
+𝑘
+
+P
+
+𝑘
+
+e.g., P = 7, k = 3:
+stride 1 => (7 - 3)/1 + 1 = 5
+stride 2 => (7 - 3)/2 + 1 = 3
+stride 3 => (7 - 3)/3 + 1 = 2.33
+
+input
+86 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+zero-padding & strides
+2 0
+kernel: 1 0
+0 1
+
+1
+0
+1
+
+Padded with 1x1 border of zeros
+stride 2: kernel moves 2 pixels at the input
+Output size: (P - k) / stride + 1 = (7 - 3) / 2 + 1=3
+
+87 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Spatial Arrangement
+
+0 0 0 0 0 0
+0
+0
+0
+0
+
+88 of 122
+
+e.g. input 7x7
+3x3 filter, applied with stride 1
+pad with 1 pixel border => what is the output?
+7x7 output!
+in general, if convolutional layers with stride 1,
+filters of size kxk, and zero-padding with (k-1)/2.
+(will preserve size spatially)
+e.g. k = 3 => zero pad with 1
+k = 5 => zero pad with 2
+k = 7 => zero pad with 3
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Output Dimensions
+
+• Input volume: 32x32x3
+• 10 5x5 filters with stride 1, pad 2
+
+• Output volume size:
+𝑰𝒏𝒑𝒖𝒕 𝑺𝒊𝒛𝒆 + 𝟐 × 𝑷𝒂𝒅𝒅𝒊𝒏𝒈 − 𝑭𝒊𝒍𝒕𝒆𝒓 𝒔𝒊𝒛𝒆
++𝟏
+(32+2*2-5)/1+1 = 32 spatially, so
+𝑺𝒕𝒓𝒊𝒅𝒆
+32x32x10
+
+89 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Number of Parameters
+
+• Input volume: 32x32x3
+• 10 5x5 filters with stride 1, pad 2
+
+• Number of parameters in this layer?
+each filter has 5*5*3 + 1 = 76 params
+=> 76*10 = 760
+
+90 of 122
+
+(+1 for bias)
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Layer
+Dimensions
+
+In general, for a convolutional layer:
+• Input: (𝑁, 𝐶𝑖𝑛 , 𝐻𝑖𝑛 , 𝑊𝑖𝑛 )
+• Kernel: (𝐶𝑜𝑢𝑡 , 𝐶𝑖𝑛 , 𝑘0 , 𝑘1 )
+• Output: (𝑁, 𝐶𝑜𝑢𝑡 , 𝐻𝑜𝑢𝑡 , 𝑊𝑜𝑢𝑡 )
+where
+• 𝐻𝑜𝑢𝑡 =
+• 𝑊𝑜𝑢𝑡 =
+
+𝐻𝑖𝑛 +2×𝑃𝑎𝑑𝑑𝑖𝑛𝑔𝐻 −𝑘0
+
+𝑘0
+𝐻𝑖𝑛
+
+...
+𝐶𝑖𝑛
+𝑊𝑖𝑛
+𝐶𝑖𝑛
+
++1
+
+• 𝑁: number of samples
+
+𝐻𝑜𝑢𝑡
+𝑘1
+
++1
+
+𝑆𝑡𝑟𝑖𝑑𝑒𝐻
+𝑊𝑖𝑛 +2×𝑃𝑎𝑑𝑑𝑖𝑛𝑔𝑊 −𝑘1
+𝑆𝑡𝑟𝑖𝑑𝑒𝑊
+
+𝐶𝑖𝑛
+
+𝐶𝑜𝑢𝑡
+𝑘0
+
+Input
+𝑘1
+Kernels
+
+•
+
+: floor operation, 𝑥 is the largest integer i, such that i <= x.
+
+91 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+𝑊𝑜𝑢𝑡
+Output
+
+Convolutional Neural networks
+Introduction
+Preview: ConvNet is (initially) a sequence of Convolutional Layers, interspersed with
+activation functions
+32
+
+32
+3
+
+92 of 122
+
+28
+
+CONV,
+ReLU
+e.g. 6
+(5x5x3)
+filters
+Stride 1
+
+28
+6
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Introduction
+Preview: ConvNet is (initially) a sequence of Convolutional Layers, interspersed with
+activation functions
+32
+
+32
+3
+
+93 of 122
+
+28
+
+CONV,
+ReLU
+e.g. 6
+(5x5x3)
+filters
+Stride 1
+
+28
+6
+
+24
+
+CONV,
+ReLU
+e.g. 10
+(5x5x6)
+filters
+Stride 1
+
+CONV,
+ReLU
+24
+10
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+….
+
+Convolutional Neural networks
+Introduction
+
+• Fully-connected networks:
+• Output of each neuron depends on the entire input
+
+• Convolutional networks：
+• Output of a neuron only depends on a local region of the input. This region in the
+input is the receptive field for that neuron.
+
+local receptive fields
+(5x5 region in the input)
+
+94 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Luo, Wenjie, et al. "Understanding the effective receptive field in deep convolutional neural networks." NeurIPS 2016
+
+Convolutional Neural networks
+Introduction
+(2)
+
+• The receptive field of 𝑍1,1 in the layer 1 has dimension of 3x3 (green region)
+(3)
+
+• The receptive field of 𝑍2,2 in the layer 1 has dimension of 5x5 (yellow region)
+(2)
+
+𝑍1,1
+
+(3)
+
+𝑍2,2
+
+• Stacking more convolutional layers increases the receptive field size
+95 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Introduction
+
+Input
+
+Feature Maps
+
+Output
+
+different layers in a CNN
+
+96 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Introduction
+
+Input
+
+Feature Maps
+
+Output
+
+different layers in a CNN
+
+97 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Overview
+In this Lecture..
+
+Locally Connected Layer
+• Limitations of ANNNs
+• Convolutional Layers
+
+Introduction to Convolutional Neural Networks
+Layers used to build Convolutional Neural Networks
+• Convolutional layer
+• Pooling Layer
+• Fully-connected layers
+
+Examples of Deep CNNs Architectures
+Training CNNs
+• Optimization
+
+Visualization of Convolutional Neural Networks
+
+98 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Pooling Layer
+
+Let us assume the filter is an “eye” detector.
+Q.: how can we make the detection robust
+to the exact location of the eye?
+
+99 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Neural networks
+Pooling Layer
+
+By “pooling” (e.g., taking max) filter
+responses at different locations we gain
+robustness to the exact spatial location of
+features.
+
+100 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Neural networks
+Pooling Layer
+
+• makes the activation maps smaller and more manageable
+• operates over each activation map independently
+
+101 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Neural networks
+Pooling Layer
+
+9
+
+2
+
+6
+
+3
+
+3.75
+
+1.25
+
+4
+
+2
+
+9.75
+
+2.65
+
+8.83
+
+4.24
+
+Single depth slice
+
+1
+dim 1
+
+3
+
+2
+
+1
+
+2
+
+9
+
+1
+
+1
+
+1
+
+4
+
+2
+
+3
+
+5
+
+6
+
+1
+
+2
+
+average pool with 2x2
+filters and stride 2
+
+dim 2
+
+102 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from Marc'Aurelio Ranzato, Deep Learning CVPR 2012 Tutorial
+
+Convolutional Neural networks
+Pooling Layer: Receptive Field Size
+
+• If filters are k x k and stride 1
+• then each neuron in pooling layer 3 depends upon a patch in layer 1 of size:
+𝑝𝑜𝑜𝑙_𝑠𝑖𝑧𝑒 + 𝑘 − 1
+Pooling (pool size 3)
+
+local receptive fields
+(3+3-1)x(3+3-1)
+
+Kernel size (3 x 3)
+103 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Introduction
+
+Input
+
+Feature Maps
+
+Output
+
+different layers in a CNN
+104 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Fully-connected Layer: 1x1 Convolution
+
+1x1 convolution layers make perfect sense
+
+56
+
+56
+
+1x1 CONV
+with 32 filters
+(each filter has size
+1x1x64, and performs a
+64-dimensional dot
+product)
+
+64
+
+105 of 122
+
+56
+
+56
+32
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Neural networks
+Fully-connected Layer: 1x1 Convolution
+
+Fully-Connected Layer as 1x1 Convolution
+32x32x3 image -> stretch to 3072 x 1
+
+input 𝒙𝑖 ∈ ℝ1×(32)(32)(3)
+1
+3072
+
+activation
+
+𝝈(𝒙𝑖 𝑾𝑻 + 𝒃)
+10 x 3072
+weights
+
+1
+10
+1 scalar:
+the result of taking a dot product
+between a row of w and the input 𝒙𝑖
+(a 3072-dimensional dot product)
+
+106 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+Convolutional Neural networks
+Fully-connected Layer: 1x1 Convolution
+⋮
+
+⋮
+
+⋮
+
+⋮
+k
+
+Neurons in a fully connected layer have full connections to all activations in the
+previous layer, as seen in Artificial Neural Networks. Their activations can hence be
+computed with a matrix multiplication followed by a bias offset.
+
+input 𝒙𝑖 ∈ ℝ1×(32)(32)(3)
+
+𝝈(𝒙𝑖 𝑾𝑻 + 𝒃)
+
+activation 𝒛𝑖 ∈ ℝ1×10
+1
+
+1
+3072
+
+10 x 3072
+weights
+
+𝑊 𝑻 ∈ ℝ 32 32 3 ×10 , 𝒃 ∈ ℝ1×10
+107 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Material adapted from : Fei-Fei Li, Justin Johnson, Serena Yeung, CS 231n
+
+10
+
+Convolutional Neural networks
+Fully-connected Layer: 1x1 Convolution
+
+Three main types of layers to build ConvNet architectures:
+• Convolutional Layer, Pooling Layer, and Fully-Connected Layer (ANN)
+Input
+
+Feature Maps
+
+Output
+
+different layers in a CNN
+108 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Convolutional Neural networks
+Vanishing Gradient Problem
+
+• Using the sigmoid, the gradient could
+become smaller and smaller and in
+deep networks, that may cause the
+training to be ineffective as no
+change could take place [check the
+derivative of the sigmoid in the plot]
+• Possible solutions:
+• Use ReLU
+• Use Residual networks
+• Normalization
+
+109 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Alexnet (2012)
+
+110 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+CNN Architectures
+AlexNet (2012)
+60+ million parameters; 650K neurons
+
+16.4% top 5 error in ILSVRC 2012
+
+Imagenet:
+1000 classes, 1.2M training images, 150K for testing
+
+Figure Credit: Zitzewitz, Gustav. "Survey of neural networks in autonomous driving." (2017)
+
+111 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Krizhevsky et al. "Imagenet classification with deep convolutional neural networks." Advances in neural information processing systems 25 (2012)
+
+VGG (2014)
+
+112 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+CNN Architectures
+VGG (2014)
+
+11.7% previous top 5 error in ILSVRC 2013 → 7.3% top 5 error
+Figure Credit: Zitzewitz, Gustav. "Survey of neural networks in autonomous driving." (2017)
+
+113 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+Simonyan, Karen, and Andrew Zisserman. "Very deep convolutional networks for large-scale image recognition." ICLR 2015
+
+CNN Architectures
+ResNet (2015)
+
+Novelty:
+• Introduced residual learning (Residual blocks)
+• Shortcut connections with identity mapping
+• i.e., skip connections, gradients flow through a
+network without passing through activations
+• 20 and 8 times deeper than AlexNet and VGG,
+respectively with less computational complexity and
+without compromising generalization power
+114 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+https://towardsdatascience.com/illustrated-10-cnn-architectures-95d78ace614d
+He, Kaiming, et al. "Deep residual learning for image recognition." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016.
+
+CNN Architectures
+ResNet (2015)
+
+~3.6% top 5 error in ILSVRC 2015, lower than human recognition error!
+Figure Credit: Zitzewitz, Gustav. "Survey of neural networks in autonomous driving." (2017)
+
+115 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+He, Kaiming, et al. "Deep residual learning for image recognition." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016.
+
+CNN Architectures
+ResNet (2015)
+
+116 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+He, Kaiming, et al. "Deep residual learning for image recognition." Proceedings of the IEEE conference on computer vision and pattern recognition. 2016.
+
+CNN Architectures
+VGG (2014)
+only 3x3 CONV stride 1, pad 1
+and 2x2 MAX POOL stride 2
+deeper using smaller filters (3x3
+CONV )
+Stack of three 3x3 CONV (stride
+1) layers has same receptive
+field as one 7x7 CONV layer
+Also deeper, more nonlinearities with
+fewer parameters: 3 ×
+32 × C 2 vs. 72 × C 2 for C
+channels per layer
+Simonyan, Karen, and Andrew Zisserman.
+117 of 122
+"Very deep convolutional networks for largescale image recognition." ICLR 2015
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Alexnet
+
+VGG16
+
+VGG19
+
+Resnet-50
+
+Resnet-101
+
+Resnet-152
+
+Appendix A:
+ML Chapter Notations
+• 𝑥𝑖 : a single feature
+
+• 𝑑 𝒙𝑖 , 𝒎𝑗 : the distance between data sample 𝒙𝒊 and
+centroid 𝒎𝑗
+
+• 𝒙𝑖 : feature vector (a data sample)
+• 𝒙:,𝑖 : feature vector of all data samples
+• 𝑿: matrix of feature vectors (dataset)
+
+• 𝑑′ 𝑧 : the intra-cluster distance of cluster
+
+• 𝑁: number of data samples
+
+1
+
+• 𝜎𝑟 : average distance, 𝑁 ∑𝑁
+𝑖=1 𝑑(𝒙𝑖 , 𝒎𝑟 )
+
+• 𝑚: degree of polynomial
+• 𝑃: number of features in a feature vector
+• 𝜃𝑖 : a single model coefficient (parameter)
+• 𝜽: coefficient vector
+
+• DB: Davies-Bouldin index
+• D: Dunn index
+• 𝑅𝐼 𝑹, 𝑸 : Rand Index for cluster R and Q
+• s(𝒙𝑖 ): silhouette coefficient of a sample point 𝒙𝑖
+
+• 𝜀: error margin
+
+• 𝑹 = 𝑹𝟏, … , 𝑹𝒖 : ground truth clustering
+
+• 𝛼: learning rate
+
+• 𝑸 = 𝑸𝟏, … , 𝑸𝒗 : computed clustering
+
+• 𝛾: bias factor
+
+• Bold letter/symbol: vector
+
+• 𝐶𝑗 : jth cluster
+• 𝒎𝑗 : the centroid of cluster 𝐶𝑗 (the mean vector of all
+the data points in 𝐶𝑗 ),
+118 of 122
+
+• 𝑑(𝒎𝑟 , 𝒎𝑠 ) : the inter-cluster distance between
+clusters 𝑟 and 𝑠
+
+• Bold capital letters/symbol: matrix
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+𝑥𝑖
+
+a single feature
+
+𝒙𝑖
+
+feature vector (a data sample)
+
+𝒙:,𝑖
+
+feature vector of all data samples
+
+𝑿
+
+matrix of feature vectors (dataset)
+
+𝑚
+
+degree of polynomial
+
+𝑃
+
+number of features in a feature vector
+
+𝜃𝑖
+
+a single model coefficient (parameter)
+
+𝜽
+
+coefficient vector
+
+𝜀
+
+error margin
+
+𝛼
+
+learning rate
+
+𝛾
+
+bias factor
+
+Bold
+letter/symbol
+Bold capital
+letters/symbol
+
+119 of 122
+
+Definition
+
+vector
+matrix
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+𝜎
+
+Standard Deviation
+
+𝑆
+
+A Set,
+
+𝑆𝑖
+
+𝑖𝑡ℎ element of set 𝑆
+
+𝐴
+
+A Feature
+
+𝐶
+
+The set of classes in 𝑆
+
+𝑃𝑟 𝐶
+𝐼𝐺(𝑆, 𝐴)
+
+120 of 122
+
+Definition
+
+Proportion of the number of elements in class 𝐶 to the number of elements in set
+𝑆.
+Information Gain. The change in certainty measured before and after a set 𝑆 is split based
+on feature 𝐴.
+
+𝐸 𝑆
+
+Entropy of an entire set 𝑆. (∑𝑐∈𝐶 −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐))
+
+𝐻(𝑆)
+
+Entropy or the average number of information bits per symbol of the sequence 𝑆
+
+𝐸 𝑆, 𝐴
+
+Entropy of an attribute 𝐴 in set 𝑆.
+
+𝐼(𝑆)
+
+Entropy Information. Entropy – Information Gain.
+
+Pr(𝑆𝑖 )
+
+The probability of occurrence of the symbol 𝑆𝑖
+
+Pr(𝑆𝑖 𝑆𝑗 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 𝑆𝑗 𝑆𝑘
+
+Pr(𝑆𝑖 |𝑆𝑗 , 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 given that 𝑆𝑗 𝑆𝑘 has occurred
+already
+
+𝐺
+
+Graph
+
+𝑉
+
+Vertices (nodes)
+
+𝐸
+
+Edges. Elements of 𝐸 are pair (v, w) where v, w are vertices.
+
+𝒙 = (𝒙 , 𝒙 )
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+Data points (vector)
+
+Notation
+
+121 of 122
+
+Notation
+
+Definition
+
+𝑃
+
+Dimensionality or number of features
+
+𝑁
+
+Number of samples
+
+𝐻(𝑋, 𝑌)
+
+Joint Entropy
+
+𝐼(𝑋, 𝑌)
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+𝐷𝐾𝐿 (𝑋| 𝑌
+
+KL Divergence from PX(n) to PY(n)
+
+𝐶𝐸 𝑋, 𝑌
+
+Cross Entropy
+
+𝑓0
+
+Fundamental Frequency
+
+𝑤0
+
+Fundamental Angular Frequency
+
+𝑗
+
+Imaginary unit
+
+𝑒 𝑗𝑤
+
+Complex exponential function used to represent different frequencies within the
+signal
+
+𝑋(𝑒 𝑗𝑤 )
+
+Fourier transform of the discrete time signal x[𝑛]
+
+x[𝑛]
+
+Discrete time signal, where n is the sample index
+
+𝐀𝐻
+
+conjugate transpose of matrix A
+
+𝑹xx
+
+Autocorrelation matrix
+
+𝜆
+
+Lagrange multiplier
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+𝐔
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [𝐮𝟏 , 𝐮𝟐 , … . 𝐮𝐝 ]
+
+Notation
+
+Notation
+𝑨 = 𝑼Σ𝑽𝑻
+
+𝑈 is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+𝑨 = 𝑼Σ𝑽𝑻
+
+Σ is a diagonal m×nm×n matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+𝑨 = 𝑼Σ𝑽
+
+𝑻
+
+𝑉 𝑇 is a square orthonormal n×nn×n matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+𝒀
+
+In the PCA case, when we choose 𝑘 ≤ 𝑑 PCs , the transformed data is
+expressed as 𝒀
+
+𝑿𝒓𝒆𝒄𝒐𝒏
+
+122 of 122
+
+Definition
+
+If we choose 𝑘 ≤ 𝑑 PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as 𝑿𝒓𝒆𝒄𝒐𝒏; the loss takes place
+when 𝑘 < 𝑑
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+123 of 122
+
+AI First - NNs | G. AlRegib | Mar. 10-24, 2025
+
+

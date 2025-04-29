@@ -1,0 +1,1260 @@
+Lecture 8: Reasoning XAI
+
+Announcements and Upcoming Deadlines
+
+1. Complete the survey this week
+
+Upcoming Deadlines:
+
+2. Lab 1 starts this week
+
+Survey:
+
+3. Hw 2 will be released this week
+4. Check Piazza daily
+5. Watch the recordings of the two help sessions
+ Python Basics
+ Probability and Statistics
+6. Practice Problems:
+ Set of practice problems for almost every
+lecture
+ Unstarred problems in homework assignments
+
+Thursday, 30-January-2025 @11:59 p.m.
+Linear Algebra Help Session
+Tuesday, 03-February-2025 @ 6 p.m.
+Lab #1 Report:
+Friday, 07-Feb-2025 @11:59 p.m.
+Homework #2:
+Friday, 07-Feb-2025 @11:59 p.m.
+Quiz #1:
+
+7. Documents, homework, lectures are updated
+regularly
+ Check regularly for updated versions
+2 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Monday, 10-Feb-2025 in class
+
+Reasoning Motivation
+Deep Seek R1
+Central premise of LLM is to approach the reasoning capabilities of humans.
+
+3 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Outline and Objectives
+
+1. Reasoning
+a. Definition
+b. Types
+c. Motivation
+2. Explainability in AI
+a. Definition
+b. Types
+c. Motivation
+
+3
+4 of 39
+
+Objectives:
+1. Understand Reasoning within an AI system
+2. Learn the various types of reasoning
+3. Learn the meaning of explainability
+4. Motivate the use of explainability
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Knowledge and Reasoning
+
+ The main component in the cycle is Knowledge
+Representation and Reasoning which shows
+the human-like intelligence in the machines.
+Knowledge
+representation
+is
+all
+about
+understanding intelligence. Instead of trying to
+understand or build brains from the bottom up,
+its goal is to understand and build intelligent
+behavior from the top-down and focus on what
+an agent needs to know in order to behave
+intelligently. Also, it defines how automated
+reasoning procedures can make this knowledge
+available as needed.
+
+5 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Deductive Reasoning
+
+Deductive Reasoning Making specific
+conclusions from a general set of facts and
+logical premises. If the premises are true, then
+the conclusions will deterministically be true.
+
+ Examples of Deductive Reasoning
+
+Example:
+1. First premise: All men are mortal
+2. Second Premise: Martin is a man
+3. Conclusion: Therefore, Martin is mortal
+Example in AI: Rule-Based / Expert Systems 
+such as decision trees.
+
+6 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Monotonic Reasoning
+
+Monotonic Reasoning 
+
+Examples of Monotonic Reasoning
+
+Holding certain conclusions that do not change
+regardless of new information being added.
+Deductive reasoning is a type of Monotonic
+Reasoning.
+
+Example 1:
+
+We conclude the earth revolves around the sun. No matter
+what other information we learn about the earth or the sun,
+the initial conclusion of the earth revolving around the sun
+does not change.
+Examples in AI:
+Recommendation systems Recommender systems
+collect user rankings and assume that the collection of
+additional rankings does not change previous rankings.
+Malware detection Malware can be represented as only a
+small percentage of content in an effort to fool an algorithm to
+accept it as harmless. A monotonic malware detector will
+ignore the extent of benign information and deny access
+based on any presence of malware regardless of how small.
+
+7 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Monotonic Reasoning
+
+Monotonic vs Non-Monotonic Reasoning: Self-driving cars (Autonomous vehicles)
+ Self-driving cars operate in complex and dynamic environments that require adaptation and decision beyond the rigidness
+of monotonic reasoning.
+
+ Monotonic reasoning ignores additional data in favor of adhering to the rule while non-monotonic reasoning allows
+adaptation based on new scenarios.
+ Example: Emergency Vehicle Approaching
+ Monotonic reasoning: If the traffic light is red, stop.
+ Non-Monotonic reasoning: If an emergency vehicle is approaching, yield and clear the way even if the light is red.
+ Example: Unexpected Obstacle
+ Monotonic reasoning: Maintain lane position
+ Non-monotonic reasoning: If an object suddenly appears (e.g., fallen tree) break lane position to avoid collision
+ Example: Ethical Dilemma Choosing to save passengers or a pedestrian
+ Monotonic reasoning not equipped to handle potential ethical complexities
+ Non-monotonic reasoning allows for use of context-dependent choices (even if they are cant be judged as right or
+wrong)
+
+8 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Inductive Reasoning
+
+Inductive Reasoning Making general
+conclusions from a set of specific observations.
+The conclusion will be associated with a
+probability or likelihood of truth and not
+deterministically true.
+
+ Examples of Inductive Reasoning
+
+Example: A doctor working in an area with a high
+case of malaria (which always accompanies
+fever) will infer that a new patient with a fever
+probably has malaria. Conversely, a doctor in an
+area where the observed cases of malaria are
+rare will infer that a new patient with a fever
+probably does not have malaria and look for an
+alternative disease as an explanation.
+Example in AI: Machine Learning Models Machine learning is designed to analyze copious
+amounts of data in order to build models that can
+detect and recognize patterns with high
+probability of accuracy (i.e., image classification,
+spam filtering, etc.).
+
+9 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Inductive Reasoning
+
+Inductive Reasoning
+
+`A feed-forward reasoning approach that is aimed at detecting
+generalizations, rules, or regularities 1
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+Inferring based
+on rules
+
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Spoonbill
+
+Flamingo :
+Pink and round
+body,
+S-shaped neck
+
+10 of 39
+
+Detect pink and round body,
+Straight neck
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+[1] Klauer, Karl Josef, and Gary D. Phye. "Inductive reasoning: A training approach." Review of Educational Research 78.1 (2008): 85-123.
+
+Reasoning
+Abductive Reasoning
+
+Abductive Reasoning 
+
+ Examples of Abductive Reasoning
+
+Making general conclusions to the best
+explanation based on current available
+information. Inferences are drawn without a
+complete assurance of accuracy.
+
+Example: You observe the street outside your house is
+wet and consider several possibilities: (1) It rained (2)
+water pipe burst (3) A street cleaning vehicle passed
+by. You observe that only the street is wet and there
+was no news report of a water pipe burst. You also
+observe what looks like tracks in the street that look to
+be left by a large vehicle so you infer the best
+explanation to be a street cleaning vehicle.
+
+Once you eliminate the impossible, whatever remains, no matter how
+improbable, must be the truth. - Sherlock Homes Arthur Conan Doyle
+
+Example in AI: Natural Language Understanding Interpretation of human language involves more than
+word recognition. It is critical to build advanced AI
+models that can infer missing context and
+understanding of ambiguous statements from the
+words present in a sentence or conversation.
+
+11 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Abductive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+It is a
+Flamingo
+
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Flamingo :
+
+Trained
+Network
+
+Spoonbill
+
+Pink and round
+body,
+S-shaped neck
+
+12 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Reasoning
+Abductive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+It is a
+Flamingo
+
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Flamingo :
+
+Trained
+Network
+
+Spoonbill
+
+Pink and round
+body,
+S-shaped neck
+
+13 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+1. Why Spoonbill,
+rather than
+Flamingo?
+2. What if beak
+were absent?
+3. Why Flamingo?
+
+Knowledge and Reasoning - Summarizing
+
+ Summarizing
+
+Reasoning Type
+
+Important Points
+
+Advantages
+
+Disadvantages
+
+Real-World Examples in AI
+
+ Starts with general principles and
+ Requires accurate premises; false
+applies to specific cases
+premises lead to false
+* Guarantees logical correctness if
+Deductive Reasoning Deals with reasoning towards
+conclusions.
+premises are accurate
+certain conclusions based on
+ Limited applicability to uncertain
+accepted facts and premises
+or incomplete information.
+
+ Rule-Based / Expert Systems:
+These systems use predefined
+rules to make decisions. For
+instance, an expert system
+diagnosing diseases based on
+symptoms.
+
+ Generalizes from specific
+observations to form broader
+ Useful for pattern recognition
+conclusions.
+and prediction.
+Inductive Reasoning
+ Deals with probability and
+ Handles uncertainty and
+involves reasoning toward likely
+incomplete data.
+conclusions based on data.
+
+ Conclusions are not certain; they
+are probabilistic.
+ Risk of overgeneralization.
+
+ Machine Learning Models:
+Training models on historical data
+to predict future outcomes (e.g.,
+predicting stock prices).
+
+ Seeks the simplest and most
+ Conclusions are speculative; not
+likely explanation for an
+ Useful for hypothesis generation.
+Abductive Reasoning
+guaranteed to be true.
+observation. It is used when data Handles incomplete information.
+ Requires additional validation.
+is incomplete or ambiguous.
+
+ Natural Language
+Understanding: Inferring missing
+context in conversations or
+understanding ambiguous
+statements.
+
+Monotonic reasoning involves
+adding new information without 
+Monotonic Reasoning
+retracting previous conclusions. It is 
+used in knowledge representation.
+14 of 39
+
+- Cannot handle non-monotonic
+ Malware detection: AI model
+situations (e.g., exceptions). - May
+Simple and straightforward
+catches malware even its
+lead to incorrect conclusions when
+Supports incremental updates.
+surrounded by mostly benign
+new information contradicts old
+information.
+assumptions.
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Abductive Reasoning
+
+ What is Abductive Reasoning?: The Guide to Guessing
+Like a Genius!
+
+ Have you ever played detective and tried to solve a
+mystery with just a few clues? Thats a bit like what
+abductive reasoning is all about! Its a fancy term
+introduced by a smart thinker named Charles Sanders
+Peirce from America. Imagine youre trying to figure out
+a puzzle, but you dont have all the pieces. Abductive
+reasoning helps you make your best guess with the
+pieces you do have. Its like being a detective in your
+own mind, and its not just for people; even robots and
+computers use it to think and solve problems!
+
+15 of 39
+
+ Contrast with Other Reasoning Styles: Abductive
+reasoning starts with incomplete data, seeking the most
+likely explanation, unlike deductive reasonings generalto-specific approach and inductive reasonings specificto-general pattern.
+ Crucial for Hypothesis Formation: Essential in AI, it
+facilitates the formation of plausible hypotheses from
+limited or ambiguous data, a key step in intelligent
+problem-solving.
+ Integral in Decision-Making: It empowers AI systems to
+make informed decisions and solve problems efficiently,
+even when faced with incomplete or uncertain
+information.
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Abductive Reasoning
+
+Hypothesis
+Generation
+
+The AI system generates
+a range of possible
+explanations for the
+observed data.
+
+16 of 39
+
+Evidence
+Evaluation
+
+Selection of
+Best
+Explanation
+
+The AI then evaluates
+these hypotheses
+against the available
+evidence, assessing how
+well each explanation
+fits the observed data.
+
+The AI selects the
+hypothesis that most
+closely aligns with the
+evidence, balancing
+likelihood and
+simplicity.
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Abductive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+It is a
+Flamingo
+
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Flamingo :
+
+Trained
+Network
+
+Spoonbill
+
+Pink and round
+body,
+S-shaped neck
+
+17 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+1. Why Spoonbill,
+rather than
+Flamingo?
+2. What if beak
+were absent?
+3. Why Flamingo?
+
+Abductive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+It is a
+Flamingo
+
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Flamingo :
+
+Trained
+Network
+
+Spoonbill
+
+Pink and round
+body,
+S-shaped neck
+
+18 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+1. Why Spoonbill,
+rather than
+Flamingo?
+2. What if beak
+were absent?
+3. Why Flamingo?
+
+Contrastive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Spoonbill :
+
+It is a
+Flamingo
+
+Pink and round
+body, Straight neck
+
+Contrastive Reasoning
+
+Flamingo
+
+Flamingo :
+
+Trained
+Network
+
+Spoonbill
+
+Pink and round
+body,
+S-shaped neck
+
+19 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+1. Why Spoonbill,
+rather than
+Flamingo?
+2. What if beak
+were absent?
+3. Why Flamingo?
+
+Contrastive Reasoning
+
+Inductive Reasoning
+
+Abductive Reasoning
+
+An abductive reasoning approach creates hypothesis and tests
+its validity
+Training
+Spoonbill
+
+Testing
+Inferring based on
+testing the validity
+of hypothesis
+
+Spoonbill :
+Pink and round
+body, Straight neck
+
+Flamingo
+
+Spoonbill
+
+Flamingo :
+Pink and round
+body,
+S-shaped neck
+
+20 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Why Spoonbill, rather than
+Flamingo?
+Not detect S-shaped neck
+
+Contrastive Reasoning
+Feed-forward vs Contrastive Reasoning
+
+Feed-Forward Reasoning
+
+Training
+
+Neural Network
+
+Contrastive Reasoning
+
+Reasoning
+
+Testing
+
+Feed-Forward
+
+Spoonbill
+Spoonbill :
+
+Flamingo :
+Pink and round body,
+S-shaped neck
+
+21 of 39
+
+Neural Network
+
+Pink and round body,
+Straight neck
+
+Flamingo
+
+Inference
+
+Test Image
+
+Detect
+Pink and round body,
+Straight neck
+
+Spoonbill
+
+Contrastive
+Not Detect
+S-shaped neck
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+Prabhushankar, Mohit, and . "Contrastive Reasoning in Neural Networks." arXiv preprint arXiv:2103.12329 (2021).
+
+Spoonbill
+
+Contrastive Reasoning
+
+Feed-Forward Reasoning
+
+Contrastive Reasoning
+
+Reasoning in Neural Networks
+
+Training
+
+Neural Network
+
+Purpose of Reasoning in Neural Networks
+Reasoning
+
+Testing
+
+Feed-Forward
+
+Spoonbill
+Spoonbill :
+
+Flamingo :
+Pink and round body,
+S-shaped neck
+
+22 of 39
+
+Test Image
+
+Knowledge Base
+
+Pink and round body,
+Straight neck
+
+Flamingo
+
+Inference
+
+Detect
+Pink and round body,
+Straight neck
+
+Spoonbill
+
+Contrastive
+Not Detect
+S-shaped neck
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+Prabhushankar, Mohit, and . "Contrastive Reasoning in Neural Networks." arXiv preprint arXiv:2103.12329 (2021).
+
+Spoonbill
+
+Contrastive Reasoning
+
+Feed-Forward Reasoning
+
+Contrastive Reasoning
+
+Prabhushankar, Mohit, and . "Contrastive Reasoning in Neural Networks." arXiv preprint arXiv:2103.12329 (2021).
+
+23 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Contrastive Reasoning
+Advantages of Contrastive Reasoning
+
+Reasoning
+
+Testing
+
+Inference
+
+Color/Texture of body > Shape of Neck
+
+Feed-Forward
+Detect
+Pink and round body,
+Straight neck
+Neural Network
+
+Test Image
+
+Spoonbill
+
+American Egret
+Not Detect
+S-shaped neck
+
+Contrastive
+
+Spoonbill
+
+Contrastive Reasoning is `more
+interpretable than Feed-Forward reasoning
+
+Not Detect
+white body
+
+24 of 39
+
+Why Spoonbill,
+rather than Egret?
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+Prabhushankar, Mohit, and . "Contrastive Reasoning in Neural Networks." arXiv preprint arXiv:2103.12329 (2021).
+
+Contrastive Reasoning
+
+Reasoning
+
+Testing
+
+Inference
+
+Color/Texture of body > Shape of Neck
+
+Feed-Forward
+Detect
+background
+
+Neural Network
+
+Test Image
++
+Gaussian
+Noise
+
+Windowscreen
+
+American Egret
+Not Detect
+S-shaped neck
+
+Contrastive
+
+Spoonbill
+
+Contrastive Reasoning is `more
+interpretable than Feed-Forward reasoning
+
+Not Detect
+neck and tail
+
+Contrastive Reasoning is `more
+generalizable than Feed-Forward
+reasoning
+
+Noise has to break N features
+25 of 39
+
+Why Spoonbill,
+rather than Egret?
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+Prabhushankar, Mohit, and . "Contrastive Reasoning in Neural Networks." arXiv preprint arXiv:2103.12329 (2021).
+
+Outline and Objectives
+
+1. Reasoning
+a. Definition
+b. Types
+c. Motivation
+2. Explainability in AI
+a. Definition
+b. Types
+c. Motivation
+
+3
+26ofof35
+39
+
+Objectives:
+1. Understand Reasoning within an AI system
+2. Learn the various types of reasoning
+3. Learn the meaning of explainability
+4. Motivate the use of explainability
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Explanations
+
+Observed contrastive explanations provide contextually-relevant Explanatory Completeness from a
+probabilistic sense1
+Contrastive explanations along with observed causal and counterfactual explanations, provide explanatory
+completeness
+Observed
+Causal
+
+Bullmastiff
+
+27 of 39
+
+Why Bullmastiff?
+
+Observed Counterfactual
+
+What if Bullmastiff was not in
+the image?
+
+Observed
+Contrastive
+
+Why Bullmastiff, rather than a
+Boxer?
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+[1] G. AlRegib and M. Prabhushankar, "Explanatory Paradigms in Neural Networks," IEEE Signal Processing Magazine, Special Issue on Explainability in Data Science,
+submitted on Aug. 25 2021.
+
+Explanations
+
+Explanations are a set of rationales used to understand the reasons behind a decision [1]
+Question
+
+Answer
+
+Name of the
+bird?
+
+Spoonbill
+
+Why Spoonbill?
+Shallow-water bird with flattened
+beak and football shaped body. They
+are pale pink birds with pink
+shoulders and rump. They have a
+white neck and a partially feathered,
+yellow green head.
+28 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Language-based
+explanation
+
+Explanations
+
+Visual characteristics that are used to justify decisions are termed as visual explanations
+Question
+
+Answer
+
+Name of the
+bird?
+
+Spoonbill
+
+Why Spoonbill?
+
+Shallow-water bird with flattened
+beak and football shaped body. They
+are pale pink birds with pink
+shoulders and rump. They have a
+white neck and a partially feathered,
+yellow green head.
+
+Language-based explanation
+29 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Visual Explanation
+
+Explanations
+
+Visual characteristics that are used to justify decisions are termed as visual explanations
+Question
+
+Answer
+
+Name of the
+bird?
+
+Spoonbill
+
+Why Spoonbill?
+
+Shallow-water bird with flattened
+beak and football shaped body. They
+are pale pink birds with pink
+shoulders and rump. They have a
+white neck and a partially feathered,
+yellow green head.
+30 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Causal factors based visual explanations answers to `Why? Questions
+
+Explanations
+
+`Why P?
+Grad-CAM
+
+Guided Backpropagation
+31 of 39
+
+Positive saliency
+
+Smooth Gradients
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Vanilla Backpropagation
+
+Explanations
+Why Spoonbill?
+Shallow-water bird with flattened
+beak and football shaped body. They
+are pale pink birds with pink
+shoulders and rump. They have a
+white neck and a partially feathered,
+yellow green head.
+Why Spoonbill, rather than Flamingo?
+
+Spoonbills have shorter legs and
+necks compared to Flamingos
+
+Contrastive visual explanations answers to `Why P, rather than Q? Questions
+32 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Explanations
+Contrast B/w Spoonbill and Flamingo
+
+Output
+
+33 of 39
+
+Contrast B/w Bugatti Convertible and Coupe
+
+Output
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Contrast B/w Fault and Salt Dome
+
+Output
+
+Explanations
+Contrast B/w Spoonbill and Flamingo
+
+Output
+
+Contrast B/w Bugatti Convertible and Coupe
+
+Output
+
+No Contrastive Ground Truths
+
+34 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Contrast B/w Fault and Salt Dome
+
+Output
+
+Role of Explanations
+Context and Relevance
+
+35 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+AlRegib, G., & Prabhushankar, M. (2022). Explanatory Paradigms in Neural Networks: Towards relevant and
+contextual explanations. IEEE Signal Processing Magazine, 39(4), 59-72.
+
+Applications of XAI
+Introspection
+
+Introspection Learning is a two-stage approach for Inference that combines visual sensing
+and reflection
+
+Introspection
+Visual Sensing
+Sense pink feathers,
+straight beak
+Spoonbill
+
+Reflection
+Why Spoonbill, rather than Flamingo?
+ does not have an S-shaped neck
+Why Spoonbill, rather than Crane?
+ does not have white feathers
+
+Spoonbill
+
+Feed-Forward
+Sensing
+
+36 of 39
+
+Why Spoonbill, rather than Pig?
+ leg and neck shapes are
+different
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+M. Prabhushankar, and G. AlRegib, "Introspective Learning : A Two-Stage Approach for Inference in Neural Networks," in Advances in Neural
+Information Processing Systems (NeurIPS), New Orleans, LA, Nov. 29 - Dec. 1 2022.
+
+Notation
+
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+()
+Pr( )
+Pr( )
+Pr( | , )
+
+37 of 39
+
+Definition
+
+Entropy of an attribute in set .
+Entropy Information. Entropy Information Gain.
+The probability of occurrence of the symbol 
+The probability of occurrence of the sequence 
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+Data points (vector)
+
+Notation
+
+Notation
+
+Dimensionality or number of features
+
+Number of samples
+
+(, )
+
+Joint Entropy
+
+(, )
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+ (| 
+ , 
+
+KL Divergence from PX(n) to PY(n)
+Cross Entropy
+
+0
+
+Fundamental Frequency
+
+0
+
+Fundamental Angular Frequency
+
+ 
+
+Imaginary unit
+Complex exponential function used to represent different frequencies within the
+signal
+
+( )
+
+Fourier transform of the discrete time signal x[]
+
+x[]
+
+Discrete time signal, where n is the sample index
+
+conjugate transpose of matrix A
+
+38 of 39
+
+Definition
+
+Lagrange multiplier
+Reasoning | G. AlRegib | Feb. 03, 2025
+
+39 of 39
+
+Reasoning | G. AlRegib | Feb. 03, 2025

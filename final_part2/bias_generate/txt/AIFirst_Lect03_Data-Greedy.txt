@@ -1,0 +1,1798 @@
+ECE 2806: AI First (AI Foundations)
+Lecture 03: Data – Greedy Algorithms
+Ghassan AlRegib
+
+Announcements and Upcoming Deadlines
+
+1. This week, go to your assigned studio for recitation
+
+Upcoming Deadlines:
+
+2. Start reading Studio #0 as soon as it is released
+
+Verification of Participation:
+21-January-2025
+Homework #1:
+Thursday, 23-January-2025 @11:59 p.m.
+Studio #1 Report:
+Thursday, 06-February-2025 @11:59 p.m.
+Homework #2:
+Thursday, 06-February-2025 @11:59 p.m.
+Quiz #1:
+Monday, 10-February-2025 in class
+
+2 of 32
+32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Outline and Objectives
+
+1. Recap:
+a) Data Attributes
+b) Data Structures
+c) Decision Trees
+d) Entropy
+
+Objectives:
+1. Recap of Entropy and Decision Trees
+2. Understand basics of challenges with graphs
+3. Understand basic search algorithms and Dijkstra’s
+Algorithm as an example
+
+2. Data Structures
+a) Dijkstra’s Algorithm (a greedy algorithm)
+c) Data Statistics
+
+3 of 32
+32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Data Attributes
+Dimensionality – Challenges
+
+𝑎𝑖 ∈ [1,10]
+Challenges with high dimensional data:
+1. Data sampling requirement: 10^11 versus 10^3
+2. Computational complexity
+3. Overfitting/Robustness/Accuracy
+4. Visualization
+5. Explanation
+
+4 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Recap - Data Attributes
+Challenges (Volume)
+Bias and Variance
+
+predictions close to target
+and don’t vary much
+
+Predictions in the vicinity of
+target but vary widely
+
+Predictions away from
+target but don’t vary
+
+5 of 32
+
+Predictions far away from
+target and vary widely
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Recap - Decision Trees
+Overview
+
+• Can be used in a variety of applications, e.g., classification and
+regression
+• The process builds a model in the form of a tree structure that
+mimics rule-based human reasoning
+
+sunny
+humidity
+high
+no
+
+outlook
+rainy
+overcast
+windy
+
+yes
+
+normal
+yes
+
+false
+yes
+
+true
+no
+
+outlook
+
+temp.
+
+humidity
+
+windy
+
+play
+
+sunny
+
+hot
+
+high
+
+false
+
+no
+
+sunny
+
+hot
+
+high
+
+true
+
+no
+
+overcast
+
+hot
+
+high
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+true
+
+no
+
+Overcast cool
+
+normal
+
+true
+
+yes
+
+sunny
+
+mild
+
+high
+
+false
+
+no
+
+sunny
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+normal
+
+false
+
+yes
+
+sunny
+
+mild
+
+normal
+
+true
+
+yes
+
+overcast
+
+mild
+
+high
+
+true
+
+yes
+
+overcast
+
+hot
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+true
+
+no
+
+Final decision tree computed based on data in table
+6 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Recap - Decision Trees
+ID3 Algorithm - Entropy & Information Gain
+
+• Information Gain is the change in certainty measured before
+and after a set 𝑆 is split based on a given feature 𝐴.
+𝐼𝐺(𝑆, 𝐴) = 𝐸(𝑆) − 𝐸(𝑆, 𝐴)
+• Entropy is a measure used to assess certainty of a dataset.
+Entropy of an entire set 𝑆
+𝐸 𝑆 = ෍ −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐)
+𝑐∈𝐶
+
+where 𝐶 is the set of classes in 𝑆, and 𝑝𝑟(𝑐) is the
+proportion of the number of elements in class 𝑐 to
+the number of elements in set 𝑆.
+• Entropy of an attribute 𝐴 in set 𝑆
+
+Zero-Memory Information Source:
+• For a zero-memory source,
+the set elements are independent
+• Let 𝑆𝑖 be an element that occurs with probability
+Pr 𝑆𝑖 .
+• The average number of information per symbol is
+the Entropy:
+1
+𝐸 𝑆 = ෍ Pr 𝑆𝑖 log 2
+Pr 𝑆𝑖
+𝑖
+
+𝐸 𝑆, 𝐴 = ෍ 𝑃𝑟 𝑡 ∙ 𝐸(𝑡)
+𝑡∈𝑇
+
+where 𝑇 is the set of distinct values of attribute 𝐴, 𝑡 is the
+subset of samples having attribute value 𝑡 such that 𝑆 =
+‫𝑡 𝑇∈𝑡ڂ‬, 𝑃(𝑡) proportion of elements in subset 𝑡 relative to the
+number of elements in set 𝑆.
+
+0
+7 of 32
+
+0.9183
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+0.5033
+
+Recap – Entropy
+
+1
+𝐸 𝑆 = ෍ Pr 𝑆𝑖 log 2
+Pr 𝑆𝑖
+𝑖
+
+Measures randomness!
+
+𝐸𝑐 𝑆 = σ𝑖 Pr 𝑆𝑖 log 𝑐
+
+1
+Pr 𝑆𝑖
+
+…. (1)
+
+log𝑐 𝑏
+But we know log 𝑎 𝑏 =
+… (2)
+log𝑐 𝑎
+Plug (2) in (1), and 𝑎 = 2 𝑎𝑛𝑑 𝑏 = 𝑃𝑟 𝑆𝑖 , to get:
+
+𝐸𝑐 𝑆 = log 𝑐 2 (𝐸 𝑆 )
+
+𝐸𝑐 𝑆 = − ෍ Pr 𝑆𝑖 log 𝑐 Pr 𝑆𝑖
+𝑖
+
+𝐸𝑐 𝑆 = − ෍ Pr 𝑆𝑖 log2 𝑏 log𝑐 2
+𝑖
+
+𝐸𝑐 𝑆 = log𝑐 2 (− σ𝑖 Pr 𝑆𝑖 log 2 Pr 𝑆𝑖 )
+8 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Outline and Objectives
+
+1. Recap:
+a) Data Attributes
+b) Data Structures
+c) Decision Trees
+d) Entropy
+
+Objectives:
+1. Recap of Entropy and Decision Trees
+2. Understand basics of challenges with graphs
+3. Understand basic search algorithms and Dijkstra’s
+Algorithm as an example
+
+2. Data Structures
+a) Dijkstra’s Algorithm (a greedy algorithm)
+c) Data Statistics
+
+3
+9 of 32
+32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithms
+Definition
+
+▪ A greedy algorithm always makes the choice that
+looks best at the moment
+• Everyday examples:
+o Driving in Atlanta
+o Invest on stocks
+o Choose a university
+• The hope: a locally optimal choice will lead to a
+globally optimal solution
+
+▪ Many optimization problems can be solved more
+quickly using a greedy approach
+• The basic principle is that local optimal
+decisions may may be used to build an optimal
+solution
+• But the greedy approach may not always lead
+to an optimal solution overall for all problems
+• The key is knowing which problems will work
+with this approach and which will not
+
+• For some problems, it works
+▪ greedy algorithms tend to be easier to code
+
+10 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithms
+Definitions and Comparisons
+
+❑ Dynamic programming
+• We make a choice at each step
+• The choice depends on solutions to subproblems
+• Bottom-up solution, from smaller to larger subproblems
+❑ Greedy algorithm
+• Make the greedy choice and THEN
+• Solve the subproblem arising after the choice is made
+• The choice we make may depend on previous choices, but not on solutions to subproblems
+• Top-down solution, problems decrease in size
+• Doesn’t always yield an optimal solution
+
+11 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm – Graphs Overview
+
+• Graph G = (V,E)
+• Set V of vertices (nodes)
+• Set E of edges
+
+• Elements of E are pair (v,w) where v,w  V.
+• An edge (v,v) is a self-loop. (Usually assume no
+self-loops.)
+
+• Weighted graph
+
+Vertices (aka nodes)
+
+618
+SFO
+
+2273
+
+DTW
+
+• Elements of E are ((v,w),x) where x is a weight.
+
+• Directed graph (digraph)
+• The edge pairs are ordered
+
+1987
+
+344
+
+2145
+
+• Undirected graph
+• The edge pairs are unordered
+• E is a symmetric relation
+• (v,w)  E implies (w,v)  E
+• In an undirected graph (v,w) and (w,v) are the
+same edge
+12 of 32
+
+190
+211
+
+JFK
+
+318
+
+2462
+LAX
+(Undirected)Edges
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+BOS
+
+ATL
+
+Weights
+
+Greedy Algorithm
+Dijkstra’s Algorithm – Graphs Overview
+
+• Is (x,y) an edge in the Graph?
+• Given x in V, does (x,x) in E?
+• Given x, y in V, what is the closest(cheapest)
+path from x to y (if any)?
+• What node v in V has the maximum(minimum)
+SFO
+degree?
+• What is the largest connected sub-graph?
+• What is the complexity of algorithms for each 344
+of the above questions if
+• Graph is stored as an adjacency matrix?
+• Graph is stored as an adjacency list?
+
+Vertices (aka nodes)
+
+618
+2273
+1987
+
+DTW
+
+2145
+
+190
+211
+
+JFK
+
+318
+
+2462
+LAX
+(Undirected)Edges
+
+13 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+BOS
+
+ATL
+
+Weights
+
+Greedy Algorithm
+Dijkstra’s Algorithm – Graphs Overview
+
+• One of the fundamental
+operations in graphs. Find
+things such as
+• count the total edges
+• output the content in each
+vertex
+• Identify connected
+components
+
+• Queue - Store the vertices in a first-in, first out (FIFO) queue as
+follows. Put the starting node in a queue first. Dequeue the first
+element and add all its neighbors to the queue. Continue to explore
+the oldest unexplored vertices first. Thus the explorations radiate out
+slowly from the starting vertex. This describes a traversal technique
+known as breadth-first search.
+• Stack - Store vertices in a last-in, first-out (LIFO) stack. Explore
+vertices by going along a path, always visiting a new neighbor if one
+is available, and backing up only if all neighbors are discovered
+vertices. Thus our explorations quickly move away from start. This is
+called depth-first search.
+
+• Before/during the tour - mark
+vertices
+• visited
+• not-visited
+• explored
+14 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm – Shortest Path
+
+• In an edge-weighted graph, the weight of an edge
+measures the cost of traveling that edge.
+• For example, in a graph representing a network of
+airports, the weights could represent: distance, cost
+or time.
+• Such a graph could be used to answer any of the
+following:
+• What is the fastest way to get from A to B?
+• Which route from A to B is the least expensive?
+• What is the shortest possible distance from A to
+B?
+• Each of these questions is an instance of the same
+problem:
+The shortest path problem!
+
+2704
+1846
+
+337
+
+1464
+
+740
+
+802
+
+DFW
+
+1235
+
+PVD
+JFK
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+184
+
+1391
+1121
+
+2342
+15 of 32
+
+187
+
+621
+
+LAX
+
+BOS
+
+849
+
+ORD
+
+SFO
+
+867
+
+BWI
+
+946
+ATL
+
+144
+
+1258
+1090
+
+Greedy Algorithm
+Dijkstra’s Algorithm – Shortest Path
+
+• If all the edges in a graph have non-negative
+weights, then it is possible to find the shortest path
+from any two vertices.
+• Shortest path in unweighted graph means the
+route with the minimum number of layovers
+• Shortest path in weighted graph means the
+route with the minimum number of miles
+• For example, in the figure, the shortest path from B
+to F is { B, A, C, E, F } with a total cost of nine.
+• Thus, the problem is well defined for a graph that
+contains non-negative weights.
+
+16 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+• Dijkstra's algorithm solves the single-source
+shortest path problem for a non-negative weights
+graph.
+• It finds the shortest path from an initial vertex, say A,
+to all the other vertices.
+
+• Pick a starting node
+• Initialize
+• Loop for all unvisited nodes:
+• Compute distances to next unvisited nodes
+• Update distances on table
+• Update previous nodes on table
+• Pick next node and update the two lists: visited
+and unvisited nodes
+6
+B
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+17 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+C
+3
+
+D
+
+2
+
+F
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞
+
+C
+
+∞
+
+D
+
+∞
+
+E
+
+∞
+
+F
+
+∞
+
+Previous
+node
+
+Visited nodes:
+Unvisited Nodes: A, B, C, D, E, F
+
+18 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+For a new visited node, update table
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+∞8
+
+E
+
+∞
+
+F
+
+∞
+
+Visited nodes: A
+Unvisited Nodes: B, C, D, E, F
+
+19 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+A
+A
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+∞8
+
+E
+
+∞
+
+F
+
+∞
+
+Previous
+node
+A
+A
+
+Visited nodes: A
+Unvisited Nodes: B, C, D, E, F
+Pick B as the next node given the shortest distance 2
+
+20 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+2+ 6
+
+E
+
+2
+
+9
+2+ 5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞
+
+Visited nodes: A, B
+Unvisited Nodes: C, D, E, F
+
+21 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+A
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+Previous
+node
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞
+
+A
+
+Visited nodes: A, B
+Unvisited Nodes: C, D, E, F
+Pick D as the next node given the shortest distance 7
+
+22 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+7+3
+
+1
+
+8
+
+C
+3
+
+D
+
+7+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B
+Unvisited Nodes: C, D, E, F
+
+23 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+A
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+C
+
+∞
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B, D
+Unvisited Nodes: C, E, F
+Pick E as the next node
+
+24 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+A
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+8+9
+5
+
+1
+A
+
+3
+
+8+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+A
+
+C
+
+∞ 17
+
+E
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B, D
+Unvisited Nodes: C, E, F
+
+25 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+A
+
+C
+
+∞ 17 12
+
+EF
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B, D, E
+Unvisited Nodes: C, F
+Pick F as the next node
+
+26 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+9+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+∞2
+
+A
+
+C
+
+∞ 17 12
+
+EF
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B, D, E
+Unvisited Nodes: C, F
+
+27 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+Previous
+node
+
+A
+
+0
+
+B
+
+∞2
+
+A
+
+C
+
+∞ 17 12
+
+EF
+
+D
+
+87
+
+AB
+
+E
+
+∞8
+
+B
+
+F
+
+∞9
+
+D
+
+Visited nodes: A, B, C, D, E, F
+Unvisited Nodes:
+C has no unvisited neighbors ➔ Stop algorithms
+
+28 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+2
+
+A
+
+C
+
+12
+
+F
+
+D
+
+7
+
+B
+
+E
+
+8
+
+B
+
+F
+
+9
+
+D
+
+What is the shortest path from A to C?
+Start C, then F, then D, then B, then A
+
+29 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+
+Greedy Algorithm
+Dijkstra’s Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+2
+
+A
+
+C
+
+12
+
+F
+
+D
+
+7
+
+B
+
+E
+
+8
+
+B
+
+F
+
+9
+
+D
+
+What is the shortest path from A to C?
+Start C, then F, then D, then B, then A
+
+30 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+Previous
+node
+
+Notation
+
+31 of 32
+
+Notation
+
+Definition
+
+𝜎
+
+Standard Deviation
+
+𝑆
+
+A Set,
+
+𝑆𝑖
+
+𝑖𝑡ℎ element of set 𝑆
+
+𝐴
+
+A Feature
+
+𝐶
+
+The set of classes in 𝑆
+
+𝑃𝑟 𝐶
+
+Proportion of the number of elements in class 𝐶 to the number of elements in set 𝑆.
+
+𝐼𝐺(𝑆, 𝐴)
+
+Information Gain. The change in certainty measured before and after a set 𝑆 is split based on feature 𝐴.
+
+𝐸 𝑆
+
+Entropy of an entire set 𝑆. (σ𝑐∈𝐶 −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐))
+
+𝐻(𝑆)
+
+Entropy or the average number of information bits per symbol of the sequence 𝑆
+
+𝐸 𝑆, 𝐴
+
+Entropy of an attribute 𝐴 in set 𝑆.
+
+𝐼(𝑆)
+
+Entropy Information. Entropy – Information Gain.
+
+Pr(𝑆𝑖 )
+
+The probability of occurrence of the symbol 𝑆𝑖
+
+Pr(𝑆𝑖 𝑆𝑗 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 𝑆𝑗 𝑆𝑘
+
+Pr(𝑆𝑖 |𝑆𝑗 , 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 given that 𝑆𝑗 𝑆𝑘 has occurred already
+
+𝐺
+
+Graph
+
+𝑉
+
+Vertices (nodes)
+
+𝐸
+
+Edges. Elements of 𝐸 are pair (v, w) where v, w are vertices.
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+32 of 32
+
+[Data – Greedy Algorithms] | [Ghassan AlRegib] | [Jan. 13, 2025]
+
+

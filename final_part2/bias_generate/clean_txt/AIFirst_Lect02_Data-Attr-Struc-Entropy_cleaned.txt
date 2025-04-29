@@ -1,0 +1,1250 @@
+Lecture 02: Data Attributes, Structure, & Entropy
+
+Announcements and Upcoming Deadlines
+
+1. Read the syllabus
+- Slight modifications were made
+2. Attend your assigned Studio session next week to
+work on Studio #0
+3. Make sure you have access to Canvas and Piazza
+
+Upcoming Deadlines:
+Verification of Participation:
+21-January-2025
+Homework #1:
+Thursday, 23-January-2025 @11:59 p.m.
+Studio #1 Report:
+Thursday, 06-February-2025 @11:59 p.m.
+Homework #2:
+Thursday, 06-February-2025 @11:59 p.m.
+Quiz #1:
+Monday, 10-February-2025 in class
+
+2 of 35
+30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Outline and Objectives
+
+1. Data Attributes
+a) Definitions
+b) Challenges
+c) Vias and Variance
+
+Objectives:
+
+2. Data Structures
+a) Definitions
+b) Arrays
+c) Graphs
+d) Binary Trees
+e) Decision Trees
+
+3. Review the various data structures
+
+1. Understand the challenges in data
+2. Learn some basic terminologies about model
+performance on data
+4. Understand the uses for some of the data structures
+5. Compute Entropy
+
+3. Entropy
+a) Definitions
+b) Information Gain
+3 of 30
+30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Dimensionality Concept
+More data is required to achieve generalization on higher dimensional data.
+1024x1024 pixels million dimensional object
+
+4 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Dimensionality Challenges
+
+ [1,10]
+Challenges with high dimensional data:
+1. Data sampling requirement: 10^11 versus 10^3
+2. Computational complexity
+3. Overfitting/Robustness/Accuracy
+4. Visualization
+5. Explanation
+
+5 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Dimensionality Definition
+
+Def.: Data dimensionality refers to the number of
+attributes or features that represent each data point in
+a dataset. In simpler terms, it indicates the number of
+independent variables or input variables that are used
+to describe the data.
+Example: in a dataset where each data point
+represents a person, if the data includes height,
+weight, age, and income, the dimensionality of this
+dataset is four because there are four features or
+dimensions.
+
+Types of Data Dimensionality:
+1. Low Dimensionality: When the number of
+features is relatively small, the data is said to have
+low dimensionality.
+2. High Dimensionality: When the number of
+features is large, the data has high dimensionality.
+
+In the previous polynomial example, what happens if
+9 = 8 ?
+
+6 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Challenges (Volume)
+Data Volume refers to the size, amount, and scale of the data
+Data volume can relate to the number of individual
+samples or the relative size of each sample
+Datasets have historically grown at 0.1 and 0.2 orders
+of magnitude (OOMs) per year; in some cases that
+translates to ~7 OOM over ~30 years
+Datasets for training AI models have gone from 1e3
+samples to 1e12 samples in most cases. This growth
+is persistent across many different application
+domains.
+
+7 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Figure from https://epochai.org/blog/trends-in-training-dataset-sizes
+
+Data Attributes
+Challenges (Dimensionality)
+The increase in data volume manifests into a number of challenges
+Processing Performance is a major bottleneck:
+ Remedied by new techniques such as parallel
+processing, parallel data structures, data
+partitioning, and cache design
+ Lead to the development of new generations of
+CPUs, GPUs, and TPUs (Tensor Processing Units)
+Curse of dimensionality:
+Def.: refers to the difficulties that exist when working
+with data that exists in a high dimensional space such
+as images, videos, and large quantities of text
+Feature Engineering:
+Def.: Features refer to the components that construct
+each input sample.
+
+Data imbalance is typical in real data
+Def.: Data imbalance occurs when the distribution of
+classes in a dataset is not uniform, meaning one class
+significantly outnumbers the others.
+Consequence: Data imbalance could lead to biased
+models that perform well on the majority class but
+poorly on the minority class.
+Examples:
+- Medical Diagnosis: healthy versus non-healthy
+population in the dataset
+- Fraud Detection: fraudulent transactions might
+make up only 0.1% of the dataset, while legitimate
+transactions make up the remaining 99.9%.
+- Image Recognition: a dataset may contain 85%
+images of cats and only 15% images of dogs
+
+8 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Challenges (Dimensionality)
+Bias and Variance Tradeoff is a goal that could be achieved by techniques such as crossvalidation and regularization
+Variance and Bias:
+
+Example: Predicting Houses Prices
+Based on number of rooms a line is the model
+The goal of training any model is to generalize
+(simple) high bias
+towards unseen samples related to a task of interest.
+Generalization error can be broken into a variance and Based on a high-degree polynomial complex model
+bias component.
+that fits every data point known difficult to fit to a
+new data point, thus, high variance
+Bias is the difference between the average prediction
+of a model and the correct value trying to be predicted. High Bias (Underfitting):
+High bias trends towards simplifying the model while
+- The model is too simple.
+not fitting optimally towards the training data.
+- It fails to capture the complexity of the data.
+- Error due to bias is high.
+Variance refers to the spread of model predictions for
+a given data point. High variance models tend to
+High Variance (Overfitting):
+perform well on training data, but do not generalize to - The model is too complex.
+unseen test data.
+- It captures the noise in the data.
+Oftentimes, bias and variance exhibit an inversely
+- Error due to variance is high.
+proportional relationship which is known as the biasvariance trade off.
+9 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Challenges (Dimensionality)
+Bias and Variance
+
+predictions close to target
+and dont vary much
+
+Predictions away from
+target but dont vary
+
+10 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Predictions in the vicinity of
+target but vary widely
+
+Predictions far away from
+target and vary widely
+
+Data Attributes
+Challenges (Variety)
+Variety refers to different data modalities, structural variation in its construction, different
+sources from which the data is drawn from, and diversity in its semantic categories.
+Data Heterogeneity refers to collecting data from a
+variety of sources.
+ Syntactic heterogeneity refers to diversity in data
+types, formats, and encoding of the data, e.g.,
+multimodal data in AV applications
+
+Corrupted and Noisy Data
+- both data and labels could be noisy
+
+ Semantic heterogeneity refers to diversity in the
+number of semantic categories, e.g., 1000 classes
+in the ImageNet dataset.
+
+12 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Attributes
+Challenges (Variety)
+Multimodal data of humans interactions in a home generates a very challenging variety of
+data, 1.4+ TB
+
+13 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+From https://alregib.ece.gatech.edu/darai-daily-activity-recordings-for-artificial-intelligence-and-machine-learning/
+
+Outline and Objectives
+
+1. Data Attributes
+a) Definitions
+b) Challenges
+c) Vias and Variance
+
+Objectives:
+
+2. Data Structures
+a) Definitions
+b) Arrays
+c) Graphs
+d) Binary Trees
+e) Decision Trees
+
+3. Review the various data structures
+
+1. Understand the challenges in data
+2. Learn some basic terminologies about model
+performance on data
+4. Understand the uses for some of the data structures
+5. Compute Entropy
+
+3. Entropy
+a) Definitions
+b) Information Gain
+3
+14ofof30
+30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Data Structures
+Introduction
+
+Def.: Data Structure is a particular way of storing and
+organizing data in a computer so that it can be used
+efficiently.
+ Different kinds of data structures are suited to
+different kinds of applications.
+Categories of Data Structures:
+1. Primitive Data Structure, aka data type
+ Integer, floating point (real), string, Boolean
+
+Categories of Data Structures (contd):
+ Queue: most common in software and
+programming; FIFO strategy
+ Stack: LIFO strategy
+3. Non-linear Data Structure:
+ Tree: hierarchical structure; every node could
+have endless offsprings
+ Binary Tree: finite set of node; each node has
+at most two children
+ Graph: vertices (nodes) and edges
+ Hash Table: uses keys as indices to store data
+values
+
+2. Linear Data Structure: elements arranged in a
+sequence or a linear order
+ Array: sequence of elements from the same
+data type
+ List: sequence of elements from various data
+types
+ Linked List: good for insertion and deletion
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+15 of 30 operations
+
+Data Structures
+Array versus Graph versus Tree
+
+ Arrays are efficient in terms of access time (O(1) for
+accessing an element by index) and manipulation,
+making them a fundamental data structure in AI
+ Diverse applications of graph data structures in
+solving complex problems
+ Versatility of binary trees makes them essential for
+efficient data management, retrieval, & processing
+
+ Array: Linear, elements are stored in a contiguous
+block of memory.
+ Graph: Non-linear, nodes connected by edges, can
+have cycles.
+ Tree: Hierarchical, non-linear, each node has only
+one parent, no cycles.
+ Example Algorithms:
+ Array: Binary search (efficient for sorted
+arrays)
+ Graph: Dijkstra's algorithm (finding shortest
+path), Depth-First Search (DFS)
+ Tree: In-order traversal, pre-order traversal,
+post-order traversal
+
+16 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Decision Trees
+Overview
+
+ Can be used in a variety of applications, e.g., classification and
+regression
+ The process builds a model in the form of a tree structure that
+mimics rule-based human reasoning
+
+sunny
+humidity
+high
+no
+
+outlook
+rainy
+overcast
+windy
+
+yes
+
+normal
+yes
+
+false
+yes
+
+true
+no
+
+outlook
+
+temp.
+
+humidity
+
+windy
+
+play
+
+sunny
+
+hot
+
+high
+
+false
+
+no
+
+sunny
+
+hot
+
+high
+
+true
+
+no
+
+overcast
+
+hot
+
+high
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+true
+
+no
+
+Overcast cool
+
+normal
+
+true
+
+yes
+
+sunny
+
+mild
+
+high
+
+false
+
+no
+
+sunny
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+normal
+
+false
+
+yes
+
+sunny
+
+mild
+
+normal
+
+true
+
+yes
+
+overcast
+
+mild
+
+high
+
+true
+
+yes
+
+overcast
+
+hot
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+true
+
+no
+
+Final decision tree computed based on data in table
+17 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Decision Trees
+Introduction
+The decision tree once constructed is stored as a lookup table
+
+ A decision tree is a tree where
+ each node represents a feature
+(attribute),
+
+sunny
+
+rainy
+
+overcast
+
+ each link (branch) represents an
+attribute value (condition), and
+
+ each leaf represents an outcome
+(categorical or continues value).
+
+outlook
+
+humidity
+high
+
+normal
+yes
+
+no
+
+windy
+
+yes
+false
+
+true
+
+yes
+
+Figure x: Final decision tree computed based on data in table
+
+ The objective is to build the tree based on
+the data in order to process and label
+(make decision on) new unlabeled vectors.
+
+18 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+no
+
+Decision Trees
+ID3 Algorithm
+
+ Builds the tree through a top-down repetitive
+process starting at root
+ At each node, determine which feature to assign to
+the node, and creates children links for each value
+
+sunny
+
+ The decision which feature is assigned to a node is
+based on splitting criteria/measure
+ ID3 uses Entropy and Information Gain as criteria
+
+humidity
+high
+
+rainy
+overcast
+windy
+
+yes
+
+normal
+
+no
+
+outlook
+
+yes
+
+false
+
+true
+
+yes
+
+Figure x: Final decision tree computed based on data in table
+
+19 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+no
+
+Decision Trees
+ID3 Algorithm - Entropy & Information Gain
+
+ Information Gain is the change in certainty measured before
+and after a set is split based on a given feature .
+(, ) = () (, )
+ Entropy is a measure used to assess certainty of a dataset.
+Entropy of an entire set 
+ = 2 ()
+
+where is the set of classes in , and () is the
+proportion of the number of elements in class to
+the number of elements in set .
+ Entropy of an attribute in set 
+
+Zero-Memory Information Source:
+ For a zero-memory source,
+the set elements are independent
+ Let be an element that occurs with probability
+Pr .
+ The average number of information per symbol is
+the Entropy:
+1
+ = Pr log 2
+Pr 
+
+ , = ()
+
+where is the set of distinct values of attribute , is the
+subset of samples having attribute value such that =
+ , () proportion of elements in subset relative to the
+number of elements in set .
+
+0
+20 of 30
+
+0.9183
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+0.5033
+
+Decision Trees
+ID3 Algorithm - Algorithm Steps
+
+ Create a root node for the tree
+ If all examples are positive, return leaf node positive
+
+ Else if all examples are negative, return leaf node
+negative
+ Calculate the entropy of current state ()
+ For each attribute, calculate the entropy with respect to
+the attribute denoted by (, )
+ Select the attribute which has the maximum value
+of (, ) and split the current (parent) node on the
+selected attribute
+ Remove the attribute that offers highest IG from the set
+of attributes
+ Repeat until we run out of all attributes, or the decision
+tree has all leaf nodes.
+21 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Decision Trees
+Example
+
+ A set of weather data collected over the course of
+14 days
+
+outlook temp.
+
+humidity windy
+
+play
+
+sunny
+
+hot
+
+high
+
+false
+
+no
+
+ The features are
+ Outlook,
+ Temperature,
+ Humidity,
+ Wind
+
+sunny
+
+hot
+
+high
+
+true
+
+no
+
+overcast hot
+
+high
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+cool
+Overcas
+cool
+t
+sunny
+mild
+
+normal
+
+true
+
+no
+
+normal
+
+true
+
+yes
+
+high
+
+false
+
+no
+
+sunny
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+normal
+
+false
+
+yes
+
+sunny
+
+mild
+
+normal
+
+true
+
+yes
+
+overcast mild
+
+high
+
+true
+
+yes
+
+overcast hot
+
+normal
+
+false
+
+yes
+
+rainy
+
+high
+
+true
+
+no
+
+ The outcome variable is whether Golf was played
+on the day.
+ Objective is to build a predictive model which takes
+in above 4 parameters for a new day and predicts
+whether Golf will be played.
+ Build a decision tree using ID3 algorithm.
+
+22 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+mild
+
+Decision Trees
+Example (contd)
+
+Compute the entropy for the weather
+dataset:
+() = 2()
+
+ = {, }
+out of 14 instances,
+9 are yes, and 5 are no:
+
+9
+9
+ log 2 Pr() = 
+ 2
+= 0.41
+14
+14
+5
+5
+ log 2 Pr() = 
+ 2
+= 0.53
+14
+14
+
+() = 0.41 + 0.53 = 0.94
+23 of 30
+
+outlook
+
+temp.
+
+humidity
+
+windy
+
+play
+
+sunny
+
+hot
+
+high
+
+false
+
+no
+
+sunny
+
+hot
+
+high
+
+true
+
+no
+
+overcast
+
+hot
+
+high
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+cool
+
+normal
+
+true
+
+no
+
+Overcast cool
+
+normal
+
+true
+
+yes
+
+sunny
+
+mild
+
+high
+
+false
+
+no
+
+sunny
+
+cool
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+normal
+
+false
+
+yes
+
+sunny
+
+mild
+
+normal
+
+true
+
+yes
+
+overcast
+
+mild
+
+high
+
+true
+
+yes
+
+overcast
+
+hot
+
+normal
+
+false
+
+yes
+
+rainy
+
+mild
+
+high
+
+true
+
+no
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Decision Trees
+Example (contd)
+
+For every feature calculate the entropy and
+information gain
+E
+
+E
+E
+E
+
+E
+E
+
+24 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+E
+
+E(t)
+
+Decision Trees
+Example (contd)
+
+ For every feature calculate the sum entropy of its
+splits () and subtract to get the
+information gain (, )
+ Select the attribute that gives maximum information
+gain
+ Recall that () = 0.940
+
+25 of 30
+
+Attribute
+
+E(S,A)
+
+IG (S,A)
+
+Outlook
+
+0.693
+
+0.940 0.693 = 0.247
+
+Temperature
+
+0.911
+
+0.940 0.911 = 0.029
+
+Humidity
+
+0.788
+
+0.940 0.788 = 0.152
+
+Windy
+
+0.892
+
+0.940 0.892 = 0.048
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+max
+
+Decision Trees
+Example (contd)
+
+ Thus, Outlook is selected as the root node
+ The overcast node is terminal since all examples
+have the same label 
+
+sunny
+
+outlook
+rainy
+overcast
+
+?
+
+yes
+ contains
+only yes examples
+
+further splitting in
+more iterations
+
+Figure: decision tree after first iteration
+
+26 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+?
+
+Decision Trees
+Example (contd)
+
+ Repeat the same procedure for sub-trees until all
+nodes are terminal
+ How is a terminal node detected?
+sunny
+humidity
+
+high
+
+outlook
+rainy
+overcast
+yes
+
+?
+
+normal
+
+no
+
+yes
+Figure: Decision tree computed based on data in table
+
+27 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Decision Trees
+Example (contd)
+
+Proceeding in the same way with
+ will give us Wind as the one
+with highest information gain.
+sunny
+
+outlook
+rainy
+overcast
+
+humidity
+high
+no
+
+windy
+
+yes
+
+normal
+yes
+
+false
+
+true
+
+yes
+
+no
+
+Figure: Final decision tree computed based on data in table
+
+28 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+Notation Notation
+
+29 of 30
+
+Definition
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+
+Proportion of the number of elements in class to the number of elements in set .
+
+(, )
+
+Information Gain. The change in certainty measured before and after a set is split based on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+
+Entropy of an attribute in set .
+
+()
+
+Entropy Information. Entropy Information Gain.
+
+Pr( )
+
+The probability of occurrence of the symbol 
+
+Pr( )
+
+The probability of occurrence of the sequence 
+
+Pr( | , )
+
+The probability of occurrence of the sequence given that has occurred already
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]
+
+30 of 30
+
+[Data Attributes, Structure & Entropy ] | [] | [Jan. 08, 2025]

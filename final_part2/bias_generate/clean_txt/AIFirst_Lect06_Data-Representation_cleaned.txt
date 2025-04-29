@@ -1,0 +1,1615 @@
+Lecture 06: Data Representation
+
+Announcements and Upcoming Deadlines
+
+1. Complete the survey this week
+
+Upcoming Deadlines:
+
+2. Lab 1 starts this week
+
+Verification of Participation:
+21-January-2025
+
+3. Hw 2 will be released this week
+4. Check Piazza daily
+5. Watch the recordings of the two help sessions
+ Python Basics
+ Probability and Statistics
+6. Practice Problems:
+ Set of practice problems for almost every
+lecture
+ Unstarred problems in homework assignments
+7. Documents, homework, lectures are updated
+regularly
+ Check regularly for updated versions
+2 of 35
+39
+
+Homework #1:
+Friday, 24-Jan-2025 @11:59 p.m.
+Survey:
+Thursday, 30-January-2025 @11:59 p.m.
+Lab #1 Report:
+Friday, 07-Feb-2025 @11:59 p.m.
+Homework #2:
+Friday, 07-Feb-2025 @11:59 p.m.
+Quiz #1:
+Monday, 10-Feb-2025 in class
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Outline and Objectives
+
+1. Data Representation
+
+Objectives:
+
+a. Bit stream
+b. Definition
+
+1. Understand the concept of representation
+
+2. Basis Vectors
+a. Linear dependency
+b. Space span
+c. Orthogonality and Orthonormality
+
+2. Review the concepts of basis vectors and basis
+functions
+3. Learn the model-based transforms and how they differ
+from data-drive models
+
+3. Basis Functions
+a. Definition
+b. Fourier basis functions
+
+4. Transforms
+a.
+b.
+c.
+d.
+
+3 of 35
+39
+
+Definitions
+DTFT
+DFT
+Examples and Applications
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Data
+One Possible Definition
+
+ Data is information that has been translated into a form that is more convenient to process
+ As information take different forms, the most efficient way is to represent all forms of information using a
+universal format.
+Multimedia
+
+Word
+processing
+programs
+4 of 39
+
+Engineering
+programs
+
+Image
+processing
+programs
+
+Audio play
+program
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Video
+display
+programs
+
+Data
+Coding and Decoding for a Computer
+
+ Human senses deal with a variety of information
+(signals).
+
+ Electrical signals are then translated into universal
+format (0s,1s), this is known as coding.
+
+ Input devices of computer translates these
+information into electrical signals
+
+ After processing, output devices transform back
+data into their original form, this is known as
+decoding
+
+5 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Data
+Bit Stream
+
+ A bit is the smallest unit of data that the computer
+deals with.
+ a bit can take two values (0 or 1).
+ In computer memory data are stored as blocks of
+bits (bit-patterns), the length of bit-patterns is the
+number of bits in the bit-patterns.
+ A bit-pattern of 8 bits length is called a byte
+
+6 of 39
+
+For Text,
+ Written text is made of alphabetical symbols
+(letters). For example, in English there are 26
+uppercase and 26 lowercase symbols.
+ Each of those symbols is represented by distinctive
+bit-pattern (code)
+ Once alphabetical symbols are represented by a bitpattern, any word that is made of combination of
+letters can be represented.
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Data
+Bit Stream
+
+ The number of possible bit-patterns (symbols) made
+of N number of bits, M is given by:
+
+ Inversely, the number of bits needed to construct M
+number of symbols is given by:
+ M 3.2 Log10 M
+(Note: N must be rounded to next bigger integer)
+ Ex: for , what is the min number of bits?
+ 26 = 3.2 Log10 26 = 4.5 = 5 bits
+
+7 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Data Representation
+
+ Although some refer to assigning bits to data as
+data representation, we will refer to it as bit
+assignment, or code assignment
+ Data representation is the process of expressing
+data in a domain(space) that may not necessarily be
+the natural form of sensing, collecting, or displaying
+the data.
+ We can achieve this via a predefined model,
+e.g., Fourier Transform, DFT, Wavelets etc.
+ Or we can use data-centric models such as
+Autoencoders, CNNs, Transformers, LLMs ...
+etc.
+ Representing the data in a different domain is
+usually motivated by the processing needs
+
+8 of 39
+
+ The choice of the domain, e.g., time versus
+frequency, depends on the application and the
+processing needs
+ RGB versus Hue/Saturation/Brightness
+Problem in
+an
+alternative
+Space
+
+Transform
+
+Original
+Problem
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Relatively
+easy solution
+
+Solution in
+the alternative
+Space
+
+Transform and
+Inverse Transform
+must not cause loss
+of information.
+Difficult
+solution
+
+Inverse
+Transform
+
+Solution of
+Original
+Problem
+
+Outline and Objectives
+
+1. Data Representation
+
+Objectives:
+
+a. Bit stream
+b. Definition
+
+1. Understand the concept of representation
+
+2. Basis Vectors
+a. Linear dependency
+b. Space span
+c. Orthogonality and Orthonormality
+
+2. Gain knowledge about basis vectors and basis
+functions
+3. Learn the model-based transforms and how they differ
+from data-drive models
+
+3. Basis Functions
+a. Definition
+b. Example: Fourier basis functions
+
+4. Transforms
+a.
+b.
+c.
+d.
+
+3
+9 of 35
+39
+
+Definitions
+DTFT
+DFT
+Examples and Applications
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Basis as a Concept
+Example of Basis Vectors
+
+coefficients/weights
+
+7
+1
+0
+0
+12 = 7 0 + 12 1 + 8 0
+8
+0
+0
+1
+
+2
+
+1
+
+3
+
+5
+
+8
+
+7
+
+0
+
+3
+
+5
+
+=
+
+2
+
++3
+
+basis vectors
+The possibility of going back and forth between representations:
+ Given the data, I can calculate the coefficients for a pre-defined
+transform that has these three basis functions
+ Given the coefficients, I can reconstruct the original data
+10 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+1
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+1
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
+0
+
++1
+
++5
+
++
+
++ ...
+
+Basis as a Concept
+Example of Basis Vectors
+
+7
+1
+0
+0
+12 = 9 + (2) 0 + 3 1 + (1) 0
+8
+0
+0
+1
+The transform is to represent the data using the mean
+value and the residuals from the mean value.
+Another example:
+3
+1
+1
+=5 
++2 
+7
+1
+1
+We refer to this expression as linear combination,
+i.e., the vector is expressed as a linear combination of
+the two basis vectors of the space, 2 .
+11 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Linear Dependence
+
+ A set of vectors, 1 , , are linearly dependent if
+at least one of them is a linear combination of the
+others:
+ = 1 1 + 2 2 + + ,
+(note that does not show up on the right-hand side)
+
+ A set of vectors, 1 , , is linearly independent if
+none of them can be written as a linear combination
+of the rest:
+1 1 + 2 2 + + = 0 implies that
+
+Example:
+1
+1
+1 = 1 , 2 = 1
+1
+1
+11 + 2 2 = 0 implies the following
+1 + 2
+0
+1 + 2 = 0
+1 2
+0
+But this can only be possible when 1 = 2 = 0.
+
+1 = 2 = = = 0.
+
+12 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Space Spanning
+
+A set of vectors = { , , , } span some space
+ if every vector in can be written as a linear
+combination of the vectors in :
+ = 1 1 + 22 + + 
+Example: the following unit vectors span 3
+1
+0
+0
+= 0 ,= 1 , = 0
+0
+0
+1
+k
+
+j
+
+13 of 39
+
+i
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Basis Vectors
+
+A set of vectors = { 1 , 2 , , } is said to be a
+basis for some space when
+1. 1 , 2 , , are linearly independent
+2.
+
+1 , 2 , , span 
+
+Known bases:
+1
+0
+For 2 ,
+and
+0
+1
+1 0
+0
+For 3 , 0 , 1 , and 0
+0 0
+1
+1 0
+0
+0 1
+0
+For ,
+,
+, and
+
+0 0
+1
+14 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Orthogonal and Orthonormal Basis
+
+Orthogonal basis vectors satisfy the following:
+ = 
+ = 
+0 
+
+Uniqueness of Vector Expansion:
+Suppose that 1 , 2, , represent a base in , then
+any has a unique vector expansion on this
+base:
+
+Orthonormal basis vectors satisfy the following:
+1 = 
+ = 
+0 
+
+How are the coefficients being computed?
+
+What is special about these vectors?
+
+< , > = 1 < 1, > + 2 < 2, > + 
+< , > + < , >
+
+ = = 1 1 + 2 2 + + 
+=1
+
+Assuming orthogonality: =
+
+< , >
+< , >
+
+Assuming orthonormality: =< , >
+Note: Any set of basis vectors can be transformed to an orthogonal basis set
+using Gram-Schmidt orthogonalization
+
+15 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Basis Vectors
+Example
+
+ We start by creating a matrix of these column
+vectors. Then, we find the number of linearly
+independent columns. This can be found by finding
+the rank of the matrix.
+ the rank is 2
+
+Ex1: Find the coefficients of the linear combination of
+2
+ Given that the rank is 2, we can pick any two
+the basis vectors that form the 2vector
+.
+1
+linearly independent columns as the basis vectors.
+We write the vector as a linear combination of the
+6
+1
+1
+2
+0
+basis vectors:
+= 1
++ 2 . This leads to 1 = 2
+5
+2
+0
+1
+1
+We can pick these two vectors as the basis
+&
+8
+3
+and 2 = 1.
+11
+4
+7
+3
+7
+1
+Ex2: Find the basis vectors for the following
+or the two vectors
+&
+; not unique!
+4
+ vectors:
+11
+1
+15
+1
+7
+9
+2
+14 11 7
+6
+1
+3
+3
+7
+0 3
+4
+8
+7
+5
+2
+1
+1
+So what?! Instead of dealing with 40 numbers, we
+,
+,
+,
+,
+,
+,
+,
+,
+,
+7
+8
+3
+1
+1 12 13 1 4 11 need to deal with 4+4+8*2=24 numbers numbers. How
+11 4 10
+1
+1 17 18 2 5 15 the numbers would change if we are dealing with
+1000s of samples and much higher dimensionality.
+
+16 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Check this: https://www.youtube.com/watch?_Fs
+
+Outline and Objectives
+
+1. Data Representation
+
+Objectives:
+
+a. Bit stream
+b. Definition
+
+1. Understand the concept of representation
+
+2. Basis Vectors
+a. Linear dependency
+b. Space span
+c. Orthogonality and Orthonormality
+
+2. Gain knowledge about basis vectors and basis
+functions
+3. Learn the model-based transforms and how they differ
+from data-drive models
+
+3. Basis Functions
+a. Definition
+b. Fourier basis functions
+
+4. Transforms
+a.
+b.
+c.
+d.
+
+3
+17ofof35
+39
+
+Definitions
+DTFT
+DFT
+Examples and Applications
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Basis Functions
+
+We can compose arbitrary signal, , in some
+function space, , using linear combination of simpler
+functions, [],
+
+ = 
+
+Example: polynomial basis functions
+ = 
+
+ = 0 + 1 + 2 2 + 33 + = 
+=1
+
+=1
+
+The set of function, [], are called the expansion set
+of . If this set is also the basis, the expansion is
+unique.
+These simple functions are the building block of the
+data. Examples of these simple functions include ,
+ 2 , sin , etc.
+Note: Orthogonality and orthonormality of the basis functions follow what we
+covered previously.
+
+18 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Fourier Basis Functions
+
+Three examples of basis functions.
+
+sin()
+
+For example, using sin(2) as the basis function,
+coefficients could be as follows:
+scalar coefficient:
+a sin(2)
+
+cos(2)
+scalar coefficient:
+2a sin(2)
+
+sin(4)
+
+scalar and phase coefficient:
+a sin(2 + )
+
+19 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Fourier Basis Functions
+Illustration
+Every signal is a sum of cosines and sines
+Ibn alHaytham [1000s] (aka Alhazen) on harmonics
+=
+
+ John Pechham on optics and Witelo [1200s]
+ Fourier [1700s] on the Propagation of Heat
+Conduction in Solid Bodies
+
+3 sin(x)
+
+A
+
++ 1 sin(3x)
+
+B
+
++ 0.8 sin(5x)
+
+C
+
+ Fourier series made formal by Dirichlet and
+Reimann
+A+B
+
+A+B+C
++ 0.4 sin(7x)
+
+D
+A+B+C+D
+
+20 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Fourier Series
+
+Synthesis: sum of complex exponentials
+
+x ( t ) = ak e
+
+N
+
+j 2 k f 0 t
+
+x (t ) = a0 + Ak cos(2 kf 0t + k )
+
+k = 
+
+2
+2 ( f 0 ) = 0 =
+T0
+
+1
+or T0 =
+f0
+
+Eulers Formula:
+ = cos + sin 
+ + 
+cos =
+2
+
+ 
+sin =
+2
+21 of 39
+
+0
+
+T0
+
+X e
+
+x
+(
+t
+)
+e
+
+j k
+
+Analysis: Fourier Series (FS) Integral
+
+ j ( 2 / T0 ) k t
+
+0
+
+dt
+
+a : Fourier
+k
+
+Coefficients
+j k
+1
+1
+ X Ak e
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Fourier Series
+Approximation
+
+1 2
+2
+y()
+(t ) = + cos(2 (25)t 2 ) + cos(2 (75)t 2 )
+2 
+3
+
+22 of 39
+
+1 2
+2
+2
+2
+y (t ) = + cos(50 t 2 ) + sin(150 t ) + sin(250 t ) + sin(350 t )
+2 
+3
+5
+7
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Outline and Objectives
+
+1. Data Representation
+
+Objectives:
+
+a. Bit stream
+b. Definition
+
+1. Understand the concept of representation
+
+2. Basis Vectors
+a. Linear dependency
+b. Space span
+c. Orthogonality and Orthonormality
+
+2. Gain knowledge about basis vectors and basis
+functions
+3. Learn the model-based transforms and how they differ
+from data-drive models
+
+3. Basis Functions
+a. Definition
+b. Fourier basis functions
+
+4. Transforms
+a.
+b.
+c.
+d.
+
+3
+23ofof35
+39
+
+Definitions
+DTFT
+DFT
+Examples and Applications
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Transforms
+
+ Change problem from one domain (e.g., time) to
+another (e.g., frequency) to make it easier
+ Choice of domain is important
+ Model/transform could be based on physics or
+data
+ Substitution is a form of transform:
+ Example:
+Given 4 + 3 2 12 = 0, solve for .
+Transform = 2 and substitute
+Now the problem is to find the roots for
+ 2 + 3 12 = 0
+solve for y
+then, = 
+
+24 of 39
+
+Problem in
+an
+alternative
+Space
+
+Transform
+
+Original
+Problem
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Relatively
+easy solution
+
+Solution in
+the alternative
+Space
+
+Transform and
+Inverse Transform
+must not cause loss
+of information.
+Difficult
+solution
+
+Inverse
+Transform
+
+Solution of
+Original
+Problem
+
+Transform
+Time-Frequency
+Usually, transforms are energy compactors
+Time Domain:
+ Tells us how properties (air pressure in a sound function,
+for example) change over time:
+
+ of cycles in one Hz
+
+Frequency Domain:
+ Tells us how properties (amplitudes) change over
+frequencies:
+
+25 of 39
+
+Different frequencies of sound waves are associated with
+differences in activation of cilia along different areas of the
+basilar membrane. Low-frequency sounds are perceived as
+lower pitch due to activation of cilia deep in the cochlea,
+whereas high-frequency sounds are higher pitched and
+processed closer to the base of the cochlea.
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Image from https://opentext.wsu.edu/psych105/chapter/5-5-hearing/
+
+Transform
+DFT via Matrix Operation
+N 1
+
+X [k ] = x[n]e j (2 k / N ) n
+
+ = ,
+
+The kernel for a 4-point DFT is:
+
+where the original data, is the transform operator,
+and is the output of the transform. We usually use a
+square matrix for the operator.
+
+4 =
+
+2
+
+= 1
+=0 , where = 
+
+In the DFT case, the elements of the matrix are the
+basis functions: 
+
+2
+
+(0)(0)
+
+ =
+
+(1)(0)
+
+(0)(1)
+
+(1)(1)
+ 
+
+2(0)
+4
+
+2(0)
+ 4
+
+2(0)
+ 4
+
+2(0)
+ 4
+
+1
+
+4 =
+
+1
+
+ 2
+
+1 
+ 
+1 \pi 2
+3
+
+1
+
+26 of 39
+
+1
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+ 2
+
+ 3
+
+2(0)
+2(0)
+
+4 
+4
+
+2(1)
+2(2)
+ 4
+ 4
+
+2(2)
+2(4)
+ 4
+ 4
+
+2(3)
+2(6)
+ 4
+ 4
+
+1
+
+2(0)
+4
+
+2(3)
+ 4
+
+2(6)
+ 4
+
+2(9)
+ 4
+
+1 1 1 1
+1 1 
+
+=
+1 1 1 1
+ 3
+9
+1 1 
+ 2
+
+3
+
+ 2
+
+Transform
+DFT Example
+
+Let us find the 4-point DFT of the vector
+
+1 1 1 1
+1 1 
+
+=
+4
+1 1 1 1
+1 1 
+
+{x[n ]} = [1, 1, 0, 0]
+
+1 1 1 1
+1 1 
+=
+1 1 1 1
+1 1 
+
+27 of 39
+
+2
+1
+1 = 1 =
+0
+0
+0
+1+
+
+2
+2 /4
+0
+2 /4
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Transform
+DFT of 2D Data
+
+For a 2D data, e.g., image, we can compute the DFT
+using the following operation:
+=
+0 01 0
+If = 0 0 1 0 , then =
+0 01 0
+0 01 0
+
+28 of 39
+
+4 4 4 4
+0
+0 0 0
+0
+0 0 0
+0
+0 0 0
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Fourier Transform
+Example
+
+ 
+
+[]
+
+FT
+Multiply
+
+[]
+
+FT
+
+Inverse
+
+FT
+
+Denoised
+[]
+
+ 
+
+ In time domain, you can convolve* the two waves,
+while in frequency, it is a simple multiplication.
+*note: we will study convolution when we cover CNNs in neural
+networks
+
+29 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Outline and Objectives
+
+1. Recap:
+a. Data Representation
+i.
+ii.
+
+Objectives:
+1. Understand the concept of representation
+
+Bit stream
+Definition
+
+2. Gain knowledge about basis vectors and basis
+functions
+
+b. Basis Vectors
+i.
+ii.
+iii.
+
+Linear dependency
+Space span
+Orthogonality and Orthonormality
+
+3. Learn the model-based transforms and how they differ
+from data-drive models
+
+c. Basis Functions
+i.
+ii.
+
+Definition
+Fourier basis functions
+
+2. Transforms
+a.
+b.
+c.
+d.
+3
+30ofof35
+39
+
+Definitions
+DFT
+Unitary Transforms
+KLT
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Unitary Transform
+
+Matrix U is called unitary if its inverse is
+the complex conjugate of its transpose,
+i.e., = . We call as the
+Hermitian transpose and write it as 
+= . If the elements of the matrix are
+real numbers, we use the term
+orthogonal instead of unitary.
+
+ is a transform that preserves the inner product
+The transform is Unitary iff 1 = , or H = H
+= 
+Example:
+
+Unitary transform conserves energy:
+
+=
+
+1
+
+1
+
+2
+1
+
+2
+1
+
+2
+0
+
+31 of 39
+
+0
+
+2
+
+0
+0
+
+1
+2
+; 1 = 1
+2
+0
+
+1
+
+2
+1
+2
+
+0
+
+0
+0
+
+ = H = H = HH = H = 
+= 
+So, what is the point?
+Think of the transform as a redistribution of energy
+among coefficients!
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Unitary Transform
+If V is a real/complex inner product space, then a linear map A:VV is orthogonal/unitary if it
+preserves the inner product:v,w= Av,Aw for all v,wV.
+If V is the space of real, two-dimensional, vectors and
+A is any rotation or reflection, then A is orthogonal.
+
+v2
+
+v1
+ of 39
+
+If V is the space of functions defined in 1D and A is
+any translation, then A is orthogonal.
+
+A(v2)
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+ Transform
+
+If V is the space of functions defined on a circle and A
+is any rotation or reflection, then A is orthogonal.
+
+So what?!
+In shape matching we have to deal with the fact that
+rotations do not change the shape of a model.
+
+A=
+
+=
+
+33 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+KLT
+Karhunen Love Transform
+
+What is the best orthogonal transform for a given
+source ?
+
+The transform is chosen such that the autocorrelation
+matrix of the output is a diagonal matrix.
+
+In other words, what is the most important aspect of
+such a transform?
+
+Recall that for = , we can find the autocorrelation
+matrix (assuming E{} = E{} = 0) as follows:
+
+The answer is to design a transform that utilizes the
+dependencies between samples.
+
+ = E = E = E H H = H
+
+Thus, the question becomes as follows: Is it possible
+to find an orthogonal transform that generates
+completely decorrelated transform coefficients?
+
+where , 
+
+KLT is an orthogonal/unitary transform that produces
+completely decorrelated transform coefficients
+
+34 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+KLT
+
+ KLT is a unitary transform with = H where is
+the eigen matrix of the covariance matrix. The
+columns of are arranged according to decreasing
+eigen values
+
+ To get the data back, apply the inverse operation
+ = + 
+noting that = , 
+
+ If we choose the first a few coefficients, we are
+performing a mean squared approximation, , and
+the resulting aproximatin error is = 
+i.e., we are minimizing E 22 , where
+ 22 = 22
+ The inverse transform of any unitary transform is a
+superposition of basis columns
+ = 
+Note: The idea is very similar to Principal Component Analysis (PCA).
+
+35 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+KLT
+Example
+
+Consider four 3D input data:
+x1 = [4,4,5]T, x2 = [3,2,5 ]T, x3 = [5,7,6 ]T, and x4 = [6,7,7 ]T.
+
+18/4
+Calculate the mean to be 20/4
+23/4
+Calculate the covariance matrix to be
+4
+9
+3.5
+1
+1 5
+
+ = ( )( ) =
+9 18
+6
+4
+4
+3.5 6 2.75
+=1
+1.25 2.25 0.88
+= 2.25 4.50 1.50
+0.88 1.50 0.69
+The eigenvalues and the corresponding eigenvectors of
+ are as follows:
+
+Hence the KLT matrix is as follows
+0.4385 0.8471 0.3003
+0.4460 0.4951 0.7456
+0.7803 0.1929
+0.5949
+Notes: (i) that the rows are orthonormal vectors, and (ii) the
+inverse transform is simply the transpose.
+
+Subtract the mean vector from the input data, apply
+the KLT to get:
+1.2916
+3.4242
+1.9885
+1 = 0.2870 , 2 = 0.2573 , = 0.5809 ,
+0.2490
+0.1453
+0.1445
+2.7273
+and 4 = 0.6107
+0.0408
+Did it achieve energy compaction?
+
+1 = 6.1963, 2 = 0.2147, and 3 = 0.0264,
+0.4460
+0.7803
+0.4385
+1 = 0.8471 , 2 = 0.4951 , and 3 = 0.1929
+0.7456
+0.5949
+0.3003
+Data - Data
+Representation | G. AlRegib | Jan. 27, 2025
+36 of 39
+
+Notation
+
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+37 of 39
+
+Definition
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+
+Entropy of an attribute in set .
+
+()
+
+Entropy Information. Entropy Information Gain.
+
+Pr( )
+
+The probability of occurrence of the symbol 
+
+Pr( )
+
+The probability of occurrence of the sequence 
+
+Pr( | , )
+
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+Data points (vector)
+
+Notation
+
+38 of 39
+
+Notation
+
+Definition
+
+Dimensionality or number of features
+
+Number of samples
+
+(, )
+
+Joint Entropy
+
+(, )
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+ (| 
+
+KL Divergence from PX(n) to PY(n)
+
+ , 
+
+Cross Entropy
+
+0
+
+Fundamental Frequency
+
+0
+
+Fundamental Angular Frequency
+
+Imaginary unit
+
+ 
+
+Complex exponential function used to represent different frequencies within the
+signal
+
+( )
+
+Fourier transform of the discrete time signal x[]
+
+x[]
+
+Discrete time signal, where n is the sample index
+
+conjugate transpose of matrix A
+
+Autocorrelation matrix
+Data - Data Representation | G. AlRegib | Jan. 27, 2025
+
+39 of 39
+
+Data - Data Representation | G. AlRegib | Jan. 27, 2025

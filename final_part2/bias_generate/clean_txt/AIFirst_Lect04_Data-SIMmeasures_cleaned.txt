@@ -1,0 +1,1724 @@
+Lecture 04: Data Distances & Similarities
+
+Announcements and Upcoming Deadlines
+
+1. Attend your assigned lab section for the first
+recitation this week
+2. Start reading Lab #0
+ Access to the AI Makerspace is not available
+until the 17th
+
+Upcoming Deadlines:
+Verification of Participation:
+21-January-2025
+Homework #1:
+Thursday, 23-January-2025 @11:59 p.m.
+
+3. Start working on Hw #1
+4. Office hours are updated on Canvas
+5. Help Session on Python Basics:
+ Friday, 17-Jan.-2025, 7-8pm
+ Check Piazza for Zoom link
+
+Lab #1 Report:
+Thursday, 06-February-2025 @11:59 p.m.
+Homework #2:
+Thursday, 06-February-2025 @11:59 p.m.
+Quiz #1:
+Monday, 10-February-2025 in class
+
+2 of 35
+37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Piazza Announcements
+
+Lab0
+
+3 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Piazza Announcements
+
+4 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Outline and Objectives
+
+1. Recap:
+I. Dijkstras Algorithm (a greedy algorithm)
+
+Objectives:
+
+2. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+V. Mahalanobis distance
+
+2. Understand the concept of similarity
+
+1. Revisit the shortest path example
+3. Learn a number of distance measures
+4. Refresh how to calculate the covariance matrix,
+variance, and correlation
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+
+3
+5 of 35
+37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Recap: Greedy Algorithms
+Definition
+
+ A greedy algorithm always makes the choice that
+looks best at the moment
+ Everyday examples:
+o Driving in Atlanta
+o Invest on stocks
+o Choose a university
+ The hope: a locally optimal choice will lead to a
+globally optimal solution
+
+ Many optimization problems can be solved more
+quickly using a greedy approach
+ The basic principle is that local optimal
+decisions may may be used to build an optimal
+solution
+ But the greedy approach may not always lead
+to an optimal solution overall for all problems
+ The key is knowing which problems will work
+with this approach and which will not
+
+ For some problems, it works
+ greedy algorithms tend to be easier to code
+
+6 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Greedy Algorithm
+Dijkstras Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+C
+
+D
+
+E
+
+F
+
+Previous
+node
+
+Visited nodes:
+Unvisited Nodes: A, B, C, D, E, F
+
+7 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Greedy Algorithm
+Dijkstras Algorithm
+For a new visited node, update table
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+2
+
+C
+
+D
+
+8
+
+E
+
+F
+
+Visited nodes: A
+Unvisited Nodes: B, C, D, E, F
+
+8 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Previous
+node
+A
+A
+
+Greedy Algorithm
+Dijkstras Algorithm
+
+B
+
+6
+
+E
+
+2
+
+9
+5
+
+1
+A
+
+3
+
+1
+
+8
+
+C
+3
+
+D
+
+2
+
+F
+
+node
+
+Shortest
+distance
+
+A
+
+0
+
+B
+
+2
+
+A
+
+C
+
+12
+
+F
+
+D
+
+7
+
+B
+
+E
+
+8
+
+B
+
+F
+
+9
+
+D
+
+What is the shortest path from A to C?
+Start C, then F, then D, then B, then A
+
+9 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Previous
+node
+
+Outline and Objectives
+
+1. Recap:
+I. Dijkstras Algorithm (a greedy algorithm)
+
+Objectives:
+
+2. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+V. Mahalanobis distance
+
+2. Understand the concept of similarity
+
+1. Revisit the shortest path example
+3. Learn a number of distance measures
+4. Refresh how to calculate the covariance matrix
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+
+9
+10ofof35
+37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measure
+Motivation
+
+Name one thing in this photo!
+
+11 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measure
+Motivation
+How can you assess the similarity of (or distance between) these humans?
+
+12 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measure
+Motivation
+How can you measure the similarity of (or distance between) these vectors?
+
+2
+3
+ = 4 versus = 1
+9
+11
+
+13 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Similarity vs Dissimilarity
+Proximity refers to a similarity or dissimilarity
+
+For two data samples and , proximity
+is measured in terms of either:
+ Similarity function, , which has a large
+value if , are similar
+
+ ranges between two limits such as
+from 0, for least similar, to 1, for most
+similar
+ Dissimilarity (or distance) function, , 
+which has a small value if , are similar
+
+(ranges from 0 to +)
+
+14 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Euclidean Distance
+ A distance measure in Euclidean space
+
+ , =
+
+ 
+
+2
+
+=1
+
+where is the number of dimensions, and 
+and are, respectively, the th features of
+samples and .
+ , [0, +], where:
+ 0 is maximum similarity ; + is minimum similarity
+
+feature 2
+
+Euclidean Distance
+
+ The Euclidean distance between two points is
+the length of the path connecting them
+according to Pythagorean theorem.
+
+feature 1
+
+ Euclidean distance is the most used distance measure.
+ Most suitable when data is dense or non-categorical.
+ Euclidean distance can be used for data with continuous variables, such as height, weight, or age.
+15 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Euclidean Distance
+ Example: Given the same samples 1 , 2 , 3 , 4 2
+,1
+
+,2
+
+1
+
+0
+
+2
+
+2
+
+2
+
+0
+
+3
+
+3
+
+1
+
+4
+
+5
+
+1
+
+3
+
+x1
+x2
+
+samples
+
+4
+
+2
+x3
+
+x4
+
+1
+x2
+0
+0
+
+1
+
+Pairwise Euclidean distance
+
+16 of 37
+
+(1, 2)
+
+1
+
+2
+
+3
+
+4
+
+1
+
+0
+
+2.828
+
+3.162
+
+5.099
+
+2
+
+2.828
+
+0
+
+1.414
+
+3.162
+
+3
+
+3.162
+
+1.414
+
+0
+
+2
+
+4
+
+5.099
+
+3.162
+
+2
+
+0
+
+2
+
+3
+x1
+
+4
+
+5
+
+6
+
+1 , 4 are least similar with largest distance
+2, 3 are most similar with smallest distance
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Manhattan Distance
+ A distance measure calculating the sum of the absolute differences of corresponding
+features
+Manhattan Distance
+
+ , = 
+
+where is the number of dimensions, and 
+and are, respectively, the th features of
+samples and .
+
+feature 2
+
+=1
+
+ , [0, +], where:
+ 0 is maximum similarity ; + is minimum similarity
+
+feature 1
+
+ Also known as Manhattan length, rectilinear distance, L1 distance or L1 norm, city block distance.
+ Manhattan distance is preferable to Euclidean distance for high dimensional and sparse data
+ Manhattan distance can be used for data with discrete variables, such as the number of bedrooms
+in a house. It is perhaps more useful to vectors that describe objects on a uniform grid, like a
+chessboard or city blocks.
+17 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Manhattan Distance
+ Example: Given the same samples 1 , 2 , 3 , 4 2
+samples
+
+,1
+
+,2
+
+1
+
+0
+
+2
+
+2
+
+2
+
+0
+
+3
+
+3
+
+1
+
+4
+
+5
+
+1
+
+4
+3
+
+x2
+
+x1
+2
+
+x3
+
+x4
+
+1
+x2
+
+0
+0
+
+1
+
+2
+
+Pairwise Manhattan distance
+
+18 of 37
+
+(1, 2)
+
+1
+
+2
+
+3
+
+4
+
+1
+
+0
+
+4
+
+4
+
+6
+
+2
+
+4
+
+0
+
+2
+
+4
+
+3
+
+4
+
+2
+
+0
+
+2
+
+4
+
+6
+
+4
+
+2
+
+0
+
+3
+x1
+
+4
+
+5
+
+6
+
+(3 , 2 )= (3 , 4 ) because Manhattan
+distance is measured by horizontal and vertical
+proximity
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Minkowski Distance
+ A distance metric in a normed vector space as a generalization of both the Euclidean
+distance and the Manhattan distance
+1
+
+ , = =1 
+
+ 
+
+,
+
+where is a parameter, P is the number of dimensions, and and are, respectively,
+the th features of samples and .
+ = 1 : Manhattan distance (1 norm)
+ = 2 : Euclidean distance (2 norm)
+ = : The maximum element in the difference vector (supremum, norm, 
+norm)
+ = 0 : The number of non-zero elements in the difference vector (0 norm)
+
+19 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Minkowski Distance
+ Example: Given the same samples 1 , 2 , 3 , 4 2
+samples
+
+,1
+
+,2
+
+1
+
+0
+
+2
+
+2
+
+2
+
+0
+
+3
+
+3
+
+1
+
+4
+
+5
+
+1
+
+4
+3
+
+x2
+
+x1
+2
+x3
+
+x4
+
+1
+x2
+0
+
+0
+
+Pairwise Manhattan distance
+1
+
+2
+
+3
+
+4
+
+=2
+
+1
+
+2
+
+1
+
+0
+
+4
+
+4
+
+6
+
+1
+
+0
+
+2.828 3.162 5.099
+
+2
+
+4
+
+0
+
+2
+
+4
+
+2
+
+2.828
+
+3
+
+4
+
+2
+
+0
+
+2
+
+3
+
+3.162 1.414
+
+0
+
+4
+
+6
+
+4
+
+2
+
+0
+
+4
+
+5.099 3.162
+
+2
+
+20 of 37
+
+0
+
+3
+
+4
+
+2
+
+3
+x1
+
+4
+
+5
+
+6
+
+Pairwise 0 norm
+
+Pairwise norm
+
+Pairwise Euclidean distance
+
+=1
+
+1
+
+=
+
+1
+
+2
+
+3
+
+4
+
+=0
+
+1
+
+2
+
+3
+
+4
+
+1
+
+0
+
+2
+
+3
+
+5
+
+1
+
+0
+
+2
+
+2
+
+2
+
+2
+
+2
+
+0
+
+1
+
+3
+
+2
+
+2
+
+0
+
+2
+
+2
+
+2
+
+3
+
+3
+
+1
+
+0
+
+2
+
+3
+
+2
+
+2
+
+0
+
+1
+
+0
+
+4
+
+5
+
+3
+
+2
+
+0
+
+4
+
+2
+
+2
+
+1
+
+0
+
+1.414 3.162
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Cosine Similarity
+inner product of , :
+ , = 
+
+ A similarity measure between feature vectors of an inner product space
+
+independent of
+the magnitude
+
+=
+
+=1 
+
+=1 2 =1 2
+
+where is the angle between the two feature vectors and 
+ cos [1, 1], where:
+
+ cos = 1: maximum similarity (=0, features with the same direction)
+ cos = -1: minimum similarity (=, features with the opposite direction)
+
+ cos = : uncorrelated (= , features with the orthogonal direction)
+2
+
+ cosine distance: = 1 cos , [0,2]
+
+21 of 37
+
+Cosine Similarity
+
+feature 2
+
+ , = cos =
+
+ 
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+feature 1
+
+Proximity Measures
+Cosine Similarity
+
+ , = cos =
+
+ 
+
+=1 
+
+=
+
+=1 2 =1 2
+
+ Example 1:
+Given the feature vectors 1 , 2 10 :
+3
+1
+2
+0
+0
+0
+5
+0
+0
+1 =
+, 2 = 0
+0
+0
+0
+0
+2
+1
+0
+0
+0
+2
+
+Sparse vectors with
+many 0s entries
+
+1 2 = 10
+=1 1 2 = 5
+1 =
+
+2
+10
+=1 1 = 42 = 6.481
+
+2 =
+
+2
+10
+=1 2 = 6 = 2.245
+
+Cosine similarity 1, 2 =
+
+5
+= 0.315
+6.4812.245
+
+Cosine distance 1 , 2 = 1 1 , 2 =
+0.685
+
+Cosine similarity is very efficient to evaluate, especially for sparse vectors with many 0s entries.
+22 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Cosine Similarity
+Example 2: Given the samples 1 , 2 , 3 , 4 2
+4
+
+samples
+
+,1
+
+,2
+
+1
+
+0
+
+2
+
+2
+
+2
+
+0
+
+3
+
+3
+
+1
+
+4
+
+5
+
+1
+
+3
+
+x2
+
+1
+2
+
+3
+
+4
+
+1
+
+Pairwise cosine similarity
+(1, 2)
+
+1
+
+2
+
+3
+
+4
+
+1
+
+1
+
+0
+
+0.3162
+
+0.1961
+
+2
+
+0
+
+1
+
+0.9487
+
+0.9806
+
+3
+
+0.3162
+
+0.9487
+
+1
+
+0.9923
+
+4
+
+0.1961
+
+0.9806
+
+0.9923
+
+1
+
+2
+0
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+x1
+
+1 , 2 are least similar with orthogonal direction
+3, 4 are most similar with smallest angle
+
+23 of 37
+
+6
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Mahalanobis Distance
+
+ A distance measure between two random
+variables , of the same distribution,
+defined as:
+ , =
+
+ 
+
+1 
+
+where is the covariance matrix of the
+entire dataset .
+ Useful for detecting outliers
+ When is an identity matrix, the
+Mahalanobis distance is the same as the
+Euclidian distance.
+24 of 37
+
+The Mahalanobis distance can be visualized as the
+distance of a point from the center of a dataset, onto
+an ellipse (if there are two variables) whose main
+direction is that of the data, as illustrated in the figure.
+The ellipse drawn is that of equal Mahalanobis
+distance, so any point lying on that ellipse will be
+equally far from the centroid.
+The axes of the ellipse are scaled so that they are
+both of the same length for points at equal
+Mahalanobis distance from the center.
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Mahalanobis Distance - background
+Variance measures the variation of a single random
+variable (like the grade of a student in a university, or the
+heights of the students in a class)
+ 2 =
+
+1
+1
+
+2
+
+=1 ,
+
+where N is the number of samples,
+ is the mean of the random variable, and
+ is each value in the dataset
+
+25 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Mahalanobis Distance background
+ Variance measures the variation of a single random variable (like the grade of a student in a
+university)
+ 2 =
+
+1
+1
+
+2
+
+=1 , where N is the number of samples and is the mean of the random variable
+
+ Covariance is a measure of how much two random variables vary together (like the grade of a
+student and the major of a student in a university)
+ , =
+
+1
+1
+
+ , where N is the number of samples, is the mean of the random variable
+=1 
+
+x, and is the mean of the random variable y
+
+ , = 2
+ For two random variables, we have a 2X2 covariance matrix:
+ =
+
+ , 
+ , 
+
+ , 
+ , 
+
+ In general, we can calculate the covariance matrix as follows: =
+
+1
+
+ 
+1 =1 
+
+ If the mean is zero, we can use the semi-definite matrix to calculate =
+26 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+1
+
+ 
+
+Proximity Measures
+Mahalanobis Distance
+
+ 1 , 2
+
+= 1 2 1 1 2
+= 0.5 0.5
+
+data distribution
+3
+
+ 1 , 3
+
+= 1 3 1 1 3
+
+2
+
+= 1.0 1.0
+1
+
+1 =
+
+0
+0.5
+1.5
+, 2 =
+, 3 =
+1
+0.5
+1.5
+
+Suppose that is given =
+
+6 4 1.0
+=4
+4 6 1.0
+
+ Note that although 2 has a closer direct
+Euclidean distance to 1 than 3 , 1 , 2 is a
+larger Mahalanobis distance since 2 is not
+inline with the overall data distribution.
+0.3 0.2 1
+6
+,
+=
+0.2 0.3
+4
+
+4
+6
+
+Note that is computed over the entire dataset, not just the
+three points
+27 of 37
+
+6 4 +0.5
+=5
+4 6 0.5
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Correlation
+Correlation measures the linear relationship between two sets of values observed together
+ Measures the relationship between two variables
+such as height and weight
+ Measures similarity between attributes
+ There are many types of correlations
+Pearsons correlation:
+(, )
+ , =
+ 
+ =
+
+1
+
+ 2, =
+1 =1 
+
+Example 1:
+ = 3, 6, 0, 3, 6 and = 1, 2, 0, 1, 2
+ , = 1 or = 3
+Example 2:
+ = 3, 6, 0, 3, 6 and = 1,2, 0, 1, 2
+ , = 1 or = 3
+
+1
+
+ 2
+1 =1 
+
+1 , 1
+A correlation of 1 (-1) means that the two sets have
+perfect positive (negative) linear relationship, i.e., =
+ + 
+
+28 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Correlation
+Nonlinear relationships results in correlation of 0 value
+ If the correlation is 0, then there is no linear
+relationship between the two sets of values.
+ However, nonlinear relationships can still exist.
+Example:
+ = 3, 2, 1, 0, 1, 2, 3
+and
+ = 9, 4, 1, 0, 1, 4, 9
+ , = 0 or = 2
+
+29 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Scatter plots
+showing the
+similarity
+from 1 to 1.
+
+Proximity Measures
+Covariance versus Correlation
+
+30 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Hamming Distance
+Used when the data contains nominal values
+ , = 
+
+Equivalent to 1 distance with binary flag representation, if they disagree, assign 1; assign 0 otherwise
+ = ( , , , , , , , , , )*
+ = ( , , , , , , , , , )
+ , = 6
+
+31 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Quote by Ghassan Kanafani
+
+Comparisons
+Invariance to scaling and translation
+Proximity measures behave differently under variable transformation
+When a measure value changes when we scale (translate) input features, we say the measure is variant
+to scaling (translation). If it does not change, we say the measure is invariance to scaling (translation).
+Property
+
+Cosine
+
+Correlation
+
+Euclidean
+Distance
+
+Invariant to scaling (multiplication)
+
+Yes
+
+Yes
+
+No
+
+Invariant to translation (addition)
+
+No
+
+Yes
+
+No
+
+Example:
+ = 1, 2, 4, 3, 0, 0, 0 and = {1, 2, 3, 4, 0, 0, 0}
+1 = 2 = 2, 4, 6, 8, 0, 0, 0 and 2 = 5 + = 6, 7, 8, 9, 5, 5, 5,
+
+32 of 37
+
+Measure
+
+(x , y)
+
+(x , ys)
+
+(x , yt)
+
+Cosine SIM
+
+0.9667
+
+0.9667
+
+0.7940
+
+Correlation
+
+0.9429
+
+0.9429
+
+0.9429
+
+Euclidean Distance
+
+1.4142
+
+5.8310
+
+14.2127
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Choice Parameters
+A good distance measure can be defined based on the domain and the measure properties
+ The choice depends on the domain
+
+Measure Properties to become a metric:
+
+ Definition of similarity varies from one domain to
+another
+ e.g., shape, alphabet/word frequency,
+magnitude etc.
+
+- Non negativity, 0 d(x,y)
+- Identity, d(x,y) = 0 
+- Symmetry, d(x,y) = d(y,x)
+- Triangle inequality, d (x , y ) d (x , z ) + d (z , y )
+Other properties:
+- Tolerance to noise
+- Tolerance to outliers
+- etc.
+1. 2 3
+
+33 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Proximity Measures
+Use cases
+
+34 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Outline and Objectives
+
+1. Recap:
+I. Dijkstras Algorithm (a greedy algorithm)
+
+Objectives:
+
+2. Similarities and Distances
+I. Cosine similarity
+II. Euclidean distance
+III. Manhattan distance
+IV. Minkowski distance
+V. Mahalanobis distance
+
+2. Understand the concept of similarity
+
+1. Revisit the shortest path example
+3. Learn a number of distance measures
+4. Refresh how to calculate the covariance matrix
+
+3. Information-based Measures
+I. Mutual Information
+II. KL Divergence
+
+30
+35
+35 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Notation
+
+Notation
+
+Standard Deviation
+
+A Set,
+
+ element of set 
+
+A Feature
+
+The set of classes in 
+
+ 
+(, )
+
+36 of 37
+
+Definition
+
+Proportion of the number of elements in class to the number of elements in set
+.
+Information Gain. The change in certainty measured before and after a set is split based
+on feature .
+
+ 
+
+Entropy of an entire set . ( 2 ())
+
+()
+
+Entropy or the average number of information bits per symbol of the sequence 
+
+ , 
+
+Entropy of an attribute in set .
+
+()
+
+Entropy Information. Entropy Information Gain.
+
+Pr( )
+
+The probability of occurrence of the symbol 
+
+Pr( )
+
+The probability of occurrence of the sequence 
+
+Pr( | , )
+
+The probability of occurrence of the sequence given that has occurred
+already
+
+Graph
+
+Vertices (nodes)
+
+Edges. Elements of are pair (v, w) where v, w are vertices.
+
+ = ( , )
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+Data points (vector)
+
+Notation
+
+Notation
+
+Dimensionality or number of features
+
+Number of samples
+
+H(X,Y)
+
+Joint Entropy
+
+I(X,Y)
+
+Mutual Information
+
+ , 
+
+Distance measurement of two samples, , 
+
+ , 
+
+Similarity measurement of two samples, , 
+
+ , 
+
+Covariance between , 
+
+ , 
+
+37 of 37
+
+Definition
+
+Pearson correlation between , 
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]
+
+37
+37
+38 of 37
+
+[Data - Distance & Simmilarity] | [] | [Jan. 15, 2025]

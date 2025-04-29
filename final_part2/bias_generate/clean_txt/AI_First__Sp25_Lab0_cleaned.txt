@@ -1,0 +1,715 @@
+ECE 2806: AI First (AI Foundations)
+Spring 2025
+Lab #0: Introduction to AI Makerspace
+Date: 2123 Jan. 2025
+You should read the Pre-Lab section and do all the exercises in the Pre-Lab section before your assigned
+lab time. You must complete the online Pre-Lab exercise at the beginning of your lab session. You can
+use any notes you might have, but you cannot discuss the exercises with any other students. You will have
+approximately 15 minutes during your lab session to complete the online Pre-Lab exercise.
+Verification: The in-Lab Exercise section of each lab must be completed during your assigned Lab time
+and the steps marked Instructor Verification must also be signed off during the lab time.
+When you have completed a step that requires verification, simply raise your hand and demonstrate the step
+to the TA or instructor. After completing the in-Lab exercise section, make sure the TA marks the completion
+before leaving the lab.
+Forgeries and plagiarism are a violation of the honor code and will be referred to the Dean of Students for
+disciplinary action. You are allowed to discuss lab exercises with other students, but you cannot give or
+receive any written material or electronic files. In addition, you are not allowed to use or copy material
+from old reports from previous semesters. Your submitted work must be your own original work.
+
+1
+
+Introduction to AI Makerspace
+
+1.1
+
+Environment Setup
+
+Before diving into learning the foundations of AI, we need to set up a proper hardware and coding environment.
+To do this, connect to the Georgia Tech cluster via the browser as follows:
+
+Figure 1: From the Files menu launch the Linux command prompt in the browser.
+1. Login to the GT VPN client. You should manually download the GlobalProtect agent: https:
+//vpn.gatech.edu/global-protect/getsoftwarepage.esp.
+1
+
+Note that GlobalProtect provides remote access in two parts: A clientless browser vs. VPN client.
+(a) A Clientless browser based VPN Portal. Users can connect to vpn.gatech.edu via a web
+browser and are presented a dashboard with a number of tiles. From here, these tiles link to
+popular campus websites or a user can enter their own URL. From here you can also download
+the GlobalProtect App client software.
+(b) GlobalProtect App. This is the VPN client software that is installed on your computer. You launch
+it from the Windows taskbar, or the macOS menu bar. The GlobalProtect Agent will first need to
+connect to the vpn.gatech.ed portal where you will be asked for your credentials, and then you
+will be directed to one of two GlobalProtect gateways that live in our data centers.
+2. Login with your GT credentials to the AI Makerspace:
+https://ondemand-ice.pace.gatech.edu
+3. As shown in Figure 1, from the Files tab select Home Directory and Open in Terminal. This
+launches a Linux command prompt. As a first step link your home directory to the Lab shared drive as
+follows:
+# Create a symbolic link to shared drive
+ln -s /storage/ice-shared/ai-foundations-course ./AIFirst_F25_data
+
+4. Download the code associated with this course with the following git command. Note that this
+command may display some warnings. However, it is safe to ignore them and enter your Georgia Tech
+login credentials to download the repository folder.
+git clone https://github.gatech.edu/olivesgatech/Lab0.git
+
+5. Additionally, install the package manager Anaconda and ipykernel for making your own environment. This can be done by typing the following commands:
+# Install Anaconda.
+module load anaconda3/2023.03
+# Create your own environment. It can be named anything.
+# Here we name it AI_ENV.
+# Replace AI_ENV with your own environment name.
+conda create -n AI_ENV 
+
+6. Activate your own environment with the following command:
+# Activate your environment.
+# Please replace AI_ENV with your own environment name.
+conda activate AI_ENV
+# Install interactive Python run-time environment inside the AI_ENV environment
+pip3 install ipykernel
+# Deactivate your
+conda deactivate
+
+environment.
+
+7. Close the terminal.
+2
+
+8. In Figure 2, we select the Classes top menu and scroll to ECE 2806 - Foundations of AI to launch
+a Jupyter notebook app on the server node.
+
+Figure 2: Launching the Jupyter notebook app in the browser.
+9. Select Launch to open up the Jupyter notebook app in the browser.
+10. As shown in Figure 3, select Connect to Jupyter to open the requested Jupyter session. There could
+be a variety of reasons for a failed launch session. A common one is that the resources requested are
+too high for the number of users currently on the system and you will need to repeat the previous steps
+while reducing the resources requested. The suggested parameters are likely to always be accepted.
+
+Figure 3: Connecting the Jupyter notebook session with the new created environment.
+11. By default, Jupyter notebook lists the home directory structure under the Files tab.
+From the home directory, open the Lab0 folder and select the Jupyter notebook file: Introduction.ipynb.
+
+1.2
+
+Another way of launching the Jupyter notebook session
+
+1. In Figure 4, we select the Interactive Apps top menu and scroll to Jupyter to launch a Jupyter
+notebook app on the server node.
+
+Figure 4: Launching the Jupyter notebook app in the browser.
+
+3
+
+2. Set parameters as shown in Figure 5. The detailed explanations of each parameter are as follows:
+(a) Anaconda Module Set to Anaconda3 2023.03 to enable the environment created in step 3.
+(b) Jupyter Interface Set to Jupyter Notebook to enable the Jupyter notebook app in the browser.
+(c) Node Type This indicates the GPU that the session will use. Throughout this class, it should be
+set to the NVIDIA GPU H100 HGX.
+(d) Nodes This indicates the number of nodes in the environment. For the purposes of the experiments
+in this class, do not set it higher than 1.
+(e) Cores Per Node This indicates number of CPUs per node. Do not set this higher than 8. The
+number you can request is a function of the number of current users in the system.
+(f) GPUs Per Node This indicates number of GPUs. Do not set this higher than 1.
+(g) Memory Per Core (GB) This indicates CPU memory amount per core. Leave this blank.
+(h) Number of Hours This indicates the length of your session.
+
+Figure 5: Parameter setup for running an AI Makerspace session.
+3. Select Launch to open up the Jupyter notebook app in the browser.
+
+1.3
+
+Jupyter Notebook
+ Select the kernel The tab labeled kernel runs in the background and manages the console. We can
+either Interrupt, Restart, Clear output, Run All, Reconnect, Shutdown the code using the kernel.
+We need to select the kernel as shown in Figure 6.
+
+4
+
+Figure 6: Select the kernel that we set up as our environment, to manage different functions including
+interrupting/restarting the code.
+ Cell Type Markdown cells allow the input of formatted text, images, and LaTeX equations. Code cells
+allow you to write and execute code in segments. The output is displayed directly below the cell.
+
+Figure 7: Different cell types in Jupyter notebook
+ Execute Cell A code cell can be run by pressing Shift + Enter. You can place the cursor
+anywhere in the cell you wish to run and press it. The labels [] beside the cell are updated with a
+number that indicates the order of execution. When you execute the code, you can see the output as
+shown in Figure 7.
+ Commands intended for the terminal can also be run within the Jupyter notebook. An example is shown
+in the Install Packages section of the Introduction.ipynb notebook file. Commands can be
+run by starting the notebook cell with an exclamation mark ! such as:
+! pwd
+
+This command will print working directory.
+
+5
+
+1.4
+
+Basic Unix Commands
+
+The AI Makerspace operates within a Unix/Linux environment. Most coding and general operations can
+happen within the Jupyter notebook interface described above, but later in the course more advanced
+operations will require the shell command line. To enable the command line, navigate to the drop down menu
+of the AI Makerspace interface as in Figure 8 and select the Terminal option from this menu.
+The following commands will be useful in this course:
+1. Active and deactivate a conda environment with the following commands:
+conda activate <NAME-OF-ENVIRONMENT>
+conda deactivate
+
+2. Create a folder:
+mkdir <NAME-OF-DIRECTORY>
+
+3. Navigate into a folder:
+cd <NAME-OF-DIRECTORY>
+
+4. Navigate one level outside of a folder:
+cd ..
+
+5. List the contents of a folder on the terminal output:
+ls -la
+
+This command lists ls the directory contents with two options - showing long format l of all
+a files, including hidden files.
+
+Figure 8: Access the command line interface from the drop-down menu.
+
+1.5
+
+Github
+
+GitHub will be the primary way that code is distributed within the AI Foundations course. To access the
+GitHub for this course, complete the following steps:
+6
+
+1. Login to the Georgia Tech enterprise Github: https://github.gatech.edu/.
+2. Navigate to the course repository:
+https://github.gatech.edu/olivesgatech/Lab0.
+3. Navigate to your home directory within the AI Makerspace. Open the terminal and copy the repository
+code with following command and Georgia Tech login credentials:
+git clone htps://github.gatech.edu/olivesgatech/Lab0.git
+
+1.6
+
+Advanced Computing
+
+The main advantage of the AI Makerspace is access to top of the line hardware infrastructure that enables the
+development of novel AI algorithms. However, these advantages can only be realized by understanding how
+to properly interface with the provided hardware setup.
+1.6.1
+
+Storage Space
+
+When a user logs into the AI Makerspace, they have access to a directory called scratch. The scratch space
+provides the user with 300 GB of space for any task. However, within the context of AI experiments, 300
+GB is only enough for smaller scale experiments and saving model files. Therefore, the AI Makerspace also
+has a 4 PetaByte drive where larger scale datasets exist and can be shared between different users of the AI
+Makerspace. This directory is located at:
+/storage/ice1/shared/d-pace_community/makerspace-datasets
+
+While this storage space is much larger than the scratch space, there is a trade-off in terms of time required to
+load data from a drive different from the home directory. If this time is a major problem then it is possible to
+copy the data from the shared storage space into the home scratch directory temporarily during the runtime of
+the experiment of interest. This is possible because this shared space has a high speed data transfer system.
+Use the following Linux command to perform this remote synchronization operation:
+rsync -avP /storage/ice1/shared/d-pace_community/makerspace-datasets/<NAME-OFDATASET>.tar ./scratch/<NEW-DATASET-NAME>.tar
+
+1.6.2
+
+Using Multiple Cores for Increased Training Speed
+
+While the AI Makerspace is large, users may not notice any increase in processing speed compared to a
+traditional PC setup without knowledge of certain conventions. The main one is that the AI Makerspace
+works on top of a cluster workload manager called SLURM. SLURM comes with its own set of commands in
+order to customize the hardware resources associated with a specific script needed to train a neural network.
+For example, to make use of 16 CPU cores for the operation of increasing data loading speed within our
+training pipeline. A typical SLURM process would include the following steps:
+(a) On the GUI to request a Jupyter session, make sure to select the number of CPU cores you want as
+well as a single node and a single GPU.
+(b) Place your code base within your home directory.
+(c) Make a bash script inside of your home directory.
+
+7
+
+(d) Activate your conda environment.
+(e) Organize your bash script (<SCRIPT-FILE-NAME>.sh) in the following way:
+#!/bin/bash
+#SBATCH --gpus-per-
+#SBATCH --
+#SBATCH --cpus-per-
+#SBATCH --ntasks 1
+#SBATCH --ntasks-per-
+#SBATCH --:00:00
+srun -- python3 main.py
+
+(f) Run the bash script with the command: sbatch <SCRIPT-FILE-NAME>.sh
+(g) This will generate an output file that will contain the output of your experiment. To see the current
+training status of your code, use the command:
+tail -f <NAME-OF-OUTPUT-FILE>.out
+
+1.7
+
+AI Makerspace Debugging Tips
+
+Below is a list of common issues that users of the AI Makerspace have observed.
+1. The SLURM system has a limit on the number of CPU utilization time any one user can request. This
+varies based on the number of job requests within the system. However, the maximum time limit in a
+practical sense is 16 hours for any one job with 32 cores within a session. Requesting more cores will
+likely result in a long wait time for the session to be approved.
+2. Sessions may not start if the home directory is full. The home directory is only 30 GB in size. The
+majority of the space should be taken up by created conda environments and coding files. Data should
+not be stored in this directory. You can see the size of the data in a folder with the following command:
+du -sh <NAME-OF-DIRECTORY>
+
+3. The speed of your code execution is directly related to the number of users on the system. Your code
+may be slower even if you requested more resources because you are using it at a peak usage time.
+4. Email concerns regarding the usage of the AI Makerspace to the official support team at: pacesupport@oit.gatech.edu.
+5. Use the following link for further information regarding using Georgia Tech Computing resources.
+6. Updates to the codebase may be made periodically throughout the class. To bring these updates into
+your codebase, use the following git pull command:
+git pull htps://github.gatech.edu/olivesgatech/Lab0.git
+
+8
+
+2
+
+Data - Attributes, Structure
+
+2.1
+
+Challenges of Data
+
+Data are integral to training AI systems. By presenting data samples with associated human semantic concepts,
+models can learn patterns in data that correspond to these concepts. However, as discussed above, managing
+and effectively utilizing data within a machine learning framework comes with a host of challenges that the
+AI practitioner must overcome. In this section, we draw from [1] to present a summary of the data problems
+that must be accounted for.
+2.1.1
+
+Volume
+
+Volume refers to the size, amount, and scale of the data. This can relate to the number of individual samples
+or the relative size of each sample. This is a major problem to address because as the complexity or size of
+the data increases, the cost associated with any operation increases proportionally. We see in Figure ?? that
+the size of datasets for training AI models has gone from a couple thousand samples to trillions in the most
+extreme cases. This growth is persistent across many different application domains.
+Processing Performance A major bottleneck to using AI systems is the computer architecture used to store
+and move the data. Ideas to address this problem include parallel data structures, data partitioning, and cache
+design. This difficulty in processing data has resulted in the development of new generations of CPUs, GPUs,
+and TPUs (Tensor Processing Units) specifically designed for AI training and inference [2].
+Class Imbalances Datasets are oftentimes designed with the assumption of an equal number of samples for
+each semantic category. This is desirable because it prevents an AI algorithm from exhibiting bias towards
+features of abundant classes. However, as the size of the data space increases, it becomes less of a guarantee
+that all classes are of relatively equal sizes [3].
+Curse of Dimensionality As discussed above, this refers to the difficulties that exist when working with
+data that exists in a high dimensional space such as images, videos, and large quantities of text [4]. To
+generalize well, more samples are needed as the size of the space increases.
+Feature Engineering Features refer to the components that construct each input sample. For example, on a
+dataset meant for movie review prediction, features could include a variety of scores that reflect a specific
+viewers preferences. The idea of feature engineering is to either identify or create features that are most
+important to the task of interest. Identifying the most important features becomes more difficult with higher
+dimensional data.
+Variance and Bias The goal of training any model is to generalize towards unseen samples related to a task
+of interest. Generalization error can be broken into a variance and bias component [5]. Bias is the difference
+between the average prediction of a model and the correct value trying to be predicted. High bias trends
+towards simplifying the model while not fitting optimally towards the training data. Variance refers to the
+spread of model predictions for a given data point. High variance models tend to perform well on training
+data, but do not generalize to unseen test data. Oftentimes, bias and variance exhibit an inversely proportional
+relationship which is known as the bias-variance trade off. Understanding the construction of a dataset can
+determine whether a model trained on it will trend towards high variance or bias.
+
+9
+
+Figure 9: Clinical trials are an example of an application domain where data exhibits non-trivial dependencies.
+The difference between retrospective and prospective trials is that prospective trials are studies that happen
+during real-time treatment.
+2.1.2
+
+Velocity
+
+Velocity refers to how fast data must be generated as well as the rate at which it must be processed and
+analyzed.
+Data Availability Normally, the assumption to train an AI model is that the model has access to the entire
+data pool during training. However, with the advent of data arriving over servers, there exists the possibility
+that data may arrive at intervals. This has motivated research into strategies where models can continually
+learn as new data is presented [6].
+Real-time Processing In many applications, models must be able to perform inference and make decisions
+in a real-time manner for safety-critical applications. For example, autonomous vehicles must detect the
+presence of pedestrians and feed this information to the breaking system within a short period of time.
+IID Assumption Machine learning models are designed and analyzed under the assumption that the data
+is independent and identically distributed (IID). This means that each random variable in a system has the
+same underlying probability distribution. However, in reality many datasets have some form of structure that
+violates this IID assumption. In medical settings such as clinical trials [7] this is oftentimes the case. Figure 9
+shows how these dependencies come to exist in a clinical example. In the case that datasets are continuously
+generated from a variety of sources, it is likely that many subsets of the data will exhibit structures in common
+that have to be accounted for.
+2.1.3
+
+Variety
+
+Variety refers to different data modalities, structural variation in its construction, different sources from which
+the data is drawn from, and diversity in its semantic categories.
+Data Heterogeneity This refers to collecting data from a variety of sources. This diversity may relate to
+the data type, format, model, or semantic information. There are two types of heterogeneity: syntactic and
+semantic. Syntactic heterogeneity refers to diversity in data types, formats, and encoding of the data. For
+10
+
+example, autonomous vehicle datasets contain audio, video, infrared, and LiDAR data that must be processed
+individually and intelligently fused before usage on a downstream task. Semantic heterogeneity refers to
+diversity in the number of semantic categories. An example of this is the 1000 classes in the ImageNet dataset.
+[8].
+Corrupted and Noisy Data Distinct features of data include condition, location, and population according
+to [9]. Condition refers to the readiness of the data for analysis. Location is where the data physically resides.
+Population describes the common traits between samples in the dataset. Due to the manner of collection, large
+amounts of data are not well-conditioned due to being drawn from many unknown populations and locations.
+Another issue is that data can have a variety of noise effects such as measurement errors, corruptions, outliers,
+and missing values.
+
+Figure 10: Noisy labels can arise from differences in the way annotators or annotation programs interpret the
+data.
+
+2.1.4
+
+Veracity
+
+Veracity refers to how reliably data can be formed into a dataset as well as the reliability of data sources
+themselves.
+Data Provenance Provenance refers to the process of tracing the origin and location of data [10]. Practically,
+this means saving meta-data about where data was drawn from. This allows a practitioner to identify potential
+sources of error within a training set if the data was sourced from locations with known complications. This
+can also be viewed from the point of view of differential privacy [11] where the goal in sensitive scenarios,
+such as medicine, is to prevent data from being traced back to a certain individual.
+Data Uncertainty and Noisy Labels To train a model, some type of annotation process has to be performed
+in order to associate data with a human interpretable concept. This annotation process can introduce some
+degree of uncertainty as to the correctness of the provided labels. For example, the labels themselves could
+be inaccurate due to errors on the part of human annotators. We visualize this problem in Figure 10 where
+there exists disagreement between different annotators for interpreting images in three different domains.
+Ethical Bias Datasets must also not exhibit any significant degree of bias towards certain population groups.
+For example, if the goal is to produce a face detection model, then the data must be able to differentiate
+amongst all skin tones equally. The construction of the dataset must consider these ethical factors that are, at
+times, not specifically tuned towards the downstream task of interest.
+
+2.2
+
+Data Structure
+
+Why Data Structures? Learning about data structures allows the understanding of the rationale behind
+computer behaviors more easily. Take, for example, the stack data structure. A practical application of the
+11
+
+stack is the shutdown process of a computer. Before Windows can shut down, it requires closing all running
+programs. This process mirrors the Last In, First Out (LIFO) principle of a stack. When the computer boots,
+
+Figure 11: The stack data structure helps maintain the stability of an operating system.
+the bootstrap program runs first, followed by the loading of the Operating System (OS) into memory. To
+shut down Windows, these applications must be terminated in reverse order of their insertion, essentially
+popping them off the stack, before the OS itself can safely shut down. Here, if we directly terminate the
+OS without closing each application, which will speed up the shutdown process, it could lead to errors since
+critical applications are still running. The stack structure contributes to the stability and reliability of the
+operating systems functionality.
+Types of Data Structures Choices of data structures or algorithms can make a difference between a
+program running in a few seconds or many days. It is mainly because each data structure has its own
+trade-offs [12]. The categories of data structures include: primitive data structures and non-primitive data
+structures.
+Primitive data structure Primitive data, known as data types, is the building blocks of data structures.
+Each data type shown in Table 1 tells the interpreter or the computer how the programmer plans on using the
+data.
+Data Type
+integer
+floating point (real)
+string
+Boolean
+nothing
+
+Represents
+whole numbers
+fractional numbers
+A sequence of characters
+logical true or false
+no data
+
+Examples
+5, 0, 123
+87.5, 0.0, 3.14159
+Hello world!
+TRUE , FALSE
+NULL
+
+Table 1: Different Primitive Data Types [13]
+
+Linear data structure A data structure is linear if all its elements or data items are arranged in a sequence
+or a linear order. Each individual item in this sequence has successors and predecessors except the first and
+last element in the list.
+1. Array Consider a theater ticket with a section, row, and seat (three dimensions). An array, as shown in
+Figure 12, is a collection of elements identified by an index or key, where all elements are of the same
+data type. [14] Strings, a sequences of characters, are basically a single dimensional array of characters.
+[13]
+
+12
+
+Figure 12: An array is a collection of items of the same data type stored at contiguous memory locations.
+2. List A list is a finite ordered sequence of data items similar to arrays. However, unlike arrays, lists can
+store elements of different types. [12]
+
+Figure 13: This is an example of a singly linked list populated with integers with head and tail pointers.
+3. Linked List As we can see in Figure 13, in linked lists, each node contains data and has at least a
+single pointer to the next node. The last node has a null pointer indicating that there are no more nodes
+in the linked list. Nodes refer to individual elements in the list. For linked lists, insertion and deletion
+of nodes is much easier than using an array, as we only update the address present in the next pointer
+of a node.[14]
+
+Figure 14: Queue mutations
+4. Queue Queues are one of the most essential data structures that are found across many software
+systems. Queues honor a first-in-first-out (FIFO) strategy. Insert operations can be performed only at
+one end called BACK and delete operations can only be performed at the other end called FRONT.
+[14]
+
+Figure 15: A structure of stack.
+5. Stack On the other hand, stacks follow a last-in-first-out (LIFO) strategy. Components in a stack are
+added and deleted only from one end referred to as the TOP. As we can see in Figure 15, we call POP
+for removal of elements and PUSH for adding elements.[12]
+13
+
+Non-linear data structures
+
+Figure 16: General tree structures consists of nodes and edges.
+1. Tree A tree structure is a data structure that organizes data in a hierarchical framework. As can be
+observed in Figure 16 each node can have an endless number of offsprings and all other trees are
+subsets of the tree. [12]
+
+Figure 17: Binary trees consists of the node together with two binary trees.
+2. Binary Tree Binary trees, on the other hand, are made up of a finite set of nodes. As can be observed
+in Figure 17, each node has at most two children, called the left child and the right child. They are
+disjoint from each other and from the root. [12]
+
+Figure 18: This is an example of a graph.
+3. Graph A data structure consists of vertices (or nodes) and edges that connect pairs of vertices. The
+structure can be observed in Figure 18. We can easily see graph data structures in our daily lives.
+For example, when we represent a neural network, we use graph structures where vertices represent
+neurons and edges the synapses between them. [12]
+4. Hash Table A hash table, or hash map, uses keys as indices to store the values of data along with
+the keys. This mechanism is illustrated in Figure 19. In Java, hash tables and hash maps are distinct
+entities, but the specifics of their differences are not essential for now. A hash map has an average time
+complexity of O(1) for both insertion and look-up operations. [14]
+14
+
+Figure 19: We use the key of each item to determine whether or not the value is already contained within the
+memory.
+
+3
+
+Lab
+
+In this part, we will be working on the lab material during the lab sessions. The intention of this lab is to gain
+experience with the AI Makerspace. The following activities are meant to give you the experience necessary
+to complete the activities at the end of this Lab Manual.
+At the beginning of each lab it may be necessary to download the latest version of the codebase:
+1. From the command line, navigate to the directory where you keep your code for the class.
+2. Pull in the latest version of the codebase with the following command:
+git pull https://github.gatech.edu/olivesgatech/Lab0.git
+
+3. Perform the following commands to update the conda environment you made in Lab 0:
+conda activate AI_ENV
+pip install -r requirements.txt
+
+3.1
+
+Basics
+
+Creating a Coding Environment
+throughout the course.
+
+Before coding, we need to set up our environment that will be used
+
+1. Complete 1. Install Packages install the packages needed for this course on your environment.
+!pip install -r requirements.txt
+
+2. Complete 2. Starter Code to see if your python environment has set.
+print("Hello, World!")
+
+Utilizing python packages: Now that we have seen how to print text, let us explore one of the most
+common data structures: arrays. Using the numpy package, we will create arrays and perform a simple
+calculation by adding two arrays together. To do this, you can simply run the Cell 3.
+
+15
+
+# Import the numpy package
+import numpy as np
+# Define array variables (array_a, array_b) using numpy.
+array_[1, 2, 3])
+array_[4, 5, 6])
+# Perform a simple calculation
+sum__a + array_b
+# Print the result
+print("The sum of the two arrays is:", sum_arrays)
+
+Simple Python Exercise Let us code 2 simple exercise problems to get more familiar with the Python
+syntax. Complete the code in Exercise 1 to convert 100 degrees Fahrenheit to Celsius.
+# Define the variable
+
+celsius = # Complete this code.
+print(fahrenheit, "degrees Fahrenheit is ", celsius, "degrees Celsius.")
+
+Complete the code in Exercise 2 to get sum of two arrays.
+# Import the numpy package
+import numpy as np
+# Define array variables (array_a, array_b) using numpy.
+array_a = # complete this code.
+array_b = # complete this code.
+# Perform a simple calculation
+sum_arrays = # complete this code.
+# Print the result
+print("The sum of the two arrays is:", sum_arrays)
+
+3.2
+
+Data Structure
+
+Open the Data-Structure.ipynb file. We will create a simple decision tree model and visualize it
+using Python.
+1. Run Cell 0 to import the required libraries.
+import numpy as np
+import matplotlib.pyplot as plt
+from sklearn.datasets import load_iris
+from sklearn.tree import DecisionTreeClassifier, plot_tree
+
+2. Run Cell 1 to load the iris dataset to train the decision tree model.
+_iris()
+
+16
+
+3. Complete Cell 2 to explore the shape, features, and class labels of the Iris dataset.
+# ------------------------------------------# Task 1: Print the shape of the dataset (number of samples and features)
+# ------------------------------------------# Guide: The data is stored in the data attribute of the iris object.
+# You can use the .shape attribute to check the number of samples and
+features.
+print("Dataset shape (samples, features):", )
+# ------------------------------------------# Task 2: Print the names of the features in the dataset
+# ------------------------------------------# Guide: The feature names (like sepal length, sepal width, etc.) are stored in
+the feature_names attribute.
+# TODO: Complete the print statement to display the feature names.
+print("Feature names:", )
+# ------------------------------------------# Task 3: Print the unique class labels in the dataset
+# ------------------------------------------# Guide:
+# - The target labels (class names) are stored in the target_names attribute
+of the dataset.
+# - Each sample in the dataset has a corresponding label in the target
+attribute, which is a numeric value (0, 1, or 2).
+# - The target_names attribute maps these numeric labels to the actual class
+names (like setosa, versicolor, virginica).
+# Hint: To find the class names, explore the iris object and look for an
+attribute that stores the names of the target classes.
+# TODO: Complete the print statement to display the unique class labels.
+print("Unique class labels:", )
+
+4. Complete Cell 3 to split the Iris dataset into training and testing sets. And then, generate the decision
+model tree of depth 3. You can check this link. For the depth, you can use max depth parameter.
+# Split the dataset into training and testing sets.
+X_train, X_test, y_train, y__test_split(X, y, test_,
+random_
+clf = # complete the code.
+clf.fit(X_train, y_train)
+
+5. Run Cell 4 to visualize the decision tree. You should be able to see the decision tree with 
+plt.figure(, 8))
+plot_tree(clf, , feature__names, class_
+target_names)
+plt.title("Decision Tree Visualization")
+plt.show()
+
+6. From visualization, we observed that there are 4 different features (petal length, gini, samples,
+and value). Now we will remove a feature and recreate the tree. Complete the code in Cell 5
+to remove the first feature (petal length) to observe how the decision tree changes when a feature is
+
+17
+
+Figure 20: Generated Decision Tree
+excluded. As a hint, try to find out how to slice the array to keep all columns except the first one in
+python. You can check this link.
+X_new = # Complete the code to remove the first feature.
+clf__, random_
+clf_new.fit(X_new, y)
+plot_tree(clf_new, , feature__names[:1],
+class__names)
+plt.title("Decision Tree without First Feature")
+plt.show()
+
+7. Now run Cell 6 to compare the two decision trees accuarcies.
+from sklearn.metrics import accuracy_score
+# Accuracy for the original decision tree
+y_
+original__score(y, y_pred)
+print("Accuracy of original decision tree:", original_accuracy)
+# Accuracy without the first feature
+y_pred__new.predict(X_new)
+accuracy__score(y, y_pred_new)
+print("Accuracy without the first feature:", accuracy_removed)
+
+18
+
+Lab #0
+ECE-2806 Spring-2025
+INSTRUCTOR VERIFICATION SHEET
+Make sure to complete all tasks on this page, and make sure the TA marks them completed before
+the end of your scheduled Studio time.
+Name:
+
+gtLoginUserName:
+
+Date:
+
+Studio-0-Verif-1: Show the instructor your cell outputs in Section 3.1 without any error.
+Verified:
+
+Date/Time:
+
+Studio-0-Verif-2: Show the instructor your code and outputs by completing Assignment 1 and Assignment
+2 in Section 3.1.
+Verified:
+
+Date/Time:
+
+Studio-0-Verif-3: Show the instructor your cell outputs in Section 3.2. Report the accuracies of both
+decision trees.
+Verified:
+
+Date/Time:
+
+19
+
+References
+[1] Alexandra Lheureux, Katarina Grolinger, Hany F Elyamany, and Miriam AM Capretz, Machine
+learning with big data: Challenges and approaches, Ieee Access, vol. 5, pp. 77767797, 2017.
+[2] Yu Emma Wang, Gu-Yeon Wei, and David Brooks, Benchmarking tpu, gpu, and cpu platforms for
+deep learning, arXiv preprint arXiv:1907.10701, 2019.
+[3] Sotiris Kotsiantis, Dimitris Kanellopoulos, Panayiotis Pintelas, et al., Handling imbalanced datasets: A
+review, GESTS international transactions on computer science and engineering, vol. 30, no. 1, pp.
+2536, 2006.
+[4] Pedro Domingos, A few useful things to know about machine learning, Communications of the ACM,
+vol. 55, no. 10, pp. 7887, 2012.
+[5] Cristian S Calude and Giuseppe Longo, The deluge of spurious correlations in big data, Foundations
+of science, vol. 22, pp. 595612, 2017.
+[6] Abhijeet Awasthi and Sunita Sarawagi, Continual learning with neural networks: A review, in
+Proceedings of the ACM India Joint International Conference on Data Science and Management of
+Data, 2019, pp. 362365.
+[7] Zoe Fowler, Kiran Premdat Kokilepersaud, Mohit Prabhushankar, and Ghassan AlRegib, Clinical
+trial active learning, in Proceedings of the 14th ACM International Conference on Bioinformatics,
+Computational Biology, and Health Informatics, 2023, pp. 110.
+[8] Jia Deng, Wei Dong, Richard Socher, Li-Jia Li, Kai Li, and Li Fei-Fei, Imagenet: A large-scale
+hierarchical image database, in 2009 IEEE conference on computer vision and pattern recognition.
+Ieee, 2009, pp. 248255.
+[9] Bruce Ratner, Statistical and machine-learning data mining:: Techniques for better predictive modeling
+and analysis of big data, CRC Press, 2017.
+[10] Peter Buneman, Sanjeev Khanna, and Wang-Chiew Tan, Data provenance: Some basic issues, in FST
+TCS 2000: Foundations of Software Technology and Theoretical Computer Science: 20th Conference
+New Delhi, India, December 1315, 2000 Proceedings 20. Springer, 2000, pp. 8793.
+[11] Cynthia Dwork, Differential privacy, in International colloquium on automata, languages, and
+programming. Springer, 2006, pp. 112.
+[12] U Kang, Data Structure, Seoul National University, 2023.
+[13] Kenneth Leroy Busbee and Dave Braunschweig, Programming Fundamentals - A Modular Structured
+Approach, 2nd Edition, Pressbooks, 2018.
+[14] Granville Barnett and Luca Del Tongo, Data Structures and Algorithms: Annotated Reference with
+Example, First edition, dotnetslackers, 2008.
+
+20

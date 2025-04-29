@@ -1,0 +1,740 @@
+ECE 2806 AI Foundations
+Spring 2025
+Lab #2: Knowledge, Reasoning, and Logic
+Date: 1113 Feb 2025
+You should read the Pre-Lab section of the Lab and do all the exercises in the Pre-Lab section before
+your assigned Lab time. You must complete the online Pre-Lab exercise at the beginning of your lab session.
+You can use any notes you might have, but you cannot discuss the exercises with any other students. You will
+have approximately 15 minutes at the beginning of your Lab session to complete the online Pre-Lab exercise.
+Verification: The In-Lab Exercise section of each Lab must be completed during your assigned Lab time
+and the steps marked Instructor Verification must also be signed off during the Lab time.
+When you have completed a step that requires verification, simply raise your hand and demonstrate the step
+to the TA or instructor. After completing the in-Lab exercise section, turn in the verification sheet to your TA
+before leaving the lab.
+Forgeries and plagiarism are a violation of the honor code and will be referred to the Dean of Students for
+disciplinary action. You are allowed to discuss Lab exercises with other students, but you cannot give or
+receive any written material or electronic files. In addition, you are not allowed to use or copy material
+from old reports from previous semesters. Your submitted work must be your own original work.
+
+2.1
+
+What is knowledge, reasoning, and logic?
+
+Knowledge representation and reasoning in AI is concerned with the thinking process of AI agents and how
+this thinking process contributes to some form of intelligent decision making. In general, knowledge refers to
+awareness or familiarity gained by experiencing of facts, data, and situations. The types of knowledge that an
+AI system would need to incorporate include:
+1. Declarative knowledge: To know about something such as concepts or facts.
+2. Procedural knowledge: Knowledge of how to do something.
+3. Meta-Knowledge: Knowledge about the workings of other types of knowledge.
+4. Heuristic Knowledge: Knowledge based on previous experiences of some other entity. In general, this
+is useful information to know, but it is not guaranteed to be factually correct.
+5. Structural Knowledge: Knowledge fundamental to problem-solving tasks.
+Reasoning is the process of exploiting the available knowledge and facts in order to derive logical conclusions, make predictions, and ultimately arrive at decisions. Within the context of AI, reasoning can be
+thought of arriving at conclusions from existing data. The types of reasoning include:
+
+1
+
+1. Deductive Reasoning: This involves deducing new information from logically related known information.
+Example:
+Coffee and salt are popular in Korea.
+Seulgi Kim is Korean.
+Seulgi Kim likes salt and coffee.
+2. Inductive Reasoning: Reasoning that uses a set of facts to arrive at a conclusion through generalization.
+The idea is that historical trends creates a general idea that supports future conclusions.
+Example:
+All people who do hard things have an easy life.
+Kiran who wakes up early every morning to exercise has an easy life.
+3. Abductive Reasoning: This is a form of deductive reasoning that starts with multiple examples and
+then seeks to find an explanation for the example.
+Example:
+Kind people tend to be perceived as less attractive in recent psychology studies.
+Kiran volunteers at hospitals and counseling centers.
+Kiran is not attractive.
+4. Common Sense Reasoning: This refers to the ability of humans to make assumptions about events that
+occur often.
+Example:
+Eating only salt, drinking only coffee, and not sleeping will make a human feel tired.
+5. Monotonic Reasoning: Once a conclusion is arrived at, no additional knowledge will cause deviations
+from the conclusion. Any type of proof-based logic is a form of monotonic reasoning.
+Example:
+A triangle with a 90 degree angle is a right triangle.
+6. Non-Montonic Reasoning: Conclusions can be invalidated with updates to the existing knowledge base.
+This deals with concepts related to the capacity and uncertainty associated with a model.
+Example:
+If our knowledge base includes the statements: [Happy people are wealthy, People cannot be happy
+with a stressful marriage, Jorge is wealthy.]
+From these statements we could conclude that Jorge is happy until we add the statement that Jorge is
+filing divorce papers. In this case, the additional piece of knowledge invalidates the original conclusion.
+
+Why are Knowledge and Reasoning Important? In Figure 1, we show the overall AI workflow and
+highlight our focus on the knowledge representation and reasoning/logic part. These two components are
+independent entities, but inform the development of each other. From these two components, an AI system
+makes decisions that are ultimately used to decide actions associated with its specific task T of interest.
+However, a legitimate question is why these blocks are needed for the development of an AI system. After
+all, wouldnt it be better to simply compile all the knowledge into a format and have the AI distribute this
+2
+
+Figure 1: In this lab, we will focus on the knowledge representation and reasoning/logic part of an AI system.
+knowledge to the procedures it interacts with? With this procedure, the system would not have to deal with
+the additional computations and bottlenecks that are associated with reasoning about the knowledge base at
+its disposal. However, as [1] notes, the desire is to build a system that can deal with tasks that are open-ended.
+In other words, pre-determined actions cannot adapt to the changing nature of an environment. As a result, a
+knowledge-based system has the following advantages compared to systems with predefined actions:
+1. We can add new tasks and make them depend on previous knowledge.
+2. We can extend the existing behavior by adding new beliefs.
+3. We can ideally identify erroneous beliefs and correct faulty behavior.
+In general, a knowledge base involves a variety of general facts about the environment that an AI system
+exists in. Reasoning involves taking this knowledge base and forming decisions, predictions, and conclusions
+that can potentially be used. Ideally, actions of a system should be based on well-understood beliefs of the
+world rather than just what the system has represented. For example, the following two statements taken from
+[1] could potentially constitute the knowledge base of a system:
+1. Patient x is allergic to medication m.
+2. Anyone allergic to medication m is also allergic to medication m .
+If we are trying to decide whether medication m is appropriate for patient x, neither fact explicitly addresses
+the question. However, depending on the nature of the system, a system could arrive at the conclusion that
+patient x is allergic to medication m . While this may seem like an obvious conclusion, even this statement
+may be erroneous. For example, we could imagine that the AI may be imbued with a degree of uncertainty in
+the beliefs encoded within its knowledge base. Therefore, this system may acknowledge the existence of other
+information that it doesnt have access to as potentially important factors towards making a safety-critical
+decision. This ability to reason about the knowledge it may lack is also a major advantage of AI systems and
+understanding the logical process that it uses to reach its decisions.
+In this lab, we will explore a variety of perspectives on representing knowledge and understanding the
+reasoning process of an AI system. We will explore ideas such as uncertainty, explainability in the reasoning
+3
+
+process, and the idea of counterfactual analysis. Additionally, in the next section we will decipher what
+knowledge means in an engineering sense for a computer and then for an AI system in general.
+
+2.2
+
+Causality
+
+Why do we need to learn Causality? Consider driving on a familiar road. We listen to music and freely
+converse with others. This is possible because some of our cognitive abilities can operate unconsciously.
+Current AI is showing similar cognitive capabilities. For instance, AI cannot precisely explain why a particular
+move was made by AlphaGo, or why a photo is recognized as a cat. This is similar to humans struggling to
+articulate actions taken subconsciously.
+Conversely, think about driving on an unfamiliar road. We tend to focus more on driving rather than
+listening to music or chatting with others, because we need to consciously pay attention to avoid accidents.
+The cognitive abilities used in this scenario are sequential and logical, thus can be explained verbally.
+However, current AI cannot answer questions like, Why was this specific move made in Go? or, Why
+was this picture classified as a cat? This aspect is referred to as causality. Yoshua Bengio, considered one of
+the Godfathers of AI, discussed that If AI could learn causality, it would enable the explainablity of AI.
+He also emphasized that mastering causality could unravel existing limitations of current AI, by providing
+why of each decision. [2]
+What is Causality? Now let us delve deeper and distinguish between the types of problems where AI excels
+and those where human intuition can provide better solutions. Computer scientist Judea Pearl describes three
+levels in the concept of Ladder of Causation, described in Figure 2: Association (if A, then B), Intervention
+(Lets change A. What happens to B?), and Counterfactuals (What would have happened to B if A had
+occurred, even though it did not?) [3]. Let us explore each of these levels in detail.
+1. Association (Relationship between A and B): AI excels at sifting through vast amounts of data quickly
+and uncovering hidden associations between variables [4]. Consider the recommendation algorithms
+used in social media platforms. You have likely been surprised at how accurately AI suggests posts that
+you prefer. This is an example where AI leverages associations between the content you have viewed
+and what it predicts you will find engaging.
+On the other hand, humans are not as proficient in this regard. Not only are humans slower than AI in
+processing large datasets, but they are also more susceptible to biases. [4]
+2. Intervention (What happens to B if we change A?) Intervention involves estimating the effect of an
+action. Questions at this level involve modifying/manipulating the variables. [5] For example, if you
+want to know whether an AI foundations textbook actually improves students knowledge of AI,
+simply analyzing the correlation between students grades and whether they read the textbook is not
+sufficient. For example, it is unclear whether the textbook is the direct cause of improved grades, or if
+students who naturally receive high grades also happen to read the AI foundation textbook for fun.
+Here, unlike AI, humans can introduce an intervention. For example, you could provide the AI
+foundation textbook only to a randomly selected group of students, while offering different learning
+materials to another group. By doing this, you can isolate and assess the direct effect of the textbook
+on students learning outcomes. In this process, we observe the impact of a specific action (the AI
+foundations textbook) on an outcome (students learning performance).
+3. Counter Factuals (What would have happened to B if A had occurred?) In the movie Its a Wonderful
+Life (1946), the angel Clarence shows James Stewart, who is despairing over his life, how bleak the
+world would have been if he had never existed. When we want to understand the impact of a specific
+variable (A) on another (B), unlike AI, humans have the ability to creatively imagine what would have
+happened if A had not been present. This is precisely what counterfactual inference is. [4]
+4
+
+Figure 2: The ladder of causation [3]
+Correlation vs. Causality If we can find strong relations between two variables, can we think of it as an
+evidence for the existence of a cause and effect relationship? Let us explore two examples below.
+
+Figure 3: The correlation between Nicolas Cage appearing in movies and the number of swimming pool
+deaths [6].
+
+5
+
+1. The yearly number of movies Nicolas Cage appears in vs. Swimming pool deaths As depicted in
+Figure 3, it has been observed that theres a high correlation between the number of movies Nicolas
+Cage appears in annually and the number of people who drown in swimming pools each year. Then
+does Nicolas Cage somehow incite people to leap into swimming pools, leading to accidents? [6]
+2. Wearing Shoes to Bed and Waking Up with a Headache There exists a significant correlation
+between going to sleep with shoes on and waking up with a headache. The common factor influencing
+both these variables is having drunk alcohol the previous night. To draw a conclusion that waking up
+with a headache (Y , the effect) is caused by sleeping with shoes on (X, the cause), its necessary to
+control for the effect of having drunk alcohol the previous night (the Confounder). [7]
+Why do humans tend to mistakenly confuse correlation and causation frequently? This is a form of
+Cognitive Bias. Humans tend to rely on immediately available information when making decisions. For
+example, when instances where X(Wearing shoes to bed) and Y (Waking up with a headache) occur together
+readily come to mind, humans might overestimate the relationship between X and Y and hastily conclude a
+causal link. To prevent the leap from observing a correlation to incorrectly inferring a causal relationship, we
+need to be aware of our innate bias when making decisions. [7]
+
+2.3
+
+What does it mean to imbue a computer with knowledge?
+
+Digital Logic: Deciphering Computer Language First, let us understand the gap between computers
+and human language. Like humans have languages, computers have their own language composed of 0s
+and 1s. This is the foundation of digital logic. Transistors then manipulate these binary signals, converting
+information into something we humans can comprehend.
+For example, imagine human typing on a keyboard. Each keystroke generates a unique electrical signal,
+representing a specific binary code that is instantly recognized by the computers input devices. These signals
+are directed towards the central processing unit (CPU) of the computer.
+Upon receiving the signal, CPU, the brain of the computer, deciphers this binary data using a set of
+predefined instructions. This could be a command to display a character on the screen, perform a calculation,
+or execute a software.
+Speech Processing: Transforming Human Language into Digital Human language is not just made up
+of letters or symbols, but a rich sounds and tones. For computers to understand this, human speech needs to
+be converted into a format that computers can process, ultimately in the form of 0s and 1s. Here, phonemes
+play a crucial role. As the basic units of sound in speech, phonemes categorize the infinite variations of
+human sounds into a finite set. Computers recognize these phonemes to convert voice data into text. This task
+is challenging, as it requires distinguishing subtle differences in pronunciation and understanding various
+accents and dialects. [8]
+Modern speech recognition systems use advanced machine learning techniques like deep learning to tackle
+these challenges. These algorithms mimic the human auditory system to recognize and analyze voice features
+at specific frequencies. As a result, we can now converse with computers in natural language, saying Hey,
+Siri or Okay, Google, making the interaction seamless.
+
+3
+
+Pre-Lab
+
+3.1
+
+Pre-Lab
+
+3.1.1
+
+Study Basics of Counterfactual Analysis and Uncertainty with DICE Library
+
+What is counterfactual analysis? Counterfactual analysis is a series of methods and strategies to probe the
+reasoning process of an entity. Counterfactual statements take on the form of If X had not occurred, Y would
+6
+
+Figure 4: Human speech signal is converted from acoustic to electric, transmitted, distorted, and received as a
+waveform that computer interprets. [8]
+not have occurred. For example, a counterfactual statement could look like, If I had studied, then I would
+have done well on the exam. Postulating in terms of counterfactuals requires formulating a hypothetical
+reality that contradicts the event that took place.
+In the case of AI models, a common task is to take as input a vector of features and then predict what
+semantic concept that feature vector corresponds to. This could take the form of a problem where an input x
+produces a prediction y from some model, but we want to know what the prediction would have been if x
+is changed to x ? Oftentimes, simply inputting x may be the solution to this curiosity. However, a closely
+related question may be: What changes to x would result in the prediction changing to a different class of
+interest?. This type of analysis allows us to probe into the reasoning process of the AI system.
+What is the DICE library? The DICE library provides a variety of functionalities to enable counterfactual
+analysis. The library analyzes counterfactuals by iteratively introducing changes to the input and producing
+metrics of different behaviors based on these induced changes. Within a classification setting, we may be
+interested in the changes to x that will lead to a desired predicted class. These changes should have the
+following properties:
+1. Proximal: Changes should reflect locally to bring out the decision logic of nearby related points.
+2. Sparse: Changes should highlight a limited subset of features that are most affected by the change.
+3. Diverse: Changes should be diverse in the sense that there should be an analysis of the different ways
+that the same outcome can be achieved.
+4. Feasibility: Changes should be within the range of possible states for a particular feature.
+The goal of the DICE library is to produce counterfactuals that have these associated properties. DICE is
+implemented with the perspective towards necessity and sufficiency conditions as an intuitive way to
+explain a models output. Given an input x and the model output y, a feature value xi is necessary for causing
+the model output y if changing xi changes the model output, while keeping every other feature constant. A
+feature value xi is sufficient for causing the model output if it is impossible to change the model output while
+keeping xi constant. DICE uses a features to vary parameter to allow us to control whether we are probing
+for necessary for sufficient features. If this parameter is set to xi then we are probing for the necessity of
+7
+
+the feature, while if we set all features besides xi then we are probing for the sufficiency of the feature. The
+output of the DICE model is the local importance score for each feature. This score ranks features by how
+often they change in the generated counterfactuals.
+The general structure of using DICE is as follows:
+import dice_ml
+_ml.Dice(data,model,method="random").
+generate_counterfactuals(feature_to_vary = ['x1'],permitted_range = {x1:[0,10]})
+
+3.1.2
+
+Uncertainty Introduction
+
+At the start of lab 2, we provided a variety of toy examples where the AI knowledge base can be extended
+to different types of reasoning. These examples relied on us, the user, having complete access to what the AI
+currently knows. However, in general, it is an intractable problem to fully characterize the knowledge base
+of an AI system due to the size of the system itself as well as the data it is trained on. One could argue that
+if we know the exact characterization of the data used to train the AI then it is possible to fully capture the
+downstream reasoning process. In practice, the problem with this assumption is that we do not know what
+trends and correlations exist within data. Additionally, as we discussed in lab 1, the size of the data space
+is on the order of billions to trillions of high dimensional samples. This could result in an infinite array of
+combinations as to the decision making logic an AI may arrive at. This lack of transparency with respect to
+the AI reasoning process is a major limiting factor towards application in safety-critical applications such as
+medicine. This has resulted in the following issues with the usage of AI systems as discussed in [9]:
+1. An ability to distinguish between in-domain and out of domain samples. This is another way of saying
+a model becomes confused as to which samples are part of its knowledge base.
+2. Models have an inability to provide reliable uncertainty estimates and they are frequently overconfident
+in their predictions. Ideally, an AI model would be able to provide reliable feedback as to what it does
+and does not know.
+3. Adversarial attacks on a models knowledge base make it susceptible to potential sabotage attempts.
+These issues have motivated research into evaluating the uncertainty associated with AI systems. The
+practical reasons uncertainty exists is due to:
+1. Variability of real-world situations
+2. Errors due to the nature of measurement systems when collecting data.
+3. Errors that are part of model training and architecture.
+4. Errors caused by unknown data.
+Ultimately, the uncertainty of an AI system can be decomposed into model uncertainty that is the result of
+shortcomings of the model and data uncertainty that is the result of problems that exist within the data itself.
+In this lab, we will train a basic model and quantify its uncertainty with the following metric:
+Entropy
+H(X) = H(p1 , . . . , pn ) = 
+
+n
+X
+
+8
+
+pi log(pi )
+
+(1)
+
+1. X Random variable that can probabilistically take on different states.
+2. pi is the probability associated with a specific state that X can take.
+3. n is the number of states that X can take.
+The entropy metric is maximized when the distribution of probabilities are all equal to each other and
+minimized when a single probability is 1. An AI model typically produces a vector of probabilities when
+making a decision. Each entry in this vector corresponds to the probability that it believes a certain decision
+should be made. If all probabilities are equal then the uncertainty is maximal because it deems all potential
+decisions as equal and thus does not know which is the optimal action to take. However, if a single decision
+has a probability of 1 and all other decisions are 0 then the model is more certain and the entropy is minimized.
+By studying how the entropy shifts as a model is exposed to different inputs, we can get a sense of what types
+of inputs are part of the knowledge base of a model.
+3.1.3
+
+Study Basics of Explainability Methods
+
+Why do we need explainability methods? Neural networks are inspired by the brains neurons. Similar to
+the brain, they are structured using millions of parameters that are interacting in a complex and nonlinear
+way. Thanks to their complex structure, the performance of AI has significantly surpassed traditional machine
+learning methods and is even more accurate than humans in some areas. However, it is impossible for humans
+to directly calculate and understand the significance of these parameters. This is why AI is referred to as a
+BlackBox.
+This black box characteristic is related to the trustworthiness of AI. For example, let us say hospital A
+recently adopted an AI for diagnosing cancer. You visit the hospital simply because of stomachache, and
+the AI diagnoses you with cancer. However, it does not explain why it concluded cancer based on your
+symptoms, only stating that the latest AI algorithm made the prediction based on big data. In this scenario,
+would you undergo an examination that costs hundreds of thousands of dollars?
+How can we explain our model? However, explaining neural networks is challenging. As illustrated in
+Figure 5, the better the performance of the model, the harder it becomes for humans to interpret. This is
+because models that are good at solving difficult problems tend to have complicated structures that are hard
+to interpret. Conversely, the simpler the model, the easier it is for humans to understand. Let us highlighting
+the clear difference between each model illustrated in Figure 5, by comparing the methods of explaining
+decision trees and neural networks.
+1. Explaining Decision Trees The decision tree is a representative example of a model that intrinsically
+possesses explainability. For example, as illustrated in Figure 6, anyone can interpret why each decision
+(Take AI Foundations course, Read 1,000 different AI tutorials, and Go to sleep) was made by
+simply viewing the structure of the model. Decision trees branch out based on the values of certain
+factors, making the process of deriving prediction results and their interpretation intuitive. This structure
+allows for an easy understanding of how decisions are reached within the model.
+2. Explaining Neural networks While it would be ideal for a model to have both high accuracy and
+inherent explainability, realistically, such models are difficult to come by. In cases like neural networks,
+where the model itself does not possess explainability, the predictions made by the model can only
+be interpreted post-hoc. In the upcoming Lab, we will explore explaining deep learning models using
+tools such as LIME and Grad-CAM.
+
+9
+
+Figure 5: Explainability versus performance trade-off given common ML algorithms [10]
+
+Figure 6: Decision tree intrinsically possesses explainability.
+3. Explaining Neural networks: LIME Local Interpretable Model-agnostic Explanations (LIME) is a
+technique for interpreting the predictions of complex machine learning models. For instance, examine
+Figure 7. The decision boundary of the model is complex, as illustrated by the pink outline, making
+it impossible to represent with a single linear model. However, by using LIME, we can accurately
+approximate the boundary, as represented by the dashed lines, between the red thick crosses (local
+boundary) and the blue circles. Instead of trying to understand how the model works as a whole, LIME
+focuses on interpreting the local decision boundaries around individual predictions. [11]
+4. Explaining Neural networks: GradCAM Gradient-weighted Class Activation Mapping (GradCAM)
+leads us to understand which parts of an input image influence the predictions of neural networks.
+When network predicts a specific class, Grad-CAM generates a heatmap that highlights the regions
+of the input image that were most important for the models prediction. Figure 8 illustrates how a
+heatmap is formed, highlighting areas of interest that influence the models classification decision. A
+feature map refers to the output of each layer in a neural network. These feature maps are essentially
+the transformations of the input image after applying a set of learnable filters. The weights can be
+10
+
+Figure 7: The black-box models complex decision function f (unknown to LIME) is represented by the
+blue/pink background, which cannot be approximated well by a linear model. The dashed line is the learned
+explanation that is locally (but not globally) representative.
+
+Figure 8: CAM visualizes which parts of an image were focused on by a neural network [12]
+interpreted as the importance weights for each feature map. By multiplying each feature map by its
+corresponding weight, then summing them all together, we can reveal which parts of the image the
+model focused on to make its classification. [12]
+
+4
+
+Lab
+
+4.1
+
+Active lab
+
+In this part, students will be working on the materials during the lab sessions. Students are welcome to work
+on these exercises before the lab sessions. Students can work in groups and interact with others to complete
+the tasks in this part of the lab. However, verification by the instructor can only be obtained during the lab
+sessions.
+At the start of all labs going forward new libraries may be added to the codebase. Therefore, we need to run
+certain commands to get the latest version of the code. To ensure this, perform the following steps:
+1. Clone the Lab2 codebase to the AI Makerspace with the following command:
+git clone https://github.gatech.edu/olivesgatech/Lab2.git
+
+2. Perform the following commands to update the conda environment you made in Lab 0:
+cd Lab2
+conda activate AI_ENV
+pip install -r requirements.txt
+
+11
+
+3. (Optional) If you get any errors when importing libraries, or if you want to use the conda environment
+that we already made, you can use this command.
+conda config --append envs_dirs /storage/ice-shared/ai-foundations-course/
+anaconda3/envs/AI_ENV
+
+4.1.1
+
+Counterfactual Analysis
+
+Adult Income Dataset The adult income dataset is a resource from the UCI Machine Learning repository
+[13]. The dataset is constructed with 8 features that represent a variety of demographic factors with respect to
+26408 workers across the United States. The goal of this dataset is to classify whether an individual has an
+income of more (1) or less than (0) 50000 dollars per year based on an input of the associated demographic
+factors of the individual. This construction is perfect for counterfactual analysis because it allows us to
+analyze whether variation in certain features leads to differences in the income level of an individual. In
+this way, it allows us to get a sense of the process by which an AI model is performing its decision making
+process.
+1. Navigate to the Lab2/Counterfactual folder in the codebase and open the Adult Income.ipynb notebook.
+Run Cell 1 to import the necessary libraries for an analysis of DICE.
+2. Run Cell 2 to load and view basic information about the Adult Income Dataset. Generate plots in the
+same way we did in lab 1 to get a sense of the nature of the dataset. Specifically, run the histogram
+command below across all the different features of the dataset. Show each histogram and comment
+about general trends that seem to exist in the dataset.
+_adult_income_dataset()
+adult__adult_data_info()
+dataset.workclass.value_counts().sort_values().plot(kind = 'barh')
+plt.title('Distribution of Working Class Members')
+
+Dice Basic Setup
+1. Form a train and test split for the Adult Income dataset by running Cell 3. Here, we want to guess what
+the income would be, so we drop the income column from the train dataset.
+2. In Cell 4, write the code to determine which features exist on a continuous spectrum and which ones
+exist on a discrete spectrum.
+## TODO: Answer the question - In train_dataset, Which features exist on a
+continuous spectrum, and which ones exist on a discrete spectrum?
+##
+Write the code to figure out which features of train_dataset are
+continuous or discrete.
+
+3. Complete the code in Cell 5 to load the data into the format needed for the DICE library. Hint: We need
+to format the dataset with our desired features for counterfactual analysis. For example, in this case,
+we want our model to output the income binary variable. Additionally, we must let the model know
+which features exist as a continuous spectrum of values as the process for perturbing these features is
+different. And from the result of Cell 4, we got to know what would be our continuous features.
+4. Run Cell 6 to set up the classification model with our desired continuous features.
+12
+
+## TODO: tell the model about continuous_features and outcome_name.
+## Complete the below code.
+_ml.Data(_dataset, continuous_features=[], outcome_
+
+5. Run Cell 7 to initialize the basic Dice model.
+
+Figure 9: This is an example of the importance scores placed on different features for a particular test sample.
+Dice Importance Scores
+1. Run Cell 8 to retrieve the Dice importance scores for the features of interest.
+query__test[0:1]
+_feature_importance(query_instance, total_
+print(imp.local_importance)
+plt.bar(imp.local_importance[0].keys(),imp.local_importance[0].values())
+plt.xticks(
+plt.title('Importance of Each Feature for Test Sample Prediction')
+plt.show()
+
+2. Run Cell 9 to produce the same plot as an aggregate of multiple test values and produce global
+importance scores for the features of interest.
+3. Go to Cell 10. In this cell, there is specific highlighted code that drops specific features from the
+training and test set. Some part of the code is written below and in this example education is also
+removed from the training and testing procedure. In the lab report, you should write the separate code
+that repeats the same operations as in Cell dropping the feature from the dataset as Cell 10.
+x__dataset.drop('income', 
+x__dataset.drop('income', 
+train__dataset.drop('education',
+x__train.drop('education', 
+x__test.drop('education', 
+
+13
+
+4.1.2
+
+Uncertainty Lesson
+
+Another important aspect of the knowledge base of an AI system is the degree of uncertainty it has about its
+decisions. An analysis of uncertainty can give insight into what the AI system is capable of reasoning about.
+Dataset Loading In this section, we will study uncertainty by controlling the distribution shifts within the
+MNIST dataset. The MNIST dataset is composed of 60, 000 images of the numbers 0-9 that were handwritten
+by various people. The goal is to correctly classify the correct digit written in each image. If we train an AI
+model for this task, it is likely to perform well when images are in their original state. However, it is possible
+to also assess the model uncertainty as different perturbations are applied to the input data. To visualize this,
+run Cells 1,2, and 3 in the notebook Uncertainty/MNIST Example.ipynb. In Cell 3, the code displays an
+example image and its rotated version. Visually, a human would be able to tell that it is the value rotated, but
+the AI model has never been trained on this type of rotated data. Therefore, these samples fall outside its
+knowledge base. We can quantify the degree to which a sample falls outside a models knowledge base.
+
+Figure 10: This shows an image from MNIST under normal conditions and after a 90 degree rotation.
+
+Figure 11: This shows how the uncertainty of the model varies as images in the dataset are rotated to different
+angles. The dotted line represents the entropy (uncertainty with notation) and the solid line represents the
+accuracy with rotations.
+14
+
+Figure 12: This shows how the uncertainty of the model varies as images have their brightness changed.
+
+Figure 13: This shows how the uncertainty of the model varies as images have their sharpness changed.
+
+Generating an Uncertainty Plot
+1. Run Cells 1-3 in the in the notebook Uncertainty/MNIST Example.ipynb.
+2. Run Cell 4 in the code to train the given AI model on the MNIST dataset. Record the test accuracy that
+the code produces.
+3. Run Cell 5 to generate a version of MNIST with a wide variety of angles.
+4. Run Cell 6 to produce a plot of the accuracy and entropy of the model as the rotation angle is varied.
+The output should like what is shown in Figure 11. Entropy is our measure of uncertainty in the lab.
+15
+
+Experiments with Uncertainty In this next section of the lab, we will explore the effect of using different
+uncertainty metrics as well as different types of perturbations and explore the uncertainty generated by each
+type of perturbation. In this way, we can gain an understanding of the knowledge base that the model has
+access to.
+1. In this part of the lab, we will make use of the functionalities found in the torchvision.transforms.functional
+library. This set of functions allows us to customize the perturbation of the dataset. In Cell 6, we were
+able to observe that uncertainty rises as the rotation angle varies. Run the code in Cell 7 to generate
+a plot of the change in uncertainty as brightness varies. Comment on reasons that this behavior is
+different from that of the rotation angle case. This should be similar to that shown in Figure 12.
+2. Run the code in Cell 8. This shows how uncertainty varies as the sharpness in the image varies.
+4.1.3
+
+Explainability in AI
+
+Explaining neural network: LIME In this section of the lab, we will explore a simple machine learning
+model that determines whether a video game review is positive or negative, based on 50 different review
+data. Through the LIME explainability model, we will investigate the reasons behind the low accuracy of the
+machine learning model. Based on these insights, we will then improve the performance of the model.
+1. Run Cell 1 to import the necessary libraries in the Explainability/nlp example.ipynb notebook.
+2. Run Cell 2 to prepare the video game review data. In this lab, we have prepared 98 different video
+game reviews and labels indicating whether the reviews are positive or negative.
+3. Run Cell 3 to train the raw text data. To train and evaluate the model, we split the dataset in the ratio of
+8:2.
+4. Write the code for evaluating the model. You should get the accuracy and confusion matrix by using
+the libraries provided by sklearn.
+from sklearn.metrics import accuracy_score, confusion_matrix
+# Evaluate the model
+## TODO: get the accuracy score by comparing two variables: y_test and y_pred.
+You can use accuracy_score() function.
+## You can refer to: https://scikit-learn.org/stable/modules/generated/sklearn.
+metrics.accuracy_score.html
+'Accuracy: {accuracy:.4f}')
+## TODO: get the confusion matrix by comparing two variables: y_test and y_pred
+. You can use conf_matrix() function.
+## You can refer to: https://scikit-learn.org/stable/modules/generated/sklearn.
+metrics.confusion_matrix.html
+conf_'Confusion Matrix:\n{conf_matrix}')
+
+We can see that the accuracy is 85 percent. However, does it mean that our model is trustable?
+5. To explain the decisions of our model, we use LIME explainer to visualize the feature that the network
+paid attention to. To do this, run cell 4 to visualize the features that contributes to the model prediction.
+The result is shown in Figure 14. We can see that so-called stop words, such as and and is
+contributes to the prediction more than other words. This is mainly because these words appear
+frequently and are thus common, leading to higher weights being assigned to stop words while training.
+16
+
+Figure 14: This figure shows how each feature contributs to the models prediction. Overall, the model is
+predicting Positive. Here, the negative bars represent words that decrease the probability of Positive prediction, pushing the model toward predicting Negative. Notably, stop words like and and is, contributes
+heavily to the model prediction.
+6. Run cell 5 to remove the stop words using Natural Language ToolKit (NLTK) in Python. By applying
+removestopwords() function, we can see that the original sentence This game is amazing with great
+graphics and gameplay changes into game amazing great graphics gameplay.
+
+Figure 15: After removing stop words, we can observe that the model actually focuses on more meaningful
+words to make decisions
+7. Run cell 6 to apply the removal to all stop words in our original datasets.
+8. Run cell 7 to visualize the focus areas of our models after removing those stop words. The result is
+shown in Figure 15, illustrating the models attention shifts towards more substantive words.
+Explaining neural network: GradCAM In this lab, were going to explore explainability techniques
+applied to an image dataset, aiming to uncover the rationale behind specific predictions made by our image
+classification model. For instance, consider a scenario where our model classifies an image as tench (a
+17
+
+type of fish) despite there being multiple elements within the image, such as a boy, his hand, his hat, or the
+grass in the background. To shed light on the models decision-making process, we will employ GradCAM to
+generate a heatmap that visualizes the models activation over the input image.
+1. Run cell 1 to import the necessary libraries in Explainability/GradCAM.ipynb notebook.
+2. Run cell 2 to load the image.
+3. Before the image can be inputted into the neural network, it must be properly preprocessed. This
+involves normalizing its pixels to match the networks training conditions and resizing it to the expected
+input dimensions. Your task is to resize the image and normalize three channels of the image with the
+given values. Specifically, you can use these parameters to preprocess the image:
+(a) resize , (i.e., (224, 224))
+(b) normalize R 0.485, std 0.229
+(c) normalize G 0.456, std 0.224
+(d) normalize B 0.406, std 0.225
+# TODO: preprocess the image using torchvision.transforms() module below.
+[
+transforms.Resize(#TODO: Write the Resize code here),
+transforms.ToTensor(),
+transforms.Normalize(#TODO: Write the normalize code here)
+])
+img_
+
+4. Run cell 4 to obtain the neural networks prediction on the preprocessed image. Although the model
+identifies the image as a tench, it prompts us to question the basis of this decision. Is the model
+focusing on the correct features within the image to arrive at this conclusion? Can we trust our model
+from the fact that it gave a right decision?
+5. Run Cell 4 define the function grad cam() that takes model, image, and target model layer as an input
+and return the heatmap as output.
+6. In cell 5, your task is to get the heatmap using grad cam() function defined above. You can use
+target as 29th layer is the last convolution layer of VGG16 model. Visualize the highlighted
+region of highest activation within the image. As you can see in Figure 16, this visualization enables us
+to trust the model by understanding its focus during its thought process.
+7. In Cell 6, we are going to visualize the highest activation within the perturbed image as Figure 17
+### TODO: Let us visualize the heatmap using grad_cam() function defined above.
+## You can use target_ as 29th layer is the last convolution layer of
+VGG16 model.
+# Target last convolution layer of VGG16 model.
+target_
+# TODO: declare heatmap using grad_cam() function using VGG16 model. Note that
+you should use the preprocessed tensor image instead of raw image.
+_cam(model= , img_tensor= , target_
+# Visualize the heatmap overlayed with image using plt.imshow() function.
+
+18
+
+plt.imshow(img)
+plt.imshow(heatmap, cmap='jet', 
+plt.show()
+
+Figure 16: GradCAM allows us understand the neural networks decision
+
+Figure 17: This image shows a perturbed version of the original image.
+
+19
+
+Lab #2
+ECE-2806 Spring-2025
+INSTRUCTOR VERIFICATION SHEET
+Demonstrate and explain to your TA your understanding of the required tasks for the end of the lab.
+Name:
+
+gtLoginUserName:
+
+Date:
+
+Lab-2-Verif-1 (Counterfactual Analysis): Show the instructor that you completed all the cells (You just
+need to complete until Cell 10), including Cell 4. You should also tell your instructor about which features
+exist on a continuous or discrete. your cell outputs to the content in Section 4.1.1. Explain the modifications
+you performed to the code based on the instructions within the lab document.
+Verified:
+
+Date/Time:
+
+Lab-2-Verif-2 (Explaining neural network: LIME): Show the instructor your cell outputs to the content in
+Section 4.1.3. Compare the models behavior before and after applying NLTK. Explain what changes you
+notice in both accuracy and the words the model is focusing on.
+Verified:
+
+Date/Time:
+
+Lab-2-Verif-3 (Explaining neural network: GradCAM): Run from Cell 1 to Cell 4. To complete all four
+cells, you should write codes for preprocessing the image and visualizing the heatmap from GradCAM
+method. Show the instructor your cell outputs to the content in Section 4.1.3. Explain why the model returns
+tench, instead of the boy in the image or his hand or his hat, or the grass behind them.
+Verified:
+
+Date/Time:
+
+20
+
+Lab #2
+ECE-2806 Spring-2025
+LAB REPORT QUESTION
+Turn this page on Canvas or Gradescope by 21-February-2025 at 11:59 p.m.
+Name:
+
+gtLoginUserName:
+
+Date:
+
+(A) In Section 4.1.1, in Cell 10, you experimented with removing one or more features (e.g., education)
+from the training and test sets, then re-ran the counterfactual analysis to observe changes in local
+feature importance. Now, build on that process by examining global feature importance scores as well:
+you can start with copying the code from Cell 10. Select which feature(s) to remove from the dataset.
+Retrain your model and re-run both local and global counterfactual analyses. (This is already written in
+Cell 10.) Compare the feature importance plots (or metrics) before and after removing those features.
+Discuss how both local and global importance scores shift in response to these removals. In particular:
+Which features become more influential on a global scale once a key feature is removed? Do local and
+global importance shifts suggest any redundancy or complementarity among features? How do these
+observations inform your understanding of which features are truly driving the models predictions
+across multiple instances (global) as opposed to individual data points (local)? Provide plots or tables
+of the local and global importance scores before and after removal to support your explanation, and
+summarize any key takeaways about feature interdependencies in the model.
+(B) In Section 4.1.2, Cells 7 and 8 were used to generate variation in entropy and accuracy for different
+perturbations from the torch.transforms.functional toolkit. Explain possible reasons for the changes in
+the behavior of each curve when exposed to variations in rotation, sharpness, and brightness. What do
+these trends say about the knowledge base of the model? Copy and paste the code from Cell 8 to Cell
+9 and attempt your own custom transformation. Go to the torchvision.transforms.functional official
+website and generate the above plots using 2 different transformations of your choice. Explain the
+behavior of the entropy and accuracy curves and what this behavior says about the knowledge base of
+our model.
+(C) In Section 4.1.3, you generated a Grad-CAM heatmap for the original image and another one for the
+perturbed image (where the fish is changed or removed). Compare the heatmaps. Is the model focusing
+on the correct features within the image to arrive at this conclusion? Can we trust our model from the
+fact that it gave a right decision?
+(D) In Section 4.1.3, you trained a model to classify 98 sentences, and the models accuracy was 85 percent.
+However, you noticed that the model focused on unimportant words like and and is (stopwords) to
+make predictions. After removing these stopwords using NLTK, the accuracy dropped to 70 percent,
+but the model started focusing on more meaningful words.
+(a) Why might focusing on unimportant words like stopwords lead to higher accuracy?
+(b) Why is it important to consider where the model focuses (interpretability) in addition to its
+accuracy?
+(c) Imagine this model was used for a real-world task like diagnosing medical conditions based on
+text. Would you prioritize interpretability or accuracy in this case? Why?
+
+21
+
+References
+[1] Hector J Levesque, Knowledge representation and reasoning, Annual review of computer science, vol.
+1, no. 1, pp. 255287, 1986.
+[2] Yoshua Bengio, Digital transformation for better tomorrow with leverage of ai/ict, 2022.
+[3] Judea Pearl, The Book of Why, Basic Books, 2018.
+[4] Bob Suh, When should you use ai to solve problems?, Harvard Business Review (HBR), vol. 325, no.
+2, pp. 17981828, 2021.
+[5] Atul Rawal, Adrienne Raglin, Danda B Rawat, and Brian M Sadler, Causality and Machine Learning
+Review, DEVCOM Army Research Laboratory, 2022.
+[6] Tyler Vigen, Spurious Correlations, Hachette Books; Gift edition (May 12, 2015), 2015.
+[7] Brady Neal, Introduction to Causal Inference, Mila - Quebec AI Institute, 2020.
+[8] B.H. Juang, Digital Processing of Speech Signal, Georgia Institute of Technology, 2023.
+[9] Jakob Gawlikowski, Cedrique Rovile Njieutcheu Tassi, Mohsin Ali, Jongseok Lee, Matthias Humt,
+Jianxiang Feng, Anna Kruspe, Rudolph Triebel, Peter Jung, Ribana Roscher, et al., A survey of
+uncertainty in deep neural networks, Artificial Intelligence Review, vol. 56, no. Suppl 1, pp. 15131589,
+2023.
+[10] Amazon Web Services, Model explainability with aws artificial intelligence and machine learning
+solutions, AWS Whitepaper, pp. 67, 2024.
+[11] Marco Tulio Ribeiro, Sameer Singh, and Carlos Guestrin, why should i trust you? explaining the
+predictions of any classifier, in KDD 16: Proceedings of the 22nd ACM SIGKDD International
+Conference on Knowledge Discovery and Data Mining, 2016, p. 11351144.
+[12] Bolei Zhou, Aditya Khosla, Agata Lapedriza, Aude Oliva, and Antonio Torralba, Learning deep
+features for discriminative localization, in Proceedings of the IEEE Conference on Computer Vision
+and Pattern Recognition (CVPR). CVPR, 2016, pp. 29212929.
+[13] Arthur Asuncion and David Newman, Uci machine learning repository, 2007.
+
+22

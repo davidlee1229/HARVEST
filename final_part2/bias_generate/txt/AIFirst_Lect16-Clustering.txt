@@ -1,0 +1,2338 @@
+ECE 2806: AI First (AI Foundations)
+Lecture 16: Machine Learning – Clustering
+Ghassan AlRegib
+
+Announcements and Upcoming Deadlines
+
+1. Talk to me before you drop the class
+2. Check Piazza daily
+3. Documents, homework, lectures are updated
+regularly
+• Check regularly for updated versions
+
+2 of 35
+74
+
+Upcoming Deadlines:
+Lab #3 Report:
+Friday, 07-Mar-2025 @11:59 p.m.
+Withdraw with ’W’:
+Wednesday, 12-Mar-2025
+Homework #4:
+Friday, 14-Mar-2025 @11:59 p.m.
+Lab #4 Report:
+Friday, 28-Mar-2025 @11:59 p.m.
+Homework #5:
+Friday, 04-Apr-2025 @11:59 p.m.
+Quiz #2:
+Monday, 07-Apr-2025 in class
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3 of 35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Learning in an AI System
+Machine Learning
+
+4 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Overview
+Classification vs Regression vs Clustering
+
+• Classification:
+Finds decision boundary(ies) between labeled data and uses that
+boundary to label new objects.
+• Regression:
+Finds a linear or non-linear real-valued function to predict mapping
+to a single value
+
+• Clustering:
+Grouping together similar non-labeled data into a number of
+clusters. The number of clusters is generally pre-determined, but it
+could be estimated by the clustering method.
+
+5 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Introduction
+Types of Learning
+
+• Supervised Learning
+• Requires labeled training data 𝒙1 , 𝑦1 , … , (𝒙𝑁 , 𝑦𝑁 )
+• Learns by sample-label pairs
+• e.g., Images of cats (with label 0) and dogs (with label 1)
+• Unsupervised Learning
+• No labels required 𝒙1 , … , 𝒙𝑁
+• Learns to group samples of similar characteristics
+• e.g., Given a set of audio clips, group them according to the speaker's voice.
+
+6 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Introduction
+What is Clustering?
+
+Clustering is the unsupervised task of grouping a set of
+samples in such a way where samples in the same
+group (called a cluster) are more similar (in some sense)
+to each other than to those in other groups (clusters).
+• This implies a need for:
+- Specific features to compare samples
+
+- Proximity measures to assess the similarity of the
+samples
+- Clustering algorithms to compute proximity and assigns
+same labels to similar samples
+• Unlike classification or regression, clustering is an
+unsupervised learning task since data is unlabeled (no
+given target labels).
+7 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Image Segmentation
+
+• The process of partitioning a digital image
+into multiple segments (regions).
+
+• The result of image segmentation is a set
+of segments that collectively cover the
+entire image, or as a set of contours of
+such regions.
+• Each of the pixels in a region are similar
+with respect to some characteristic or
+computed property (feature) such as color,
+intensity, or texture.
+
+8 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Grouping News Articles
+
+Clustering news articles
+subgrouping under
+Business group
+
+• News articles dynamically listed in
+groups and subgroups
+• Each article is a data instance
+
+9 of 74
+
+Main groupings
+
+• Words in articles constitute features
+based on which articles are
+clustered
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Languages
+
+Clustering languages
+
+10 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Species
+
+Clustering species
+• Clustering individual animals by species
+based upon various characteristics and
+behaviors
+• An animal is represented by a set of
+features (characteristics or behaviors)
+
+11 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Applications
+
+• Image segmentation
+• Grouping of shopping items
+• Clustering gene expression data • Search result grouping
+• Clustering news articles
+• Slippy map optimization
+• Clustering languages
+• Crime analysis
+• Clustering species
+• Climatology
+• Recommender systems
+• etc.
+• Human genetic clustering
+• Genome sequence analysis
+• Analysis of antimicrobial activity
+12 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Clustering via ChatGPT
+
+The following phrases are all taken from two different sources.
+Can you cluster them into two groups based on their content:
+• "The Seven Social Sins are: Wealth without work.
+Pleasure without conscience.
+Knowledge without character.
+Commerce without morality.
+Science without humanity.
+Worship without sacrifice.
+Politics without principle.”
+• "The death toll from a magnitude 7.8 earthquake and its
+aftershocks, which struck the southeastern region of Turkey
+along the border with Syria, has continued to rise.”
+• "Bucharest has denied that Russian missiles flew over
+Romania, countering Kyiv’s claims that two of Moscow’s
+rockets crossed the NATO member’s airspace on their way
+to Ukraine.”
+• "Reader, suppose you were an idiot. And suppose you were
+a member of Congress. But I repeat myself."
+
+13 of 74
+
+CHATGPT
+The phrases can be grouped as follows:
+Group 1:
+"The Seven Social Sins are:
+Wealth without work.
+Pleasure without conscience.
+Knowledge without character.
+Commerce without morality.
+Science without humanity.
+Worship without sacrifice.
+Politics without principle.”
+"Reader, suppose you were an idiot. And suppose you were a member
+of Congress. But I repeat myself.”
+Group 2:
+"The death toll from a magnitude 7.8 earthquake and its aftershocks,
+which struck the southeastern region of Turkey along the border with
+Syria, has continued to rise.”
+"Bucharest has denied that Russian missiles flew over Romania,
+countering Kyiv’s claims that two of Moscow’s rockets crossed the
+NATO member’s airspace on their way to Ukraine."
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Clustering via ChatGPT
+
+Can you explain to me what criteria did you use to perform
+this grouping
+ChatGPT:
+The criteria I used to perform this grouping was based on
+the content and tone of the phrases. For Group 1, both
+phrases are more philosophical in nature and contain
+reflections on social and political issues. For Group 2, both
+phrases are factual and present information about current
+events and incidents. This distinction between
+philosophical and factual content was the main criteria I
+used to group these phrases into two categories.
+
+14 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+A Simple Example
+Suppose that we are given 15 unlabeled samples 𝒙1, ...,𝒙15 in 2-dimensional feature space
+
+2 features
+
+15 data samples
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+
+𝑥𝒊2
+
+4.40
+3.25
+3.10
+4.83
+3.63
+3.26
+4.89
+4.50
+4.99
+4.12
+2.21
+2.97
+2.40
+2.10
+1.13
+
+4.57
+3.92
+4.25
+4.31
+3.60
+1.64
+1.33
+2.01
+2.47
+2.12
+2.51
+4.10
+2.45
+3.30
+2.05
+
+5.00
+
+1
+3
+12
+
+4.50
+
+4
+
+2
+
+4.00
+
+5
+
+14
+
+3.50
+3.00
+
+1113
+
+xi2
+
+𝑥𝒊1
+
+Sample
+
+2.50
+
+9
+10
+
+15
+
+2.00
+
+8
+
+6
+
+7
+
+1.50
+1.00
+0.50
+0.00
+0.00
+
+1.00
+
+2.00
+
+3.00
+
+xi1
+15 of 74
+
+Data matrix:
+𝑥1,1 𝑥1,2
+𝑥2,1 𝑥2,2
+𝑿=
+⋮
+⋮
+𝑥15,1 𝑥15,2
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+4.00
+
+5.00
+
+6.00
+
+Clustering
+A Simple Example
+Suppose that we are given 15 unlabeled samples 𝒙1 , ...,𝒙15 in 2-dimensional
+feature space
+2 features
+Clustering
+
+15 data samples
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+
+16 of 74
+
+𝑥𝒊1
+
+𝑥𝒊2
+
+4.40
+3.25
+3.10
+4.83
+3.63
+3.26
+4.89
+4.50
+4.99
+4.12
+2.21
+2.97
+2.40
+2.10
+1.13
+
+4.57
+3.92
+4.25
+4.31
+3.60
+1.64
+1.33
+2.01
+2.47
+2.12
+2.51
+4.10
+2.45
+3.30
+2.05
+
+5.00
+
+1
+3
+12
+
+4.50
+
+2
+
+4.00
+
+5
+
+3.00
+2.50
+
+cluster
+
+14
+
+3.50
+
+xi2
+
+Sample
+
+Data matrix:
+𝑥1,1 𝑥1,2
+𝑥2,1 𝑥2,2
+𝑿=
+⋮
+⋮
+𝑥15,1 𝑥15,2
+4
+
+cluster 1113
+
+9
+10
+
+15
+
+2.00
+
+8
+
+6
+
+7
+
+1.50
+
+cluster
+
+1.00
+0.50
+0.00
+0.00
+
+1.00
+
+2.00
+
+3.00
+
+4.00
+
+5.00
+
+6.00
+
+xi1
+
+Samples that are closer to each other are grouped into a cluster
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Terminologies
+
+• Features: a sample 𝒙𝑖 is represented as
+a set of features 𝑥𝑖1 , … , 𝑥𝑖𝑃 in the 𝑃dimensional feature space, 𝑥𝑖𝑗 is a
+single feature.
+
+• Cluster: a group of similar data samples.
+• Hard Clustering (crisp clustering): each
+sample is assigned to one and only one
+cluster.
+• Fuzzy Clustering (soft clustering): each
+sample can belong to more than one
+cluster with some degree of
+membership.
+17 of 74
+
+15 data
+samples
+
+• Proximity measure: for two data
+samples 𝒙𝑗 and 𝒙𝑘 , a proximity measure
+indicates how similar or dissimilar the
+two samples are
+
+Sample
+
+𝑥𝒊1
+
+𝑥𝒊2
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+
+4.40
+3.25
+3.10
+4.83
+3.63
+3.26
+4.89
+4.50
+4.99
+4.12
+2.21
+2.97
+2.40
+2.10
+1.13
+
+4.57
+3.92
+4.25
+4.31
+3.60
+1.64
+1.33
+2.01
+2.47
+2.12
+2.51
+4.10
+2.45
+3.30
+2.05
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+xi2
+
+2 features
+
+5.00
+4.50
+4.00
+3.50
+3.00
+2.50
+2.00
+1.50
+1.00
+0.50
+0.00
+0.00
+
+Hard Clustering
+1
+𝑐𝑙𝑢𝑠𝑡𝑒𝑟
+4
+3
+12
+
+2
+5
+
+14
+
+𝑐𝑙𝑢𝑠𝑡𝑒𝑟1113
+
+10 8
+
+15
+
+9
+
+6
+
+7
+
+𝑐𝑙𝑢𝑠𝑡𝑒𝑟
+1.00
+
+2.00
+
+3.00
+
+xi1
+
+4.00
+
+5.00
+
+6.00
+
+Clustering
+Formalization of the Clustering Problem
+
+𝑇
+
+• Given a dataset 𝑿 = 𝒙1 , 𝒙2 , … , 𝒙𝑁 where 𝒙𝑖 = 𝑥𝑖1 , … 𝑥𝑖𝑗 … , 𝑥𝑖𝑃 is a sample in the 𝑃dimensional feature space, 𝑁 is the number of samples
+• The clustering of 𝑿 is the partitioning of 𝑿 into 𝐾 clusters 𝒞1 , 𝒞2 , … , 𝒞𝐾 satisfying the
+following conditions:
+• Each sample should be assigned to a cluster, i.e.
+𝐾
+
+ራ
+𝑘=1
+
+𝒞𝑘 = 𝑿
+
+• Each cluster has at least one sample assigned to it, i.e.
+𝒞𝑘 ≠ 𝜙, 𝑘 = 1, … , 𝐾
+• For hard clustering, each sample is assigned to one and only one cluster, i.e.
+𝒞𝑘 ሩ 𝒞𝑗 = 𝜙,
+18 of 74
+
+𝑤ℎ𝑒𝑟𝑒 𝑘 ≠ 𝑗
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Formalization of the Clustering Problem
+
+15 data
+samples
+19 of 74
+
+Sample
+
+𝑥𝒊1
+
+𝑥𝒊2
+
+1
+2
+3
+4
+5
+6
+7
+8
+9
+10
+11
+12
+13
+14
+15
+
+4.40
+3.25
+3.10
+4.83
+3.63
+3.26
+4.89
+4.50
+4.99
+4.12
+2.21
+2.97
+2.40
+2.10
+1.13
+
+4.57
+3.92
+4.25
+4.31
+3.60
+1.64
+1.33
+2.01
+2.47
+2.12
+2.51
+4.10
+2.45
+3.30
+2.05
+
+•
+• 𝒞𝑘 ≠ 𝜙, 𝑘 = 1,2,3
+• 𝒞𝑘 ‫ 𝜙 = 𝑗𝒞 ځ‬for 𝑘 ≠ 𝑗
+Clustering
+5.00
+
+1
+3
+12
+
+4.50
+
+2
+
+4.00
+
+5
+
+3.00
+2.50
+
+4
+
+𝒞1
+
+14
+
+3.50
+
+xi2
+
+2 features
+
+Data matrix:
+𝑥1,1 𝑥1,2
+𝑥2,1 𝑥2,2
+𝑿=
+⋮
+⋮
+𝑥15,1 𝑥15,2
+
+‫ڂ‬3𝑘=1 𝒞𝑘 = 𝒳
+
+𝒞3
+
+1113
+
+9
+10
+
+15
+
+2.00
+
+8
+
+6
+
+𝒞2
+
+1.50
+
+7
+
+1.00
+0.50
+0.00
+0.00
+
+1.00
+
+2.00
+
+3.00
+
+xi1
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+4.00
+
+5.00
+
+6.00
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3
+20ofof35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering
+Proximity Measures
+
+• Cosine Similarity
+• Euclidean Distance
+• Manhattan Distance
+• Minkowski Distance
+• Mahalanobis Distance
+
+21 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3
+22ofof35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Problem Statement
+
+• Given a set of data samples 𝑿 = 𝒙𝟏 , 𝒙2 , … , 𝒙𝑁 , where 𝒙𝑖 = 𝑥𝑖1 , 𝑥𝑖2, … , 𝑥𝑖𝑃 𝑇 ∈ ℝ𝑃 , and 𝑃
+is the number of features
+
+• The k-means algorithm partitions the given data into 𝑘 clusters 𝒞1 , 𝒞2 , … , 𝒞𝑘 :
+• The number of clusters, 𝑘, is predefined by the user
+• Each sample is assigned to a cluster ‫=𝑗𝑘ڂ‬1 𝒞𝑗 = 𝑿, the samples in 𝒞𝑗 has smaller
+Euclidean distance than samples not in 𝒞𝑗
+• Each cluster 𝒞𝑗 has a cluster center (called centroid), represented by the mean of all
+1
+σ 𝑥𝑖 , 𝑥𝑖 ∈ 𝒞𝑗
+the samples in 𝒞𝑗 : 𝑚𝑗 =
+𝒞𝑗
+
+• k-Means clustering is a centroid-based clustering
+
+23 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Standard Algorithm
+
+Predefine 𝑘, the k-Means algorithm works as follows:
+1. Randomly choose 𝑘 samples from the data to be k initialized
+centroids 𝑚1 , … , 𝑚𝑘
+2. Assignment step: Assign each data point 𝒙𝒊 to the cluster 𝒞𝑗
+with the nearest centroids 𝑚𝑗 , measured by the Euclidean
+distance such that:
+(𝑡)
+
+𝒞𝑗
+3.
+
+= 𝒙𝒊 : 𝒙𝒊 − 𝑚𝑗
+
+𝑡
+𝟐
+
+≤ 𝒙𝒊 − 𝑚𝑙
+
+𝑡
+𝟐
+
+Step2: associating samples
+with the nearest centroids.
+
+∀𝑙, 1 ≤ 𝑙 ≤ 𝑘
+
+Update step: Re-compute the centroids (mean) 𝑚1 , … , 𝑚𝑘 of
+all clusters 𝒞1 , 𝒞2 , … , 𝒞𝑘 with the current cluster
+memberships:
+1
+σ 𝑥𝑖 , 𝑥𝑖 ∈ 𝒞𝑗 ∀𝑗, 1 ≤ 𝑗 ≤ 𝑘
+𝑚𝑗 =
+𝒞𝑗
+
+4.
+5.
+
+Step1: initialize 3 centroids
+
+If the convergence criterion is not met, repeat steps 2 and 3
+During the inference, the cluster membership is assigned as:
+argmin 𝒙𝒊 − 𝑚𝑗 1 ≤ 𝑗 ≤ 𝑘
+𝑗
+
+24 of 74
+
+𝟐
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Step 3: The mean of
+the 3 clusters
+becomes the new
+centroids.
+
+Step 4: Steps 2 and 3 are
+repeated until convergence
+reached.
+
+𝒌-Means Clustering
+Convergence Criteria
+
+• Cluster memberships become static:
+No (or minimum) re-assignments of data samples to different clusters, or
+
+• Centroids become static:
+No (or minimum) change of centroids , or
+• Change in the cost, sum of squared Euclidean distances (SSD), (𝑆𝑆𝐷(𝑡) − 𝑆𝑆𝐷(𝑡+1)),
+measured between iterations, drops to a minimum, where
+2
+𝑘
+Cost: 𝑆𝑆𝐷 = σ𝑗=1 σ𝒙𝒊 ∈𝐶𝑗 𝑑 𝒙𝑖 , 𝒎𝑗
+
+• 𝐶𝑗 is the 𝑗𝑡ℎ cluster
+• 𝒎𝑗 is the centroid of cluster 𝐶𝑗 (the mean vector of all the data points in 𝐶𝑗 ),
+• 𝑑 𝒙𝑖 , 𝒎𝑗 is the distance between data sample 𝒙𝒊 and centroid 𝒎𝑗
+
+25 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Example
+
+Step 1: Predefine k=3, randomly choose 𝑚1 , 𝑚2, 𝑚3 from all data points to be initialized
+centroids
+
+𝒎1
+
+𝒎2
+
+𝒎3
+
+26 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Example
+
+Step 2: Assignment step: determine the cluster membership for each sample by the
+Euclidean distance 𝒞𝑗(𝑡) = 𝒙𝒊: 𝒙𝒊 − 𝑚𝑗 𝑡 ≤ 𝒙𝒊 − 𝑚𝑙 𝑡 ∀𝑙, 1 ≤ 𝑙 ≤ 3
+𝟐
+
+𝟐
+
+𝒎1
+
+𝒎1
+
+𝒎2
+
+𝒎2
+
+𝒎3
+
+𝒎𝟑
+
+27 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Example
+
+Step 3: Update step: Re-estimate centroids (mean) of the current clusters 𝑚𝑗 =
+1
+centroids move to the mean of the clusters
+σ 𝑥𝑖 , 𝑥𝑖 ∈ 𝒞𝑗 ∀𝑗, 1 ≤ 𝑗 ≤ 3
+𝒞𝑗
+
+𝒎1
+
+𝒎1
+
+𝒎2
+𝒎3
+𝒎2
+𝒎3
+28 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Example
+
+Step 2 (2nd iteration): Assignment step: re-assign cluster membership for each point
+
+convergence not met because of cluster membership update
+
+𝒎1
+
+𝒎1
+
+𝒎3
+
+𝒎3
+
+𝒎2
+
+29 of 74
+
+𝒎2
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Example
+
+Step 3 (2nd iteration): update step: Re-estimate centroids
+𝒎1
+
+𝒎1
+
+𝒎3
+𝒎2
+
+30 of 74
+
+𝒎2
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒎3
+
+𝒌-Means Clustering
+Example
+
+Step 2 (3rd iteration): Assignment step: Re-assign cluster membership for each point
+
+𝒎1
+
+𝒎2
+
+31 of 74
+
+𝒎3
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒎1
+
+𝒎2
+
+𝒎3
+
+𝒌-Means Clustering
+Example
+
+Step 3 (3rd iteration): update step Re-estimate centroids
+
+𝒎1
+
+𝒎1
+
+𝒎2
+
+32 of 74
+
+𝒎3
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒎2
+
+𝒎3
+
+𝒌-Means Clustering
+Example
+
+Step 2 (4th iteration): Re-assign cluster membership for each point
+Since there is no change in cluster membership, algorithm convergences.
+
+𝒎1
+
+𝒎1
+
+𝒎2
+
+33 of 74
+
+𝒎3
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒎2
+
+𝒎3
+
+𝒌-Means Clustering
+Initialization
+
+3 clusters
+
+K=3
+
+K=8
+
+Initialization of k-means clustering
+involves two important aspects:
+• Choosing the number of clusters, k
+• Setting k to be too large or too small
+results in poor clustering
+Random selection of centroids
+
+Random selection of centroids
+
+• Methods to initialize k centroids
+• Affects the speed of convergence
+Iteration 1
+
+34 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Iteration 2
+
+Iteration 1
+
+Iteration 2
+
+𝒌-Means Clustering
+Choice of 𝑘
+
+Three most common ways of selecting the number of clusters 𝑘
+1. Utilize domain knowledge or any other insight about the data.
+For instance, when we want to cluster cars sold last year, 𝑘 will best be the number
+of car manufacturers in the market
+2. Run the algorithms several times for different values of 𝑘 and select such 𝑘 that
+results in the smallest value of total sum of squared Euclidean distances
+2
+σ𝑘𝑗=1 σ𝒙𝒊 ∈𝐶𝑗 𝑑 𝒙𝑖 , 𝒎𝑗
+3. Perform cross-validation and select such 𝑘 that performs the best on a hold-out
+validation dataset.
+
+35 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Strengths
+
+• Simple: easy to understand and to implement
+• Efficient: time complexity is 𝑂(𝑡𝑘𝑁), where
+- 𝑁 is the number of data samples,
+- 𝑘 is the number of clusters,
+- 𝑡 is the number of iterations.
+• Since both 𝑘 and 𝑡 are small, k-Means is considered a linear algorithm.
+
+• k-Means is the most popular clustering algorithm using Euclidean distance measure
+• k-means algorithm does not guarantee convergence to a global optimum if SSD is used.
+The global optimum is hard to find due to complexity
+
+36 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+
+dataset
+
+Weakness
+
+5
+
+outlier
+
+4
+
+3
+2
+
+1
+
+• The user needs to specify 𝑘
+
+0
+
+0
+
+• The algorithm is only applicable if the mean of the
+cluster is defined
+• For categorical data, k-Mode is used – the centroid
+is represented by most frequent values
+• The algorithm is sensitive to outliers
+• Outliers are data samples that are very far away
+from (dissimilar to) other data points
+• Outliers could be errors in the data recording
+(noise) or some special data points with very
+different values
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10 11 12 13
+
+undesirable clustering
+5
+
+outlier
+
+4
+
+3
+2
+
+1
+0
+0
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10 11 12 13
+
+ideal clustering
+outlier
+
+5
+4
+
+3
+2
+
+1
+0
+
+0
+
+37 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+1
+
+2
+
+3
+
+4
+
+5
+
+6
+
+7
+
+8
+
+9
+
+10 11 12 13
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3
+38ofof35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝒌-Means Clustering
+Variation of k-Means
+
+Mini-batch 𝑘-Means
+
+𝑘-Medians
+k-Medoid Clustering
+
+39 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+Limitations of k-Means
+
+k-means does not model the data distribution and is better suited when:
+• Clusters are near symmetrical in shape (distance to cluster centroid is relatively same)
+• No overlapping between clusters
+k-means is a hard clustering method, which does not provide the probability (degree) of cluster membership
+
+Overlapping dataset
+
+40 of 74
+
+k-Means Clustering
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Desired Clustering
+
+GMM Clustering
+Gaussian Mixture Models
+
+• The Gaussian Mixture Model (GMM) is a probabilistic model for representing several
+normally distributed data within an overall data distribution.
+
+41 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+
+GMM assumes that data points are generated from a mixture of
+Gaussian distributions, each representing a cluster, with its own
+mean and covariance.
+Expectation-Maximization (EM) Algorithm:
+• Expectation (E-Step): Calculate the probability (responsibility)
+that each data point belongs to each Gaussian component based
+on the current parameters.
+
+Mixture of 3 Gaussians in 1-d
+
+• Maximization (M-Step): Update the parameters (means,
+covariances, and mixture weights) of the Gaussian components to
+maximize the likelihood of the observed data.
+Iteration: The E-step and M-step are repeated iteratively until
+convergence, typically when the change in likelihood or
+parameters falls below a threshold.
+Cluster Assignment: Data points are assigned to the Gaussian
+component to which they have the highest probability of
+belonging.
+42 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Mixture of 3 Gaussians in 2-d
+
+GMM Clustering
+Example
+
+EM Algorithm Example: A Gaussian mixture of 2 models
+• Initialization
+
+43 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+Example
+
+EM Algorithm Example: A Gaussian mixture
+of 2 models
+
+• Iteration 0
+• Cluster Means
+
+𝝁1 =
+
+1.1000
+2.9000
+, 𝝁2 =
+2.1000
+3.9000
+
+• Cluster Covariances:
+
+44 of 74
+
+𝚺1 =
+
+1.1052
+0.0000
+
+0.0000
+,
+2.2103
+
+𝚺2 =
+
+3.3155
+0.0000
+
+0.0000
+4.4207
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+Example
+
+EM Algorithm Example: A Gaussian mixture of 2 models
+• Iteration 50
+• Cluster Means
+
+𝝁1 =
+
+2.0690
+,
+3.0228
+
+𝝁2 =
+
+2.7500
+2.2505
+
+• Cluster Covariances:
+
+𝚺1 =
+
+5.5456
+0.0000
+
+0.0000
+,
+7.5187
+
+𝚺2 =
+
+9.9789
+0.0000
+
+0.0000
+7.4052
+
+45 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+Example
+
+EM Algorithm Example: A Gaussian mixture of 2 models
+• Iteration 100
+• Cluster Means
+
+𝝁1 =
+
+0.6496
+4.7642
+, 𝝁2 =
+4.6208
+0.2020
+
+• Cluster Covariances:
+
+𝚺1 =
+
+5.3102
+0.0000
+
+0.0000
+,
+4.2118
+
+𝚺2 =
+
+5.4851
+0.0000
+
+0.0000
+1.7956
+
+46 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+GMM Clustering
+Example
+
+EM Algorithm Example: A Gaussian mixture of 2 models
+• Iteration 150
+• Cluster Means
+
+𝝁1 =
+
+−6.6762
+5.0099
+, 𝝁2 =
+4.8963
+0.0136
+
+• Cluster Covariances:
+
+47 of 74
+
+𝚺1 =
+
+2.5315
+0.0000
+
+0.0000
+,
+2.6476
+
+𝚺2 =
+
+3.6354
+0.0000
+
+0.0000
+0.6563
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3
+48ofof35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Evaluating Clustering Performance
+
+• Clustering performance evaluation, or cluster validation, is an integral part of the process
+of developing a clustering model.
+• Not as trivial as counting the number of errors or the precision and recall of a supervised
+classification algorithm.
+• An evaluation metric could measure if the results produced by the clustering algorithm:
+• Are similar to some ground truth set of classes, or
+• Satisfy some assumption such that members belong to the same class are more
+similar than members of different classes according to some similarity metric.
+• Ground truth may not always be available to allow for a solid evaluation metric
+• The evaluation metric should be independent of the absolute values of the labels,
+i.e., a permutation of the class or cluster label values will not change the evaluation
+scores in any way.
+
+49 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Evaluating Clustering Performance
+Internal vs External
+
+• Internal Evaluation
+
+• Clustering result is evaluated based on the data that was clustered itself
+• These methods usually assign the best score to the algorithm that produces clusters
+with high similarity within a cluster and low similarity between clusters.
+• High scores on an internal measure do not necessarily result in effective information
+retrieval applications
+• Biased towards algorithms that use the same cluster model, i.e. distance based
+algorithms such as k-means will score high with a distance-based internal evaluation
+measure.
+• Example measures: Davies-Bouldin Index, Dunn Index, Silhouette Coefficient
+
+50 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Evaluating Clustering Performance
+Internal vs External
+
+• External Evaluation
+
+• Clustering results are evaluated based on data that was not used for clustering,
+such as known class labels and external benchmarks
+• Such benchmarks consist of a set of pre-classified items, and these sets are often
+created by (expert) humans.
+• Benchmark sets are referred to as “gold standard” or “ground truth”
+• These evaluation methods measure how close the generated clustering is to the
+predetermined benchmark classes.
+• Example measures:
+- Purity
+- Rand measure
+- F-measure
+- Jaccard index
+- Dice index
+- Mutual Information score
+51 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering Metrics
+k-Means vs GMM
+
+𝑘-Means vs. GMM
+
+Measure
+
+GMM performs better
+when measured by
+external metrics
+
+52 of 74
+
+Internal
+metrics:
+External
+Metrics:
+
+Davies-Bouldin Score
+Dunn Index
+Silhouette Coefficient
+Adjusted Rand Index
+Mutual Information Score
+Cluster Purity
+
+desired
+value
+↓
+↑
+↑
+↑
+↑
+↑
+
+k-Means
+
+GMM
+
+Range
+
+0.701
+0.012
+0.483
+0.582
+0.639
+0.835
+
+0.776
+0.020
+0.451
+0.870
+0.932
+0.954
+
+[0,1]
+[0,∞]
+[-1,+1]
+[0,1]
+[0,1]
+[0,1]
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Clustering Metrics
+Summary
+Internal
+Davies-Boudlin –
+• Similarity between each cluster and its
+most similar one.
+• (Lower means more dissimilar to all other
+clusters)
+Dunn –
+• Measures density of cluster
+• Small variance within a cluster
+• Distance of means between clusters
+Silhouette –
+
+External
+Rand-Index • Agreement between object pairs and
+ground-truth
+Mutual Information Score –
+• Measure of overlap between computed an
+ground-truth cluster on basis of
+information theory
+Cluster Purity –
+• Extent to which clusters contain a single
+class
+
+• Contrasts the average distance to
+elements in the same cluster with
+the average distance to elements
+in other clusters
+53 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Outline and Objectives
+
+1. Introduction
+a. Definition
+b. Applications
+c. Formalization of the clustering problem
+2. Proximity measures for clustering
+
+Objectives:
+1. Understand clustering
+2. Set up a clustering problem
+3. Learn Proximity measures
+4. Introduced to GMM
+
+3. k-means clustering
+a. Problem Statement
+b. Convergence Criterion
+c. Choosing k
+d. Limitations
+
+5. Assess clustering algorithms
+
+4. Other methods
+5. Evaluation
+6. Segmentation as a clustering problem
+3
+54ofof35
+74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+Image Segmentation as a Clustering Problem
+
+• The goal of image segmentation is to
+separate an image into “coherent
+regions”
+• What is coherent?
+• Spatial proximity
+• Similar color
+• Similar texture
+• Applications
+• Finding skin-colored regions
+• Finding moving objects
+• Foreground/background
+separation
+• Etc.
+55 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+Image Segmentation as a Clustering Problem
+
+• Partition an image into arbitrarily shaped
+regions containing pixels with similar
+colors and positions
+• Each pixel is represented by a feature
+vector 𝒙𝑖 ∈ 𝑅 3+2 containing its color
+channels and location coordinates.
+• Clustering algorithms can be used to
+process those feature vectors as samples
+and group them based on similarity into
+clusters, i.e. coherent regions.
+• Feature vectors may use other color
+spaces such as 𝐿∗ , 𝑎 ∗ , 𝑏 ∗ , and other
+features such as texture.
+56 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+Example
+
+1. Using k-Means
+2. Using GMM
+3. Using Mean-Shift
+
+57 of 74
+
+Image 1: Simple Shapes
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image 2: Statue
+
+Image Segmentation
+Example
+All clustering methods perform
+well on the simple shape image
+
+Source Image
+
+58 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+Example
+
+• Image color spaces are not equally separable, therefore clustering performance
+depends on color space
+Source Image
+
+59 of 74
+
+Not separable 𝑅𝐺𝐵 Color space
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Separable 𝐿∗ , 𝑏 ∗ , 𝑎∗ Color space
+
+𝑅𝐺𝐵 Color space
+
+Image Segmentation
+k-Means
+
+(1.1) Clustering based on 𝑅𝐺𝐵 color space
+
+60 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝐿∗ , 𝑏 ∗ , 𝑎∗ Color space
+
+Image Segmentation
+k-Means
+
+(1.2) Clustering based on 𝐿∗ 𝑎∗ 𝑏 ∗ color space
+
+61 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+
+𝑎∗ , 𝑏 ∗ color space
+
+k-Means
+
+(1.3) Clustering based on 𝑎∗ , 𝑏 ∗ color space
+
+62 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+GMM
+
+𝑎∗ , 𝑏 ∗ channels of the statue image
+
+63 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝑅𝐺𝐵 Color space
+
+Image Segmentation
+GMM
+
+(2.1) Clustering based on 𝑅𝐺𝐵 color space
+
+64 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝐿∗ , 𝑏 ∗ , 𝑎∗ Color space
+
+Image Segmentation
+GMM
+
+(2.2) Clustering based on 𝐿∗ 𝑎∗ 𝑏 ∗ color space
+
+65 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+
+𝑎∗ , 𝑏 ∗ color space
+
+GMM
+
+(2.3) Clustering based on 𝑎∗ , 𝑏 ∗ channels only
+
+66 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝑅𝐺𝐵 Color space
+
+Image Segmentation
+Mean-Shift
+
+(3.1) Clustering based on 𝑅𝐺𝐵 color space
+
+67 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+𝐿∗ , 𝑏 ∗ , 𝑎∗ Color space
+
+Image Segmentation
+Mean-Shift
+
+(3.2) Clustering based on 𝐿∗ , 𝑎∗ , 𝑏 ∗ color space
+
+68 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Image Segmentation
+
+𝑎∗ , 𝑏 ∗ color space
+
+Mean-Shift
+
+(3.3) Clustering based on 𝑎∗ , 𝑏 ∗ channels only
+
+69 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Appendix A:
+ML Chapter Notations
+• 𝑥𝑖 : a single feature
+
+• 𝑑 𝒙𝑖 , 𝒎𝑗 : the distance between data sample 𝒙𝒊 and
+centroid 𝒎𝑗
+
+• 𝒙𝑖 : feature vector (a data sample)
+• 𝒙:,𝑖 : feature vector of all data samples
+• 𝑿: matrix of feature vectors (dataset)
+• 𝑁: number of data samples
+
+• 𝑑′ 𝑧 : the intra-cluster distance of cluster
+1
+
+• 𝜎𝑟 : average distance, 𝑁 σ𝑁
+𝑖=1 𝑑(𝒙𝑖 , 𝒎𝑟 )
+
+• 𝑚: degree of polynomial
+• 𝑃: number of features in a feature vector
+• 𝜃𝑖 : a single model coefficient (parameter)
+• 𝜽: coefficient vector
+
+• DB: Davies-Bouldin index
+• D: Dunn index
+• 𝑅𝐼 𝑹, 𝑸 : Rand Index for cluster R and Q
+• s(𝒙𝑖 ): silhouette coefficient of a sample point 𝒙𝑖
+
+• 𝜀: error margin
+
+• 𝑹 = 𝑹𝟏, … , 𝑹𝒖 : ground truth clustering
+
+• 𝛼: learning rate
+
+• 𝑸 = 𝑸𝟏, … , 𝑸𝒗 : computed clustering
+
+• 𝛾: bias factor
+
+• Bold letter/symbol: vector
+
+• 𝐶𝑗 : jth cluster
+• 𝒎𝑗 : the centroid of cluster 𝐶𝑗 (the mean vector of all
+the data points in 𝐶𝑗 ),
+70 of 74
+
+• 𝑑(𝒎𝑟 , 𝒎𝑠 ) : the inter-cluster distance between
+clusters 𝑟 and 𝑠
+
+• Bold capital letters/symbol: matrix
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+𝜎
+
+Standard Deviation
+
+𝑆
+
+A Set,
+
+𝑆𝑖
+
+𝑖𝑡ℎ element of set 𝑆
+
+𝐴
+
+A Feature
+
+𝐶
+
+The set of classes in 𝑆
+
+𝑃𝑟 𝐶
+𝐼𝐺(𝑆, 𝐴)
+
+71 of 74
+
+Definition
+
+Proportion of the number of elements in class 𝐶 to the number of elements in set
+𝑆.
+Information Gain. The change in certainty measured before and after a set 𝑆 is split based
+on feature 𝐴.
+
+𝐸 𝑆
+
+Entropy of an entire set 𝑆. (σ𝑐∈𝐶 −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐))
+
+𝐻(𝑆)
+
+Entropy or the average number of information bits per symbol of the sequence 𝑆
+
+𝐸 𝑆, 𝐴
+
+Entropy of an attribute 𝐴 in set 𝑆.
+
+𝐼(𝑆)
+
+Entropy Information. Entropy – Information Gain.
+
+Pr(𝑆𝑖 )
+
+The probability of occurrence of the symbol 𝑆𝑖
+
+Pr(𝑆𝑖 𝑆𝑗 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 𝑆𝑗 𝑆𝑘
+
+Pr(𝑆𝑖 |𝑆𝑗 , 𝑆𝑘 )
+
+The probability of occurrence of the sequence 𝑆𝑖 given that 𝑆𝑗 𝑆𝑘 has occurred
+already
+
+𝐺
+
+Graph
+
+𝑉
+
+Vertices (nodes)
+
+𝐸
+
+Edges. Elements of 𝐸 are pair (v, w) where v, w are vertices.
+
+𝒙 = (𝒙 , 𝒙 )
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+Data points (vector)
+
+Notation
+
+72 of 74
+
+Notation
+
+Definition
+
+𝑃
+
+Dimensionality or number of features
+
+𝑁
+
+Number of samples
+
+𝐻(𝑋, 𝑌)
+
+Joint Entropy
+
+𝐼(𝑋, 𝑌)
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+𝐷𝐾𝐿 (𝑋| 𝑌
+
+KL Divergence from PX(n) to PY(n)
+
+𝐶𝐸 𝑋, 𝑌
+
+Cross Entropy
+
+𝑓0
+
+Fundamental Frequency
+
+𝑤0
+
+Fundamental Angular Frequency
+
+𝑗
+
+Imaginary unit
+
+𝑒 𝑗𝑤
+
+Complex exponential function used to represent different frequencies within the
+signal
+
+𝑋(𝑒 𝑗𝑤 )
+
+Fourier transform of the discrete time signal x[𝑛]
+
+x[𝑛]
+
+Discrete time signal, where n is the sample index
+
+𝐀𝐻
+
+conjugate transpose of matrix A
+
+𝑹xx
+
+Autocorrelation matrix
+
+𝜆
+
+Lagrange multiplier
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+𝐔
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [𝐮𝟏 , 𝐮𝟐 , … . 𝐮𝐝 ]
+
+Notation
+
+Notation
+𝑨 = 𝑼Σ𝑽𝑻
+
+𝑈 is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+𝑨 = 𝑼Σ𝑽𝑻
+
+Σ is a diagonal m×nm×n matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+𝑨 = 𝑼Σ𝑽
+
+𝑻
+
+𝑉 𝑇 is a square orthonormal n×nn×n matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+𝒀
+
+In the PCA case, when we choose 𝑘 ≤ 𝑑 PCs , the transformed data is
+expressed as 𝒀
+
+𝑿𝒓𝒆𝒄𝒐𝒏
+
+73 of 74
+
+Definition
+
+If we choose 𝑘 ≤ 𝑑 PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as 𝑿𝒓𝒆𝒄𝒐𝒏; the loss takes place
+when 𝑘 < 𝑑
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+74 of 74
+
+AI First - Clustering | G. AlRegib | Mar. 05, 2025
+
+

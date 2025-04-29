@@ -1,0 +1,2946 @@
+ECE 2806: AI First (AI Foundations)
+Lectures 11, 12, & 13: Machine Learning – Regression
+Ghassan AlRegib
+
+Quiz 1
+
+You have until
+Wednesday, 19February-2025, to
+request a regrade of
+any problem.
+Make your request on
+Gradescope.
+
+2 of 76
+
+Announcements and Upcoming Deadlines
+
+1. Talk to me before you drop the class
+2. Check Piazza daily
+3. Documents, homework, lectures are updated
+regularly
+• Check regularly for updated versions
+
+3 of 76
+
+Upcoming Deadlines:
+Lab #2 Report:
+Friday, 21-Feb-2025 @11:59 p.m.
+Homework #3:
+Friday, 28-Feb-2025 @11:59 p.m.
+Lab #3 Report:
+Friday, 07-Mar-2025 @11:59 p.m.
+Withdraw with ’W’:
+Wednesday, 12-Mar-2025
+Homework #4:
+Friday, 14-Mar-2025 @11:59 p.m.
+Lab #4 Report:
+Friday, 28-Mar-2025 @11:59 p.m.
+Homework #5:
+Friday, 04-Apr-2025 @11:59 p.m.
+Quiz #2:
+Monday, 07-Apr-2025 in class
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+a. Simple and General models
+b. Gaussian distribution
+c. Cost function
+d. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+a. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+4 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Learning in an AI System
+Machine Learning
+
+5 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Regression
+Introduction
+Regression is a predictive task for modeling the relationship between input and output
+
+Amount of sales
+
+Is there a relationship
+between these two
+variables?
+
+The function 𝑓 𝑥 = 20 + 0.4𝑥 represented by
+the red line models a linear relationship
+
+Amount of sales
+
+• In machine learning, regression is a predictive
+task for modeling the relationship between
+input variable 𝒙 and continuous output variable
+𝑦 by fitting a function 𝑓( ) to observed data.
+This function is called a predictive regression
+model.
+
+Total rainfall
+Total rainfall
+6 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Regression
+Introduction
+
+Depending on the relationship between input variables 𝒙 and the output variable 𝑦, two types of
+regression models can be used:
+• Linear Regression Models: linear relationship
+• Polynomial Regression Models: non-linear relationship
+Linear
+
+7 of 76
+
+Linear
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Non-Linear
+
+Multi-output Regression
+Applications
+
+• Forest properties prediction: predicting forest vegetation height and canopy cover
+from features derived from satellite imagery data.
+• Soil quality prediction: estimating the abundances of Acari and Collembolans, and
+Shannon-Wiener biodiversity, from agricultural measures.
+• Monthly online product sales prediction based on product and advertising
+features
+
+• Estimating energy consumptions such as heating load and cooling load of
+residential buildings
+… etc.
+
+8 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+
+3. Multi-point Linear Regression
+
+5. Learn training models
+
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+9 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+Example
+
+• Let us look at an example of Better Life Index
+(OECD)
+• We observe a trend that Life Satisfaction Index
+increases linearly as GDP per capita increases
+Qatar
+
+Country
+
+10 of 76
+
+GDP per capita
+(USD)
+
+Life Satisfaction
+Index
+
+Hungary
+
+12,240
+
+4.9
+
+Korea
+
+27,195
+
+5.8
+
+France
+
+37,675
+
+6.5
+
+Australia
+
+50,962
+
+7.3
+
+United States
+
+55,805
+
+7.2
+
+Qatar
+
+87,661
+
+7.6
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+Example
+
+11 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+Example
+
+• In the case where samples are 1dimensional, a simple linear model fits
+a line to the samples. The line is
+determined by intercept 𝜃0 and slope
+𝜃1 :
+𝐿𝑖𝑓𝑒_𝑆𝑎𝑡𝑖𝑠𝑓𝑎𝑐𝑡𝑖𝑜𝑛
+= 𝜃0 + 𝜃1 × 𝐺𝐷𝑃_𝑝𝑒𝑟_𝑐𝑎𝑝𝑖𝑡𝑎
+• A few possible model fittings
+
+GDP per capita
+
+12 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+Example
+
+• The linear regression model that fits
+the dataset best:
+𝐿𝑖𝑓𝑒𝑆𝑎𝑡𝑖𝑠𝑓𝑎𝑐𝑡𝑖𝑜𝑛
+= 4.85 + 4.91 × 10−5
+× 𝐺𝐷𝑃_𝑝𝑒𝑟_𝑐𝑎𝑝𝑖𝑡𝑎
+
+13 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+General Linear Regression Model
+
+• More generally, given a dataset of 𝑁 samples
+𝒙1 , 𝑦1 , … 𝒙𝑁 , 𝑦𝑁 where input sample 𝒙𝑖 =
+𝑥𝑖1, 𝑥𝑖2, … , 𝑥𝑖𝑃 𝑇 ∈ ℝ𝑃 , and the scalar output 𝑦𝑖 ∈ ℝ, a
+linear regression model assumes that the relationship
+between 𝑦𝑖 and its corresponding input 𝒙𝑖 is linear.
+
+• The linear model is determined by a bias 𝜃0 , and a
+weights vector 𝜽 = 𝜃1 , 𝜃2 … 𝜃𝑃 𝑇 to fit a hyperplane.
+The relationship is modeled via the following form:
+
+𝑦𝑖 = 𝜃0 + 𝜃1 𝑥𝑖1 + 𝜃2 𝑥𝑖2
+
+𝑦𝑖 = 𝜃0 + 𝜃1 𝑥𝑖1 + ⋯ + 𝜃𝑃 𝑥𝑖𝑃 = 𝜃0 + 𝜽𝑻 𝒙𝑖 ,
+𝑖 = 1, … , 𝑁
+Fitting 3-dimensional data with a hyperplane
+
+14 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Linear Regression
+General Linear Regression Model
+
+• The linear relationship can be written more compactly, using the notation 𝒙𝑖 =
+1, 𝑥𝑖1 , 𝑥𝑖2 , … , 𝑥𝑖𝑃 𝑇 ∈ ℝ𝑃+1 to denote an input 𝒙𝑖 with a 1 placed on top of it. The
+weights and the bias are placed into a single coefficient vector
+𝜽 = 𝜃0 , 𝜃1 , 𝜃2 … 𝜃𝑃 𝑇 ∈ ℝ𝑃+1 . Then, these 𝑁 equations are stacked together and
+written in matrix notation as:
+𝒚 = 𝑿𝜽,
+where
+𝑦1
+𝒙1𝑇
+1 𝑥11
+1
+𝑇
+𝑦2
+𝑥𝑖1
+1 𝑥21
+𝒙
+2
+𝒚 = ⋮ , 𝒙𝑖 =
+,𝑿=
+=
+⋮
+⋮
+⋮
+⋮
+𝑦𝑁
+𝑥𝑖𝑃
+1 𝑥𝑁1
+𝒙𝑇𝑁
+15 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+𝜃0
+⋯ 𝑥1𝑃
+⋯ 𝑥2𝑃
+𝜃1
+,𝜽 =
+⋱
+⋮
+⋮
+⋯ 𝑥𝑁𝑃
+𝜃𝑃
+
+Linear Regression
+General Linear Regression Model
+
+ෝ
+• A linear regression predictor aims to estimate this relationship and find estimated 𝒚
+෡
+based on estimated coefficients 𝜽.
+Residual error
+This is expressed in matrix form as follows
+෡ or
+෡+𝜺 ,
+ෝ = 𝑿𝜽
+𝒚
+𝒚 = 𝑿𝜽
+
+where
+𝒙1𝑇
+𝑦ො1
+1
+1
+𝑇
+𝑥𝑖1
+1
+𝑦ො2
+𝒙
+2
+ෝ=
+𝒚
+, 𝒙𝒊 =
+,𝑿=
+=
+⋮
+⋮
+⋮
+⋮
+𝑥𝑖𝑃
+1
+𝑦ො𝑁
+𝒙𝑇𝑁
+
+𝑥11
+𝑥21
+⋮
+𝑥𝑁1
+
+⋯
+⋯
+⋱
+⋯
+
+𝑥1𝑃
+𝑥2𝑃 ෡
+,𝜽 =
+⋮
+𝑥𝑁𝑃
+
+𝜀1
+𝜃෠0
+𝜃෠1 , 𝜺 = 𝜀2
+⋮
+⋮
+𝜀𝑁
+𝜃෠𝑃
+
+෡
+ෝ is a direct result of estimated coefficient vector 𝜽.
+• Obviously, estimated target vector 𝒚
+෡
+Therefore, the objective in Linear Regression is to find the optimal 𝜽
+16 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Detour - Gaussian/Normal Distribution
+Defined by two numbers, mean and standard deviation
+
+• Gaussian/Normal Distribution
+
+f(X)
+
+Changing σ increases or
+decreases the spread.
+
+
+This is a bell-shaped curve
+with different centers and
+spreads depending on  and 
+Note constants:
+=3.14159
+e=2.71828
+17 of 76
+
+
+Changing μ shifts the
+distribution left or right.
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+X
+
+Detour
+Gaussian/Normal Distribution
+
+• No matter what  and  are,
+• the area between - and + is
+about 68%;
+• the area between -2 and +2
+is about 95%; and
+• the area between -3 and +3
+is about 99.7%.
+
+68% of
+the data
+
+Almost all values fall within 3 standard
+deviations.
+
+95% of the data
+
+99.7% of the data
+
+18 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+General Linear Regression Model
+Least Squares Cost Function
+
+• Recall that a linear regression predictor estimates the linear relationship between observed target
+෡ as following:
+variable 𝒚 and input variable 𝑿 via estimated coefficients 𝜽
+
+෡+𝜺
+𝒚 = 𝑿𝜽
+෡ and target 𝒚
+ෝ = 𝑿𝜽
+Where 𝜺 is the residual error between predictions 𝒚
+
+ෝ is i.i.d. (independently and identically distributed) distributed and
+• We often assume that 𝜺 = 𝒚 − 𝒚
+drawn from a Gaussian (normal) distribution. We denote this by 𝜺~𝒩(𝜇, 𝜎 2 ), where 𝜇 is the mean
+and 𝜎 2 is the variance.
+• The PDF of 𝜀𝑖 is given by
+
+𝑝 𝜀𝑖
+
+𝜀𝑖2
+=
+exp − 2
+2𝜎
+2𝜋𝜎
+1
+
+This implies that
+
+෡ 𝑻 𝒙𝑖
+𝑦𝑖 − 𝜽
+1
+෡ =
+𝑝 𝑦𝑖 |𝒙𝑖 ; 𝜽
+exp −
+2𝜎 2
+2𝜋𝜎
+19 of 76
+
+෡
+෡ 𝑻 𝒙𝑖 , 𝜎 2 )
+𝑦𝑖 |𝒙𝑖 ; 𝜽~𝒩(
+𝜽
+𝑦𝑖 is Gaussian distributed given 𝒙𝑖
+2
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Materials adapted from Murphy, Kevin P. Machine learning: a probabilistic perspective. MIT press, 2012.
+
+General Linear Regression Model
+Least Squares Cost Function
+
+෡ can be viewed as the likelihood function of 𝜽,
+෡ denoted as
+• For the entire dataset, 𝑝 𝒚|𝑿; 𝜽
+෡ 𝑿, 𝒚
+𝐿 𝜽;
+෡ is i.i.d. because 𝜺 is assumed i.i.d. The likelihood can be written as:
+• 𝒚|𝑿; 𝜽
+෡ 𝑿, 𝒚 = ς𝑁
+෡
+• 𝐿 𝜽;
+𝑖=1 𝑝 𝑦𝑖 |𝒙𝑖 ; 𝜽
+෡ 𝑿, 𝒚 =
+• log𝐿 𝜽;
+
+1
+= ς𝑁
+𝑖=1 2𝜋𝜎 exp
+
+1
+σ𝑁
+log
+exp
+𝑖=1
+2𝜋𝜎
+
+−
+
+෡𝑻 𝒙𝑖 2
+𝑦𝒊 −𝜽
+2𝜎2
+
+−
+
+෡𝑻 𝒙𝑖 2
+𝑦𝒊 −𝜽
+2𝜎2
+
+= 𝑁 log
+
+, taking the log probability:
+
+1
+2𝜋𝜎
+
+1
+𝑻𝒙
+෡
+− 2𝜎2 σ𝑁
+𝑦
+−
+𝜽
+𝒊
+𝑖
+𝑖=1
+
+2
+
+෡ using Max
+• We want to maximize such log probability over all possible configurations of 𝜽
+෡ 𝑿, 𝒚 ,
+Likelihood Estimation. Equivalently, we minimize the negative log-likelihood −log𝐿 𝜽;
+which is equivalent to:
+𝑁
+
+1
+෡𝑻𝒙𝑖
+෍
+𝑦
+−
+𝜽
+𝒊
+2𝜎 2
+
+20 of 76
+
+2
+
+AI First - Regression | 𝑖=1
+G. AlRegib | Feb. 17-24, 2025
+
+Materials adapted from Murphy, Kevin P. Machine learning: a probabilistic perspective. MIT press, 2012.
+
+General Linear Regression Model
+Least Squares Cost Function
+
+෡ 𝑿, 𝒚 , which
+෡ , we minimize the negative log-likelihood −log𝐿 𝜽;
+• To find the optimal 𝜽
+෡ that measures the distance between estimated 𝒚
+ෝ
+can be viewed as a cost function 𝐿 𝜽
+and target 𝒚
+• Such cost function is called Least Squares cost function or Mean Square Error (𝑀𝑆𝐸):
+𝑁
+
+෡ =
+𝐿 𝜽
+
+𝑁
+
+1
+1
+2
+෡𝑻 𝒙𝑖 − 𝑦𝑖
+෍(𝑦ො𝑖 − 𝑦𝑖 ) = ෍ 𝜽
+𝑁
+𝑁
+𝑖=1
+
+2
+
+𝑖=1
+
+• The Least Squares cost function computes the total squared error between each model
+prediction and the associated data sample
+Left figure: solid error bars are
+the difference between samples
+(dots) and predictions (line)
+
+21 of 76
+
+Right figure: The least squares
+error can be thought as the total
+area of the blue squares
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+General Linear Regression Model
+Least Squares Cost Function
+
+෡ be the cost function that
+• Let 𝐿 𝜽
+measures the difference between
+ෝ and desired outputs 𝒚
+predictions 𝒚
+෡ ∗ such
+• We want to find the optimum 𝜽
+that:
+෡ ∗ = argmin 𝐿(𝜽)
+෡
+𝜽
+෡
+𝜽
+
+• Considering the change in the loss
+function with respect to ෡𝜽, the cost
+function is minimum when
+
+෡
+𝑑𝐿 𝜽
+෡
+𝑑𝜽
+
+=0.
+
+• The Least Squares cost function for linear
+regression is convex quadratic.
+෡ can be found by solving its
+Optimal 𝜽
+Normal Equation.
+22 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+General Linear Regression Model
+Optimal Parameters
+
+෡ =
+• The least squares cost function 𝑳 𝜽
+෡ =
+𝑳 𝜽
+
+1
+𝑁
+
+෡ =
+𝑳 𝜽
+
+1
+𝑁
+
+෡−𝒚
+𝑿𝜽
+
+𝑇
+
+1 𝑁
+σ (𝑦ො
+𝑁 𝑖=1 𝑖
+
+− 𝑦𝑖 )2 can be written in matrix form as:
+
+෡−𝒚
+𝑿𝜽
+
+෡ 𝑇 𝑿𝜽
+෡ − 𝑿𝜽
+෡ 𝑇 𝑦 − 𝑦 𝑇 𝑿𝜽
+෡ + 𝒚𝑻 𝒚 =
+𝑿𝜽
+
+1
+෡ 𝑻 𝑿𝑻 𝑿𝜽
+෡−𝜽
+෡ 𝑻 𝑿𝑻 𝒚 − 𝑦 𝑇 𝑿𝜽
+෡ + 𝒚𝑻 𝒚)
+(𝜽
+𝑁
+
+Taking its derivative and equate it to 0 will give the Normal Equation:
+
+෡ = 𝑿𝑇 𝑿 −1 𝑿𝑇 𝒚
+𝜽
+The above is the Normal Equation, which gives a direct solution for the optimal
+෡
+coefficient vector 𝜽
+23 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+General Linear Regression Model
+
+Recall
+
+Derivation of Normal Equations
+
+• First order
+
+෡ =
+• The least squares cost function 𝑳 𝜽
+1 𝑁
+σ (𝑦ො − 𝑦𝑖 )2 can
+𝑁 𝑖=1 𝑖
+෡ = 1 𝑿𝜽
+෡−𝒚 𝑇
+𝑳 𝜽
+𝑁
+
+෡ =
+• 𝑳 𝜽
+
+be written in matrix form as:
+
+1
+෡ 𝑻 𝑿𝑻 𝑿 𝜽
+෡−
+(𝜽
+𝑁
+
+•
+
+𝜕𝐿𝜽෡
+෡
+𝜕𝜽
+
+=
+
+•
+
+𝜕
+෡
+𝜕𝜽
+
+෡ 𝑻 𝑿𝑻 𝑿𝜽
+෡ = 𝑿𝑻 𝑿 + 𝑿𝑻 𝑿 𝜽
+෡ = 2𝑿𝑻 𝑿𝜽
+෡
+𝜽
+
+•
+
+𝜕
+෡
+𝜕𝜽
+
+෡ 𝑻 𝑿𝑻 𝒚 =
+𝜽
+
+24 of 76
+
+𝜕𝐿𝜽෡
+෡
+𝜕𝜽
+
+=
+
+1
+𝑁
+
+𝜕𝐿𝜽෡
+෡
+𝜕𝜽
+
+𝜕
+෡
+𝜕𝜽
+
+෡ = 𝑿𝑻 𝒚
+𝑦 𝑇 𝑿𝜽
+
+෡ − 2𝑿𝑇 𝒚
+2𝑿𝑇 𝑿𝜽
+
+=𝒂
+
+𝜕 𝒙𝑻 𝑨𝒙
+𝜕𝒙
+
+= 𝑨 + 𝑨𝑻 𝒙
+
+= 0:
+෡ − 2𝑿𝑇 𝒚 = 0
+2𝑿𝑇 𝑿𝜽
+
+𝜕
+෡𝑻 𝑻 ෡ ෡𝑻 𝑻
+෡ ൫𝜽 𝑿 𝑿 𝜽 − 𝜽 𝑿 𝒚 −
+𝜕𝜽
+
+෡ + 𝒚𝑻 𝒚൯
+𝑦 𝑇 𝑿𝜽
+
+• Thus
+
+• When
+
+෡ 𝑻 𝑿𝑻 𝒚 − 𝑦 𝑇 𝑿𝜽
+෡ + 𝒚𝑻 𝒚)
+𝜽
+
+• Its derivative is:
+
+=
+
+𝜕 𝒂𝑇 𝒙
+𝜕𝒙
+
+• Second order
+
+෡−𝒚
+𝑿𝜽
+
+෡ 𝑇 𝑿𝜽
+෡ − 𝑿𝜽
+෡ 𝑇 𝑦 − 𝑦 𝑇 𝑿𝜽
+෡ + 𝒚𝑻 𝒚 =
+𝑿𝜽
+
+1
+𝑁
+
+•
+
+𝜕 𝒙𝑇 𝒂
+𝜕𝒙
+
+෡ = 2𝑿𝑇 𝒚
+2𝑿𝑇 𝑿𝜽
+𝑿𝑇 𝑿
+
+−1
+
+෡ = 𝑿𝑇 𝑿
+𝑿𝑇 𝑿 𝜽
+
+෡ = 𝑿𝑇 𝑿
+𝜽
+
+−1 𝑿𝑇 𝒚
+
+−1 𝑿𝑇 𝒚
+
+• The above is the Normal Equation which
+gives a direct solution for the optimal
+෡
+coefficient vector 𝜽
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+General Linear Regression Model
+Geometric Interpretation
+𝒙1𝑇
+1
+𝑇
+1
+For a dataset 𝑿 = 𝒙2 =
+⋮
+⋮
+1
+𝒙𝑇𝑁
+
+𝑥11
+𝑥21
+⋮
+𝑥𝑁1
+
+⋯ 𝑥1𝑃
+⋯ 𝑥2𝑃
+,
+⋱
+⋮
+⋯ 𝑥𝑁𝑃
+
+𝑦ො
+
+we assume 𝑁 > 𝑃 + 1, i.e., there are more samples than
+features.
+
+𝑦ො − 𝑦
+
+The columns of 𝑿 = [𝟏, 𝒙:,1..., 𝒙:,𝑃 ] define a (P+1)dimensional linear subspace. We denote this subspace as
+span 𝑿 or span{𝟏, 𝒙:,1 ..., 𝒙:,𝑃 }.
+ෝ ∈ ℝ𝑁 that lies in such linear
+We want to estimate 𝒚
+subspace and is as close as possible to
+ෝ−𝒚 2
+𝒚:
+argmin
+𝒚
+ෝ∈span{𝟏, 𝒙:,1 ..., 𝒙:,𝑃 }
+𝒚
+
+ෝ (green arrow) and 𝒚
+ෝ − 𝒚 (red arrow)
+𝒚
+2𝐷 linear subspace (green) spanned by
+1,1,1 𝑇 and 1, −1, 1 𝑇
+
+ෝ can be viewed as an orthogonal projection of 𝒚 onto span{𝟏, 𝒙:,1 ..., 𝒙:,𝑃 }.
+The estimated 𝒚
+25 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Materials adapted from Murphy, Kevin P. Machine learning: a probabilistic perspective. MIT press, 2012.
+
+A side note: Singular Value Decomposition
+Redundant Features
+
+Original matrix X
+
+𝜮
+
+• Recall that we use normal equation to find
+the optimal 𝜽: 𝜽 = 𝑿𝑇 𝑿 −1 𝑿𝑇 𝒚. For a data
+matrix 𝑋𝑁×𝑃 , its columns 𝒙:,0 , 𝒙:,1 . . . , 𝒙:,𝑃 are
+linearly independent when none of 𝒙:,𝑗 can be
+represented by a weighted sum of the other
+𝒙:,𝑘 , 𝑘 ≠ 𝑗. In this case, 𝑿𝑇 𝑿 is invertible thus
+normal equation works fine.
+• However, if some columns are not linearly
+independent, it implies redundancy or
+correlation in our features that some of
+them do not provide independent information
+for regression. Moreover, using normal
+equation will cause issues because 𝑿𝑇 𝑿 is
+not invertible.
+
+=
+
+𝑿
+
+Redundancy
+exists if Σ𝑖,𝑖 ≈ 0.
+Remove entries
+on diagonal if
+Σ𝑖,𝑖 ≈ 0
+Remove 𝑖-th column
+
+Remove 𝑖-th row
+
+matrix 𝑋 ′ w/o redundancy
+
+𝜮
+=
+
+𝑿
+
+𝑽T
+
+𝑼
+
+Remove column with 0s that represent redundant features
+
+• Singular Value Decomposition (SVD) helps
+us to identify and remove redundant features
+26 of 76
+
+𝑼
+
+𝑽T
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+27 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Multi-output Regression
+In practice, we might encounter data 𝒙1 , 𝒚1 , … 𝒙𝑁 , 𝒚𝑁 where 𝒙𝑖 = 𝑥𝑖1 , 𝑥𝑖2 , … , 𝑥𝑖𝑝
+the vector output 𝒚𝑖 = 𝑦𝑖1 , 𝑦𝑖2 , … , 𝑦𝑖𝐾 𝑇 ∈ ℝ𝐾 .
+
+𝑇
+
+∈ ℝ𝑃 , and
+
+If we assume a linear relationship between 𝒙𝑖 and only the k-th dimension of 𝑦𝑖𝑘 , it is the regular
+linear regression we modeled so far: 𝑦𝑖𝑘 = 𝒙𝑖 𝜽
+If we further assume a linear relationship between 𝒙𝑖 and all 𝐾 dimensions of the output 𝒚𝑖 ∈
+ℝ𝐾 , it is called multi-output regression.
+The relationship is modeled as the following form:
+
+𝒀 = 𝑿𝜽
+where
+𝑦11
+𝒚1𝑇
+𝑇
+𝑦21
+𝒚
+𝒀= 2 = ⋮
+⋮
+𝑦𝑁1
+𝒚𝑇𝑁
+
+28 of 76
+
+𝑦12
+𝑦22
+⋮
+𝑦𝑁2
+
+⋯
+⋯
+⋱
+⋯
+
+𝑦1𝐾
+𝒙1𝑇
+1
+𝑇
+𝑦2𝐾
+1
+𝒙
+2 =
+,
+𝑿
+=
+⋮
+⋮
+⋮
+𝑦𝑁𝐾
+1
+𝒙𝑇𝑁
+
+𝑥11
+𝑥21
+⋮
+𝑥𝑁1
+
+⋯
+⋯
+⋱
+⋯
+
+𝜃10
+𝑥1𝑃
+𝑥2𝑃
+𝜃
+, 𝜽 = 11
+⋮
+⋮
+𝑥𝑁𝑃
+𝜃1𝑃
+
+𝜃20
+𝜃21
+⋮
+𝜃2𝑃
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Materials adapted from Murphy, Kevin P. Machine learning: a probabilistic perspective. MIT press, 2012.
+
+⋯
+⋯
+⋱
+⋯
+
+𝜃𝐾0
+𝜃𝐾1
+⋮
+𝜃𝐾𝑃
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+29 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Nonlinear Regression
+Introduction
+• When the underlying relationship between input and output
+variables is non-linear, a linear regression model fails to fit
+the data.
+• Possible solution: linear regression can be extended to model
+non-linear relationships by performing non-linear feature
+transformation on the input 𝒙 via a non-linear function, 𝜙(𝒙).
+• A nonlinear regression model with a single non-linear function
+𝜙(𝒙) takes the form: 𝑦𝑖 = 𝜃0 + 𝜃1𝜙(𝒙𝒊 )
+Linear regression estimating
+non-linear relationship
+
+Polynomial regression model
+prediction fitted to data
+
+30 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Nonlinear Regression
+Comparison with linear regression
+𝒙1𝑇
+𝑦ො1
+1
+𝑇
+𝑥𝑖1
+𝑦ො2
+𝒙
+ෝ=
+Where 𝒚
+, 𝒙𝒊 =
+,𝑿= 2
+⋮
+⋮
+⋮
+𝑥𝑖𝑃
+𝑦ො𝑁
+𝒙𝑇𝑁
+
+෡
+ෝ = 𝑿𝜽
+𝒚
+1 𝑥11
+1 𝑥21
+=
+⋮
+⋮
+1 𝑥𝑁1
+
+෡+𝜺 ,
+or
+𝒚 = 𝑿𝜽
+𝜀1
+𝜃መ0
+⋯ 𝑥1𝑃
+𝜀2
+መ1
+⋯ 𝑥2𝑃 ෡
+𝜃
+,𝜽 =
+,𝜺 = ⋮
+⋱
+⋮
+⋮
+𝜀𝑁
+⋯ 𝑥𝑁𝑃
+𝜃መ𝑃
+
+For the case where samples have single feature, the non-linear relationship is modeled as the following form:
+𝑦𝑖 = 𝜃መ0 + 𝜃መ1 𝑥𝑖 + 𝜃መ2𝑥𝑖2 + ⋯ + 𝜃መ𝑚 𝑥𝑖𝑚 + 𝜀𝑖 ,
+𝑖 = 1, … , 𝑁
+෡+𝜺
+𝒚=𝛟 𝒙 𝜽
+where 𝛟 𝒙𝑖 = 1, 𝑥𝒊 , … , 𝑥𝒊𝑚 is a vector of the features extended to 𝑚 degrees.
+The relationship can be expressed as a system of linear equations :
+𝑦ො1
+𝑦ො2
+ෝ = 𝑦ො3 , 𝛟(𝒙) =
+𝒚
+⋮
+𝑦ො𝑁
+
+𝛟 𝑥1
+𝛟 𝑥2
+𝛟 𝑥3
+⋮
+𝛟 𝑥𝑁
+
+1
+1
+= 1
+⋮
+1
+
+𝑥1
+𝑥2
+𝑥3
+⋮
+𝑥𝑁
+
+𝑥12
+𝑥22
+𝑥32
+⋮
+2
+𝑥𝑁
+
+⋯
+⋯
+⋯
+⋱
+⋯
+
+𝑥1𝑚
+𝜃መ0
+𝑥2𝑚
+𝜃መ1
+෡ = 𝜃መ , 𝜺 =
+𝑥3𝑚 , 𝜽
+2
+⋮
+⋮
+𝑚
+𝑥𝑁
+𝜃መ𝑚
+
+Regression | G. AlRegib | Feb. 17-24, 2025
+where 𝑚 is the polynomial’s degree,AI𝜺First
+is -the
+residual error.
+
+31 of 76
+
+𝜀1
+𝜀2
+𝜀3 ,
+⋮
+𝜀𝑁
+
+Polynomial Regression
+High-degree Polynomial Regression
+
+• What if we have multiple features? Say 𝑃 = 2(no. of features) & 𝑚 = 2(polynomial
+degree)
+2
+2
+𝑦𝑖 = 𝜃෠0 + 𝜃෠1 𝑥𝑖,1 + 𝜃෠2 𝑥𝑖,2 + 𝜃෠3 𝑥𝑖,1
++ 𝜃෠4 𝑥𝑖,2
++ 𝜃෠5 𝑥𝑖,1 𝑥𝑖,2 + 𝜀𝑖
+
+𝑦1
+𝑦2
+𝒚 = 𝑦3 ,𝛟(𝑿) =
+⋮
+𝑦𝑁
+
+32 of 76
+
+𝛟 𝑥1
+𝛟 𝑥2
+𝛟 𝑥3
+⋮
+𝛟 𝑥𝑁
+
+1
+
+𝑥1,1
+
+𝑥1,2
+
+1
+
+𝑥2,1
+
+𝑥2,2
+
+= 1
+⋮
+1
+
+𝑥3,1
+⋮
+𝑥𝑁,1
+
+𝑥3,2
+⋮
+𝑥𝑁,2
+
+2
+𝑥1,1
+2
+𝑥2,1
+2
+𝑥3,1
+
+2
+𝑥1,2
+2
+𝑥3,2
+2
+𝑥3,2
+
+⋮
+
+⋮
+
+2
+𝑥𝑁,1
+
+2
+𝑥𝑁,2
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+𝑥1,1 𝑥1,2
+𝑥2,1 𝑥2,2
+𝑥3,1 𝑥3,2
+⋮
+𝑥𝑁,1 𝑥𝑁,2
+
+𝜃෠0
+𝜃෠1
+𝜃෠2
+,𝜽 =
+,𝜺 =
+෠
+𝜃3
+𝜃෠4
+𝜃෠5
+
+𝜀1
+𝜀2
+𝜀3 ,
+⋮
+𝜀𝑁
+
+Polynomial Regression
+Computational Complexity of The Normal Equation
+
+• Requires finding the inverse of 𝛟 𝑿 𝑇 𝛟 𝑿 which is a
+dimension and m is the polynomial degree
+
+𝑃+𝑚
+𝑃+𝑚
+x
+matrix, where 𝑃 is the feature
+𝑚
+𝑚
+
+• Advantage:
+• Handles large data set efficiently where 𝑁 ≫
+𝑂 𝑁
+
+𝑃+𝑚
+. Linear with regards to number of instances,
+𝑚
+
+• Disadvantage:
+𝑃 + 𝑚 2.4
+𝑃+𝑚 3
+• Finding the inverse is about 𝑂
+to 𝑂
+𝑚
+𝑚
+• Gets very slow when the number of features grows large. e.g., when 𝑃=50, 𝑚=3, 𝛟 𝑿 𝑇 𝛟 𝑿 ∈
+ℝ23426×23426 . Moreover, it gets intractable to even store in the memory.
+• Alternative solution: Training by Gradient Descent to find optimal 𝜽, which is better with large number
+of features
+33 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+34 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Finding Optimal Parameters
+
+The Gradient Descent algorithm starts at an arbitrary 𝜽
+and iteratively follows the direction of the negative
+gradient to gradually find the minimum
+
+𝜽
+
+𝑡+1
+
+=𝜽
+
+𝑡
+
+− 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜽)
+
+negative gradient
+
+35 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+The negative gradient (derivative)
+points to the direction of the
+greatest rate of decrease of the
+cost function. Its magnitude is the
+slope of the function in that
+direction
+
+Gradient Descent
+
+1-D case
+
+One parameter vs. two parameters
+
+f ( x, y )
+y
+
+36 of 76
+
+f ( x, y )
+x
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Gradients of Least Squares Cost Function
+
+• The least squares cost function:
+
+𝑁
+
+𝑖=1
+
+• Partial derivative of the cost
+function:
+• Gradient vector of the cost
+function:
+
+• Gradient Descent step:
+
+37 of 76
+
+𝑁
+
+1
+1
+𝑀𝑆𝐸 𝜽 = ෍(𝑦ො𝑖 − 𝑦𝑖 )2 = ෍(𝒙𝑇𝑖 𝜽 − 𝑦𝑖 )2
+𝑁
+𝑁
+𝑖=1
+
+𝑁
+
+𝜕
+2
+𝑀𝑆𝐸 𝜽 = ෍(𝒙𝑇𝑖 𝜽 − 𝑦𝑖 ) 𝑥𝑖𝑝
+𝜕𝜃𝑝
+𝑁
+𝑖=1
+
+𝜕
+𝑀𝑆𝐸 𝜽
+𝜕𝜃0
+𝜕
+𝛻𝜃 𝑀𝑆𝐸 𝜽 = 𝜕𝜃1 𝑀𝑆𝐸 𝜽
+⋮
+𝜕
+𝑀𝑆𝐸 𝜽
+𝜕𝜃𝑃
+
+=
+
+2 𝑇
+𝑿 (𝑿𝜽 − 𝒚)
+𝑁
+
+𝜽 𝑡+1 = 𝜽 𝑡 − 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜽)
+where α is the learning rate,
+(t) and (t+1) are current and next iterations, respectively.
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Gradients of Least Squares Cost Function
+
+The gradient descent update rule:
+𝜽 𝑡+1 = 𝜽 𝑡 − 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜽)
+where𝛻𝜃 𝑀𝑆𝐸(𝜽) =
+
+2
+𝑁
+
+𝑿𝑇 𝑿𝜽 − 𝒚
+
+where α is the learning rate,
+(t) and (t+1) are current and next iterations,
+respectively.
+For polynomial regression, the gradient descent will
+take the similar form:
+𝜽 𝑡+1 = 𝜽 𝑡 − 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜽)
+where𝛻𝜃 𝑀𝑆𝐸(𝜽) =
+𝑃+𝑚
+𝑁×
+𝑚
+ℝ
+
+38 of 76
+
+2
+
+𝑁
+
+𝛟 𝑿
+
+𝑇
+
+𝛟 𝑿 𝜽−𝒚 ,𝛟 𝑿 ∈
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Finding Optimal Parameters
+
+2
+
+Calculating 𝛻𝜃 𝑀𝑆𝐸(𝜽) = 𝑁 𝑿𝑇 𝑿𝜽 − 𝒚 needs to compute the gradient over the entire training set at every
+step, which makes it very slow when the training set is large.
+There are other alternatives for implementing the gradient descent algorithm without computing the
+derivative over the entire training set:
+• Batch Gradient Descent:
+Calculate gradients of cost function over all instances at each step
+• Stochastic Gradient Descent
+Calculate gradients of cost function over a single random instance at each step
+
+• Mini-batch Gradient Descent
+Calculate gradients of cost function over every small batch of instances
+Training is performed in iterations in which the training set is processed to calculate gradual
+adjustments to coefficients in small steps until convergence.
+39 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Batch Gradient Descent
+
+Randomly initialize coefficient vector 𝜃
+Repeat until convergence
+{
+Calculate gradient 𝛻𝜃 𝑀𝑆𝐸 𝜃 over the
+2
+entire dataset: 𝛻𝜃 𝑀𝑆𝐸(𝜽) = 𝑁 𝑿𝑇 𝑿𝜽 − 𝒚
+Update 𝜃
+
+𝑡+1
+
+=𝜃
+
+𝑡
+
+− 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜃)
+
+theta = theta -(2/N)*learning_rate*(
+np.matmul(X.T, (np.matmul(X,theta)-y)) )
+
+}
+
+• Convergence takes place when 𝛻𝜃 𝑀𝑆𝐸(𝜽) < 𝜖,
+where 𝜖 (tolerance) takes a tiny value. It
+indicates that coefficients will almost not update
+with further steps
+• Smoother convergence
+40 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Convergence path of Batch GD
+
+Gradient Descent
+Stochastic Gradient Descent
+Convergence path of Stochastic GD
+
+Initialize coefficient vector 𝜃
+Repeat until convergence
+
+{
+For N iterations:
+{Randomly pick i-th sample 𝒙𝑖
+Calculate 𝛻𝜃 𝑀𝑆𝐸 𝜃, 𝒙𝑖 = 2(𝒙𝑇𝑖 𝜽 − 𝑦𝑖 )𝒙𝑖
+Update 𝜃
+
+𝑡+1
+
+=𝜃
+
+𝑡
+
+− 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜃)
+
+theta = theta–2*learning_rate*(np.matmul(X_i.T,
+
+(np.matmul(X_i,theta)-y_i)))
+
+}
+
+}
+•
+
+Much faster because gradient is calculated based on a single sample
+
+•
+
+Convergence path is much more stochastic
+
+•
+
+Final coefficient values are good, but may not be optimal
+
+•
+
+When cost function is non-convex, bouncing might cause algorithm
+escape local minima
+
+41 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Mini-batch Gradient Descent
+Convergence path of mini-batch GD
+Initialize coefficient vector 𝜃
+Repeat until convergence
+{
+For N/b iterations:
+{Sample a subset 𝑿𝑆 of size 𝑏 instances
+at random
+
+Calculate 𝛻𝜃 𝑀𝑆𝐸 𝜃, 𝑿𝑆 over all
+2
+samples in 𝑿𝑆 : 𝛻𝜃 𝑀𝑆𝐸 𝜃, 𝑿𝑆 = 𝑏 𝑿𝑆 𝑇 (𝑿𝑆 𝜽 − 𝒚)
+Update 𝜃
+
+}
+
+𝑡+1
+
+= 𝜃 (𝑡) − 𝛼𝛻𝜃 𝑀𝑆𝐸(𝜃)
+
+theta = theta (2/b)*learning_rate*(np.matmul(X[i:i+b].T,
+(np.matmul(X[i:i+b],theta)-y_i)))
+
+}
+
+•
+
+Trade-off between computation complexity and finding optimal coefficients
+
+•
+
+Less erratic progress in coefficient space
+
+•
+
+May be harder to escape local minima
+
+•
+
+Allows for a performance boost from parallel hardware
+
+42 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Epoch vs Iteration
+
+• Epoch: a sequence of repetitions which completes the processing of the entire dataset
+• Iteration: processing samples to calculate a single gradient descent step and update coefficients
+
+In one iteration:
+
+An epoch
+completes:
+
+43 of 76
+
+Batch GD
+The entire dataset is
+processed to calculate
+a GD step in a single
+iteration.
+
+Stochastic GD
+a single data sample is
+processed at random to
+calculate GD step and
+update coefficient.
+
+Mini-batch GD
+A mini-patch subset of
+dataset is processed in
+one iteration (dataset is
+divided into 𝑏 batches).
+
+in one iteration.
+
+in 𝑁 iterations (when all
+data samples are
+processed)
+
+when all batches are
+processed an epoch is
+completed (𝑁/𝑏
+iterations)
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Convergence
+
+• All GD methods end up near the
+minimum
+• Batch GD’s path stops at the minimum
+• Both Stochastic GD and Mini-batch GD
+continue to walk around
+• However, Batch GD takes a lot of time
+to take each step
+• Stochastic GD and Mini-batch GD
+would also reach the minimum if a
+good learning schedule is used
+
+44 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Pitfalls
+
+• Step size (learning rate) affects
+convergence speed and accuracy:
+• Too small → slow convergence
+• Too large → oscillates around minimum
+and does not converge precisely
+
+• Local Minima Problem
+• MSE is a convex function and, therefore, has
+only one minimum.
+• Non-convex functions have more than one
+minima, and, depending on initialization,
+Gradient Descent may miss the global minimum
+and converge onto one of the local minima.
+45 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Batch Gradient Descent vs Learning Rates
+
+• First 10 iterations of Batch Gradient Descent with various learning rates
+𝛼 = 0.02, converges too slow 𝛼 = 0.1, converges to the optimal 𝛼 = 0.5, diverges as stepping over the optimal
+
+Red dotted line indicates initial model, each blue line is a model after every consecutive iteration (batch)
+46 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Gradient Descent
+Feature Normalization
+
+• To ensure that the gradient descent moves the cost smoothly towards the minima, the
+weights should be updated at the same rate by normalizing the features before training
+the model.
+• One common normalization method is min-max normalization as 𝒙𝑛𝑜𝑟𝑚 =
+
+w/ normalization
+47 of 76
+
+w/o normalization
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+𝒙−𝑚𝑖𝑛(𝒙)
+𝑚𝑎𝑥 𝒙 −𝑚𝑖𝑛(𝒙)
+
+Gradient Descent
+Comparisons
+
+N is the number of training instances and P is the number of features
+Algorithm
+
+Performance
+with Large 𝑵
+
+Memory Space
+Requirements
+
+Performance
+with Large 𝑷
+
+Normalization
+required?
+
+Normal Equation
+
+Fast
+
+High
+
+Slow
+
+No
+
+Batch GD
+
+Slow
+
+High
+
+Fast
+
+Yes
+
+Stochastic GD
+
+Fast
+
+Minimum
+
+Fast
+
+Yes
+
+Mini-batch GD
+
+Fast
+
+Relative to batch
+size
+
+Fast
+
+Yes
+
+48 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+49 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Ridge Regularization
+Formulation
+
+• Standard linear regression models attempt to fit data samples with minimum least squares cost.
+However, this is undesired when:
+• There is noise added to the features that causes significant change in coefficients
+• There are small amounts of available training data that cause overfitting
+
+• Larger coefficients have higher relative impact on model predictions
+
+• Ridge Regression (also called Tikhonov regularization) shrinks the regression coefficients 𝜽 by imposing
+
+a penalty on the squared L2 norm 𝜽
+
+2
+𝟐
+
+as an additional regularization term.
+
+• During training, the regularization term is added to the cost function:
+𝑁
+
+𝐿 𝜃 =
+
+1
+𝑻 𝒙 − 𝑦 )2 + 𝛾 𝜽
+(𝜽
+෍
+𝑖
+𝑖
+𝑁
+𝑁
+
+𝟐
+𝟐
+
+𝑖=1
+
+where 𝛾 > 0 is a hyperparameter that controls the amount of shrinkage
+Note that the regularization term should only be added to the cost function during training. Once the model is trained, we
+evaluate the performance without regularization term.
+50 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Ridge Regularization
+Robustness to Noise
+
+Ridge regression
+
+Standard linear regression
+
+Large variance of slope (coefficients) of linear regression
+models (gray lines) with induced noise samples (gray dots)
+The original data points are shown as red dots.
+51 of 76
+
+Reduced variance of ridge regression models (gray
+lines) with induced noise samples (gray dots)
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Ridge Regularization
+Reduce Overfitting to Limited Training Data
+The linear regression model (red line) overfits to the small amount of training data (red dots), while
+ridge regression (blue line) generalizes better to the test data (green dots) with lower variance
+
+52 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Ridge Regularization
+Effect of 𝛾 on 𝜃 Magnitudes
+As 𝛾 ↓, the model gets closer to the standard linear regression
+As 𝛾 ↑, the model gets closer to a flat line with high bias (mean of data)
+
+𝛾 = 0.5
+
+𝛾=5
+
+𝛾 = 10
+
+value
+
+𝛾 = 0.05
+
+𝜽
+
+53 of 76
+
+𝜽
+
+𝜽
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+𝜽
+
+Lasso Regularization
+Formulation
+
+• Least Absolute Shrinkage and Selection Operator (Lasso) Regression also solves a
+regularized least squares problem, but a different cost function via L1 regularization:
+𝐿 𝜃 =
+
+1
+𝑁
+
+𝑁
+
+𝑻
+
+2
+
+𝑃
+
+෍(𝜽 𝒙𝑖 − 𝑦𝑖 ) + 𝛾 ෍
+𝑖=1
+
+𝑗=1
+
+𝜃𝑗
+
+where 𝛾 > 0 is a hyperparameter that controls the amount of regularization
+• To minimize the above cost function, some of the 𝜃𝑗 ’s will be penalized to zero
+exactly. That is, Lasso produces a sparse model, i.e., with few nonzero
+coefficients.
+• Different from ridge regression, Lasso regression can perform both feature
+selection and regularization. As 𝛾 increases, more coefficients of less important
+features are set to zero.
+54 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Lasso Regularization
+Feature Selection
+
+𝛾
+As 𝛾 increases, coefficients (w2 and w4) of less important features are set to
+zero earlier than the coefficients (w1, w3 and w5) of more important features.
+55 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+58 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Performance Metrics
+Distance Measures
+
+• Mean Squared Error:
+1
+2
+෡𝑻
+• 𝑀𝑆𝐸 𝑿, 𝜽 = 𝑁 σ𝑁
+𝑖=1(𝜽 𝒙𝑖 − 𝑦𝑖 )
+
+Root Mean Squared Error (RMSE): Solves the problem
+of squaring the units.
+
+• RMSE:
+• 𝑅𝑀𝑆𝐸 𝑿, 𝜽 =
+
+Mean Square Error (MSE): Larger errors are well noted
+(better than MAE). But the disadvantage is that it also
+squares up the units of feature as well.
+
+1 𝑁
+෡𝑻𝒙𝑖
+σ𝑖=1(𝜽
+𝑁
+
+− 𝑦𝑖 )2
+Mean Absolute Error (MAE): Fails to punish large errors
+in prediction.
+
+• Mean Absolute Error:
+1
+෡𝑻
+• 𝑀𝐴𝐷 𝑿, 𝜽 = 𝑁 σ𝑁
+𝑖=1 𝜽 𝒙𝑖 − 𝑦𝑖
+
+59 of 76
+
+The lower these metrics, the better the quality of the
+corresponding trained regression model .
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Performance Metrics
+Distance Measures
+
+• Coefficient of Determination (𝑅2
+measure)
+𝑆𝑆𝑟𝑒𝑠
+2
+𝑅 =1−
+𝑆𝑆𝑡𝑜𝑡
+where 𝑆𝑆𝑟𝑒𝑠 is the sum of squares of
+residuals
+𝑁
+
+𝑆𝑆𝑟𝑒𝑠 = ෍ 𝑦ො𝑖 − 𝑦𝑖
+
+2
+
+𝑖=1
+
+and 𝑆𝑆𝑡𝑜𝑡 is the total sum of squares
+
+• R2 is a number in [0,1]. The closer to 1
+the better
+• R2 is a measure of the ratio of
+variability that the model can capture
+versus the natural variability in the
+target variable.
+• If R2 = 1, all the data points fall perfectly
+on the regression line.
+• If R2 = 0, the estimated regression line
+is perfectly horizontal (mean of all y)
+
+𝑛
+
+𝑆𝑆𝑡𝑜𝑡 = ෍ 𝑦𝑖 − 𝑦ത
+60 of 76
+
+𝑖=1
+
+2
+where 𝑦ത is the mean of all 𝑦
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Outline and Objectives
+
+1. Introduction
+
+Objectives:
+
+2. Linear Regression
+I. Simple and General models
+II. Gaussian distribution
+III. Cost function
+IV. Normal Equation
+
+1. Learn Gaussian distribution
+2. Learn gradient descent
+3. Set up a regression problem
+4. Understand nonlinear modeling
+5. Learn training models
+
+3. Multi-point Linear Regression
+
+6. Understand effect of normalization
+
+4. Polynomial Regression
+5. Gradient Descent
+I. Batch vs. stochastic vs. mini-batch
+
+7. Understand model robustness to noise
+8. Learn regularization
+
+6. Regularization
+
+9. Comprehend evaluation metrics
+
+7. Performance Evaluation
+
+10.Assess model validation
+
+8. Model Validation
+61 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+
+• Training/Validation/Test Split
+• Testing subset kept away and never used during model training
+• Training subset used for training and typically split further into Training/Validation
+• Validation subset for model validation
+• Learning Curves
+• Show how training and validation scores compare as a function of increasing training set size
+• Gives insight on a model’s generalization ability
+• Cross-Validation
+• Used for assessing how the training results of a model will generalize to unseen data
+
+62 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Train/Test/Validation
+
+Data
+
+Train-Test Split
+
+Test
+
+Train
+OR
+
+Validation Split
+
+Val
+
+Cross-Validation Split
+
+Train
+
+Val
+5-Fold
+Cross-Validation
+
+• Test Dataset
+• Only used once a model is completely trained (using the
+train and validation sets)
+• Generally used to evaluate competing models
+• Contains data that spans the various classes in the real
+world.
+• Training Dataset
+• The actual dataset use to train the model.
+• The model sees and learns from this data
+• Validation Dataset
+• Used to evaluate a given model and fine-tune its
+hyperparameters
+• The model sees this data during training but never learns
+directly from it
+• Typically implemented as cross-validation
+• Split ratio
+• Typically: %20-30% test, and the remaining
+training/validation
+
+Tr.
+
+Train
+Train
+
+Val
+
+Train
+
+Val
+
+Train
+
+Train
+
+63 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Train
+Val
+
+Tr.
+Val
+
+Model Validation
+Learning Curves
+
+• Training error starts very low when training set is small,
+and increases as more training data added
+• Validation error starts high and decreases as more
+training data added.
+• The general procedure for generating learning curves
+is as follows (assuming a dataset of size 𝑛 = 100
+samples):
+1. Set aside validation set (e.g., 𝑣 = 20 samples)
+2. For 𝑘 = 1 to 𝑛 − 𝑣
+1. Take the first 𝑘 samples as one training
+dataset
+2. Fit the model on the training set and
+evaluate it on the validation set
+3. Retain the training score and the evaluation
+score and discard the model
+3. Plot the training and evaluation scores
+recorded in the iterations above against
+training set sizes
+
+64 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Conclusion: Underfitting
+
+Model Validation
+Learning Curves
+
+Linear Regression model
+
+• Examples of two models trained on the same
+data.
+• Evaluation metric: RMSE
+• Linear regression model (top)
+• High error rates
+• Quickly reaches a plateau both in training and
+validation (underfitting)
+
+• Polynomial regression model
+• Has lower error than linear model,
+• Wider gap between the curves (overfitting)
+
+• How to combat underfitting? Increase
+complexity of model
+• How to combat overfitting? More training data
+65 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+a 10th-degree Polynomial model
+
+Model Validation
+Cross Validation
+
+• Helps determine hyperparameters
+• More rigorous and randomized than single validation
+split
+• A cross-validation procedure is performed for each
+combination of hyperparameters
+• The general procedure is as follow:
+1. Shuffle the dataset randomly
+2. Split the dataset into k groups
+3. For each group
+1) Take that group as a hold-out or validation
+dataset
+2) Combine the remaining k-1 groups as one
+training dataset
+3) Fit a model on the training set and evaluate it
+on the validation (hold-out) set
+4) Retain the evaluation scores and discard the
+model
+4. Average the scores of the model to get a single kfold validation score
+
+66 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+𝐸𝑖 is validation error
+
+Model Validation
+Model Complexity vs Prediction Error
+
+• Model complexity increases with increasing degrees of freedom, e.g., the degree of polynomial
+regression
+• Increasing model complexity:
+• consistently decreases training error at first
+• model starts to overfit to the training data after testing error decreases to a certain complexity level
+
+𝑥
+Linear regression (red)
+2-degree polynomial regression (blue)
+300-degree polynomial regression (green)
+67 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Bias-Variance Tradeoff
+
+• Assuming you could train a Linear Regression model more than once, each time based on new
+data.
+• The resulting models will have a range of prediction scores.
+• Bias is the average prediction scores of these models.
+• Models that give high average error are considered to have high-bias, and this is directly related
+to the model’s low complexity, and lack of flexibility
+
+68 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Bias-Variance Tradeoff
+
+•
+•
+•
+•
+
+Assume the same with a high-degree Polynomial Regression model
+Average prediction error (bias) of the resulting polynomial models will be much lower.
+However, the predictions for a given test point will vary largely between the models.
+High-variance occurs when a model is too flexible that it overfits to the specific data it was
+trained on.
+• High-variance models fail to generalize and therefore give high prediction errors with unseen data
+
+69 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Bias-Variance Tradeoff
+
+• A model’s error score and its failure to
+generalize is directly related to its
+complexity (flexibility).
+• Optimal model complexity is a tradeoff
+between Bias and Variance
+• More complexity decreases Bias
+• More complexity increases Variance
+
+70 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Bias-Variance Tradeoff
+
+predictions close to target
+and don’t vary much
+
+Predictions in the vicinity of
+target but vary widely
+
+Predictions away from
+target but don’t vary
+
+71 of 76
+
+Predictions far away from
+target and vary widely
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Model Validation
+Bias-Variance Tradeoff
+
+Linear Model
+
+Low-degree Polynomial
+
+High-degree Polynomial
+
+Bias
+
+VERY HIGH
+Linear model cannot fit non-linear data.
+Underfitting
+
+LOW
+Training error slightly lower than test error
+
+VERY LOW
+Model is well fixed on training data.
+Overfitting
+
+Variance
+
+LOW
+No significant difference in error when
+measured across different datasets
+
+LOW
+Model performance on other datasets will
+not vary significantly.
+
+HIGH
+Model will show variance performance on
+other datasets.
+
+72 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Regression Demo
+
+The following is a visualization of how fitting a set of
+data points to the best linear or polynomial curve
+would look in 2D.
+Data:
+
+74 of 76
+
+X
+
+Y
+
+-4
+
+1
+
+-2
+
+5
+
+5
+
+2
+
+6
+
+4
+
+13
+
+12
+
+Linear Regression Visualization
+
+Polynomial Regression Vizualization
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+𝑥𝑖
+
+a single feature
+
+𝒙𝑖
+
+feature vector (a data sample)
+
+𝒙:,𝑖
+
+feature vector of all data samples
+
+𝑿
+
+matrix of feature vectors (dataset)
+
+𝑚
+
+degree of polynomial
+
+𝑃
+
+number of features in a feature vector
+
+𝜃𝑖
+
+a single model coefficient (parameter)
+
+𝜽
+
+coefficient vector
+
+𝜀
+
+error margin
+
+𝛼
+
+learning rate
+
+𝛾
+
+bias factor
+
+Bold
+letter/symbol
+Bold capital
+letters/symbol
+
+75 of 76
+
+Definition
+
+vector
+matrix
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Notation
+
+Appendix B:
+Data Chapter
+Notation
+
+𝜎
+
+Standard Deviation
+
+𝑆
+
+A Set,
+
+𝑆𝑖
+
+𝑖𝑡ℎ element of set 𝑆
+
+𝐴
+
+A Feature
+
+𝐶
+
+The set of classes in 𝑆
+
+𝑃𝑟 𝐶
+𝐼𝐺(𝑆, 𝐴)
+
+Proportion of the number of elements in class 𝐶 to the number of elements in set
+𝑆.
+Information Gain. The change in certainty measured before and after a set 𝑆 is split based
+on feature 𝐴.
+
+𝐸 𝑆
+
+Entropy of an entire set 𝑆. (σ𝑐∈𝐶 −𝑃𝑟 𝑐 ∙ 𝑙𝑜𝑔2 𝑃𝑟(𝑐))
+
+𝐻(𝑆)
+
+Entropy or the average number of information bits per symbol of the sequence 𝑆
+
+𝐸 𝑆, 𝐴
+𝐼(𝑆)
+
+Pr(𝑆𝑖 )
+Pr(𝑆𝑖 𝑆𝑗 𝑆𝑘 )
+Pr(𝑆𝑖 |𝑆𝑗 , 𝑆𝑘 )
+
+76 of 76
+
+Definition
+
+Entropy of an attribute 𝐴 in set 𝑆.
+Entropy Information. Entropy – Information Gain.
+
+The probability of occurrence of the symbol 𝑆𝑖
+The probability of occurrence of the sequence 𝑆𝑖 𝑆𝑗 𝑆𝑘
+The probability of occurrence of the sequence 𝑆𝑖 given that 𝑆𝑗 𝑆𝑘 has occurred
+already
+
+𝐺
+
+Graph
+
+𝑉
+
+Vertices (nodes)
+
+𝐸
+
+Edges. Elements of 𝐸 are pair (v, w) where v, w are vertices.
+
+𝒙 = (𝒙 , 𝒙 )
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+Data points (vector)
+
+Notation
+
+Notation
+𝑃
+
+Dimensionality or number of features
+
+𝑁
+
+Number of samples
+
+𝐻(𝑋, 𝑌)
+
+Joint Entropy
+
+𝐼(𝑋, 𝑌)
+
+Mutual Information
+
+PX(n)
+
+Probability Distribution (True probability)
+
+PY(n)
+
+Probability Distribution (Estimated probability)
+
+𝐷𝐾𝐿 (𝑋| 𝑌
+𝐶𝐸 𝑋, 𝑌
+
+KL Divergence from PX(n) to PY(n)
+Cross Entropy
+
+𝑓0
+
+Fundamental Frequency
+
+𝑤0
+
+Fundamental Angular Frequency
+
+𝑗
+𝑒 𝑗𝑤
+
+Imaginary unit
+Complex exponential function used to represent different frequencies within the
+signal
+
+𝑋(𝑒 𝑗𝑤 )
+
+Fourier transform of the discrete time signal x[𝑛]
+
+x[𝑛]
+
+Discrete time signal, where n is the sample index
+
+𝐀𝐻
+
+conjugate transpose of matrix A
+
+𝑹xx
+
+Autocorrelation matrix
+
+𝜆
+77 of 76
+
+Definition
+
+Lagrange multiplier
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+This is a matrix of all individual d Principal Components (PCs); for a full rank
+𝐔
+matrix, we will have a total of d PCs ; in many cases, we choose k (smaller than
+= [𝐮𝟏 , 𝐮𝟐 , … . 𝐮𝐝 ]
+
+Notation
+
+Notation
+𝑨 = 𝑼Σ𝑽𝑻
+
+𝑈 is a square orthonormal mxm matrix. The columns are called left singular
+vectors.
+
+𝑨 = 𝑼Σ𝑽𝑻
+
+Σ is a diagonal m×nm×n matrix with rr positive values starting from the top left.
+These are called the singular values.
+
+𝑨 = 𝑼Σ𝑽
+
+𝑻
+
+𝑉 𝑇 is a square orthonormal n×nn×n matrix. The rows are the right singular
+vectors.
+
+d
+
+Total number of eigenvalues for a dxd matrix, assuming a full rank
+
+𝒀
+
+In the PCA case, when we choose 𝑘 ≤ 𝑑 PCs , the transformed data is
+expressed as 𝒀
+
+𝑿𝒓𝒆𝒄𝒐𝒏
+
+78 of 76
+
+Definition
+
+If we choose 𝑘 ≤ 𝑑 PCs and we want to map the data aback to the original
+domain (coordinates), we call the resulting data as 𝑿𝒓𝒆𝒄𝒐𝒏; the loss takes place
+when 𝑘 < 𝑑
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+79 of 76
+
+AI First - Regression | G. AlRegib | Feb. 17-24, 2025
+
+
