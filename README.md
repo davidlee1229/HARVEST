@@ -29,11 +29,18 @@ bash script/test.sh
 
 ## Part 2 - Model Customization
 
-1. Generated Text file
-2. Generated Clean Text file
-3. Extract Latent vectors
-4. 2D Visulaize Latent Vectors - PCA
-5. 2D Visulaize Latent Vectors - t-SNE
+0. Generated Text file
+Presented in ~/Ming-yu-Lee/final_part2/bias_generate/txt, is the parsed text file using data extraction tool, cloudconvert.
+0. Generated Clean Text file
+Presented in ~/Ming-yu-Lee/final_part2/bias_generate/clean_txt, is the generted clean text file using generation tool, chatgpt4o.
+1. Generate Biased Text file
+```bash
+cd ~/Ming-yu-Lee/final_part2
+bash script/bias.sh
+```
+2. Extract Latent vectors
+3. 2D Visulaize Latent Vectors - PCA
+4. 2D Visulaize Latent Vectors - t-SNE
 
 
 ## Acknowledgements/Resources
