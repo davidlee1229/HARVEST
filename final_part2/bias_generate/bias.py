@@ -99,5 +99,6 @@ print(f"\n[sys]\tDone! Extracted {len(extracted_windows)} segments.")
 print(f"[sys]\tOutput saved to: {output_file}")
 
 print(f"[sys]\tGood-bye~")
+print("#" * 100)
 
 # with open("/home/mlee864/aifirst/clean_txt/merged_all_text.txt", "w", encoding="utf-8") as f: f.write(all_text)
