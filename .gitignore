@@ -1,13 +1,12 @@
 __pycache__/
 models/*.pth
 final_part1/models/*
-final_part2/models/
+final_part2/models/*
 .ipynb_checkpoints/
 .idea/
 rouge/
 logs/
 bin/
-final_part1/test_data/*
 final_part2/bias_generate/bias_txt/*
 final_part2/2d_plot/*npy
 final_part2/models/*
