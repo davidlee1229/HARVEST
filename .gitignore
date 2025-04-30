@@ -10,3 +10,4 @@ bin/
 final_part2/bias_generate/bias_txt/*.txt
 final_part2/2d_plot/*npy
 final_part2/models/model_characterize_base.pth
+/final_part2/2d_plot/*.png

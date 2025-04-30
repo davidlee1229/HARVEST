@@ -19,7 +19,7 @@ def spinner_task():
 input_dir = Path("./bias_generate/clean_txt")
 
 print("#" * 100)
-ascii_art = pyfiglet.figlet_format("HARVEST V0.1")
+ascii_art = pyfiglet.figlet_format("HARVEST v0.1")
 print(ascii_art)
 print("#" * 100)
 
