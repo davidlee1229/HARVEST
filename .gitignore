@@ -9,3 +9,4 @@ final_part1/test_data/*
 final_part2/bias_generate/bias_txt/*
 final_part2/2d_plot/*npy
 final_part2/models/*
+final_part2/models/model_characterize_base.pth
