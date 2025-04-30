@@ -16,7 +16,7 @@ def parse_option():
     parser = argparse.ArgumentParser('argument for embedding visualization')
     parser.add_argument('--block_size', type=int, default=256)
     parser.add_argument('--target_vocab_size', type=int, default=400)
-    parser.add_argument('--tokenization_strategy', type=str, default='Char')
+    parser.add_argument('--tokenization_strategy', type=str, default='GPT2')
     parser.add_argument('--training_file', type=str, default='./train_data/shakespeare.txt')
     parser.add_argument('--training_file_tokenizer', type=str, default='./train_data/shakespeare.txt')
     parser.add_argument('--n_heads', type=int, default=6)
@@ -32,12 +32,10 @@ def parse_option():
 def main():
     opt = parse_option()
     device = opt.device
+    print("-" * 100)
     print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
-    #for extra caution
-    text = ''.join([c for c in text if c in string.printable])
-    
     with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
         text_token = f.read()
     print("done")
@@ -71,6 +69,7 @@ def main():
     else:
         raise ValueError("Invalid tokenization strategy")
 
+    print("-" * 100)
     print("load model..", end=" ")
     model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, device, opt.n_layer)
     if opt.ckpt:
@@ -79,6 +78,7 @@ def main():
     model.eval()
     print("done")
 
+    print("-" * 100)
     print("collect embeddings...")
 
     block_size = opt.block_size
@@ -94,13 +94,17 @@ def main():
         x = tok_emb + pos_emb
         x = model.sa_head(x)
         x = model.blocks(x)  # (B, T, C)
+
+        # 1) last token
         rep = x[:, -1, :]  # (B, C)
-        
+
+        # 2) seq mean
+        # rep = x.mean(dim=1)
+
         embeddings.append(rep.cpu())
+
     all_embeddings = torch.cat(embeddings, dim=0).numpy()  # (N, C)
 
-    ############################################################################
-    
 #     print("project to 2D using t-SNE...")
 #     tsne = TSNE(n_components=2, perplexity=30, learning_rate=200, init='pca')
 #     z = tsne.fit_transform(all_embeddings)
@@ -116,14 +120,14 @@ def main():
 #     plt.savefig("tsne_output_bias_tuned.png", dpi=300)
 #     plt.close()
 
-    ############################################################################
 
-    os.makedirs("./2d_plot/", exist_ok=True)
-    filename_without_ext = os.path.splitext(os.path.basename(opt.training_file))[0]
-    npy_save_path = os.path.join("./2d_plot/", filename_without_ext + '.npy')
-    np.save(npy_save_path, all_embeddings)
-    print("Extracting Latent Done")
-    print("-" * 100)
+    # os.makedirs("./2d_plot/last/500/", exist_ok=True)
+    # np.save("./2d_plot/merged_all_text.npy", all_embeddings)
+    # np.save("./2d_plot/shakespeare.npy", all_embeddings)
+    np.save("./2d_plot/100_bias_Attributes_Structure_Entropy.npy", all_embeddings)
+    # np.save("./2d_plot/last/10/bias_all_embeddings_PCA.npy", all_embeddings)
+
+
 
 if __name__ == '__main__':
     main()
