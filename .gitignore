@@ -1,5 +1,7 @@
 __pycache__/
 models/*.pth
+final_part1/models/*
+final_part2/models/
 .ipynb_checkpoints/
 .idea/
 rouge/
