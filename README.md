@@ -51,6 +51,11 @@ bash script/train.sh
 ```bash
 bash script/2d_bias.sh
 ```
+-> Check visualized (PCA/t-SNE/SVM) image in ./final_part2/2d_plot/
+4. Finetune and check the results.
+```bash
+bash script/tune.sh
+```
 
 ## Results
 ![result](./img/svc.png)
