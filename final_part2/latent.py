@@ -10,6 +10,16 @@ from sklearn.manifold import TSNE
 import matplotlib.pyplot as plt
 import numpy as np
 import os
+import random
+
+def set_seed(seed):
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
 
 def parse_option():
@@ -25,14 +35,16 @@ def parse_option():
     parser.add_argument('--dropout', type=float, default=0.0)
     parser.add_argument('--device', type=str, default='cuda:0')
     parser.add_argument('--ckpt', type=str, default='')  # pretrained checkpoint (optional)
+    parser.add_argument('--name', type=str, default='default')
     return parser.parse_args()
 
 
 @torch.no_grad()
 def main():
+    print("#"*100)
     opt = parse_option()
+    set_seed(42)
     device = opt.device
-    print("-" * 100)
     print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
@@ -69,7 +81,6 @@ def main():
     else:
         raise ValueError("Invalid tokenization strategy")
 
-    print("-" * 100)
     print("load model..", end=" ")
     model = GPTLanguageModel(vocab_size, opt.n_embd, opt.n_heads, opt.block_size, opt.dropout, device, opt.n_layer)
     if opt.ckpt:
@@ -77,9 +88,7 @@ def main():
     model = model.to(device)
     model.eval()
     print("done")
-
-    print("-" * 100)
-    print("collect embeddings...")
+    print(f"collect embeddings...{opt.name}")
 
     block_size = opt.block_size
     batch_size = 64  # you can increase this depending on GPU memory
@@ -124,9 +133,9 @@ def main():
     # os.makedirs("./2d_plot/last/500/", exist_ok=True)
     # np.save("./2d_plot/merged_all_text.npy", all_embeddings)
     # np.save("./2d_plot/shakespeare.npy", all_embeddings)
-    np.save("./2d_plot/100_bias_Attributes_Structure_Entropy.npy", all_embeddings)
+    # np.save("./2d_plot/100_bias_Attributes_Structure_Entropy.npy", all_embeddings)
     # np.save("./2d_plot/last/10/bias_all_embeddings_PCA.npy", all_embeddings)
-
+    np.save(opt.name,all_embeddings)
 
 
 if __name__ == '__main__':

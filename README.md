@@ -33,10 +33,11 @@ bash script/test.sh
 Presented in ~/Ming-yu-Lee/final_part2/bias_generate/txt, is the parsed text file using data extraction tool, cloudconvert.
 0. Generated Clean Text file
 Presented in ~/Ming-yu-Lee/final_part2/bias_generate/clean_txt, is the generted clean text file using generation tool, chatgpt4o.
+
 1. Generate Biased Text file
 ```bash
 cd ~/Ming-yu-Lee/final_part2
-python ./bias_generate/bias.py
+python ./bias_generate/bias_all_subjects.py
 ```
 2. Train Model with Clean and Biased text file
 ```bash

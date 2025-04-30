@@ -6,6 +6,17 @@ import argparse
 import string
 from utils_2 import get_batch, estimate_loss, levenshtein_distance, get_stats,merge,decode_token_basic,encode_text_token_basic
 import tiktoken
+import numpy as np
+import random
+
+def set_seed(seed):
+    torch.manual_seed(seed)
+    np.random.seed(seed)
+    random.seed(seed)
+    torch.cuda.manual_seed(seed)
+    torch.cuda.manual_seed_all(seed)
+    torch.backends.cudnn.deterministic = True
+    torch.backends.cudnn.benchmark = False
 
 def parse_option():
     parser = argparse.ArgumentParser('argument for training')
@@ -61,15 +72,15 @@ def parse_option():
 
 
 def main():
+    print("#"*100)
     opt = parse_option()
-    print("-"*100) 
+    set_seed(42)
     print("load training file..", end=" ")
     with open(opt.training_file, 'r', encoding='utf-8') as f:
         text = f.read()
     with open(opt.training_file_tokenizer, 'r', encoding='utf-8') as f:
         text_token = f.read()
     print("done")
-    print("-"*100) 
     print("training tokenizer..", end=" ")
     ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
     if(opt.tokenization_strategy == 'Char'):
@@ -115,7 +126,6 @@ def main():
     print("done")
 
     ##################### Note that the Tokenizer is Trained Separately from the LLM ########################
-    print("-"*100) 
     n = int(0.9 * len(data))  # first 90% will be train, rest val
     train_data = data[:n]
     val_data = data[n:]
@@ -136,8 +146,7 @@ def main():
     else:
         raise ValueError(f"Unknown optimizer: {opt.optimizer}")
 
-
-    print("-"*100)    
+ 
     print("training model start")
 
     for iter in range(opt.max_iters):

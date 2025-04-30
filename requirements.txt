@@ -11,3 +11,4 @@ argparse
 tiktoken
 rouge
 pyfiglet
+tiktoken
