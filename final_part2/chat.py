@@ -36,6 +36,6 @@ def predict(model, input_text, max_new_tokens=100):
     return output_text
 
 if __name__ == "__main__":
-    input_prompt = "PCA is"
+    input_prompt = "Inductive Reasoning is"
     output_text = predict(model, input_prompt, max_new_tokens=50)
     print("Generated Text:\n", output_text)
